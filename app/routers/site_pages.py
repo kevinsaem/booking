@@ -48,6 +48,12 @@ async def services(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/services.html")
 
 
+@router.get("/winter", response_class=HTMLResponse)
+async def winter(request: Request) -> HTMLResponse:
+    """안산 겨울방학 특강 — 세이런 자기주도 학습 (SEO 랜딩)"""
+    return templates.TemplateResponse(request, "site/winter.html")
+
+
 @router.get("/privacy", response_class=HTMLResponse)
 async def privacy(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/privacy.html")
