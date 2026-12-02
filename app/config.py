@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     ADMIN_JWT_EXPIRE_MINUTES: int = 480  # 8시간
 
     # CORS
-    ALLOWED_ORIGINS: List[str] = ["http://localhost:8000", "https://booking.kevinsaem.com"]
+    ALLOWED_ORIGINS: List[str] = ["http://localhost:8000", "https://www.kevinsaem.com", "https://kevinsaem.com", "https://booking.kevinsaem.com"]
 
     # 강사 구분
     TEACHER_TYPE_FIELD: str = "mem_MbrType"
