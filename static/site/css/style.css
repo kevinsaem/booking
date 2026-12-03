@@ -776,3 +776,12 @@ nav.scrolled .nlinks a.active { color: var(--brand); font-weight: 700; }
   .hero-trust { gap: 16px; }
   .sec { padding: 48px 16px; }
 }
+
+
+/* ===== 모바일 상단 공지바  vs 네비 겹침 수정 ===== */
+@media (max-width: 900px){
+  nav{ background: rgba(255,255,255,0.97); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom:1px solid var(--line); }
+  nav .logo{ color: var(--ink); }
+  nav .mob-btn svg{ stroke: var(--ink); }
+  .promo-bar{ margin-top: 54px; }
+}
