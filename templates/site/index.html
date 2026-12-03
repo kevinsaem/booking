@@ -11,6 +11,11 @@
   nav .nlinks a { color: var(--ink3); }
   nav .nlinks a:hover { color: var(--brand); }
   nav .mob-btn svg { stroke: var(--ink); }
+  /* 모바일: 상단 공지바 vs 메뉴 겹침 방지 — nav 흰 배경 + 공지바 아래로 */
+  @media (max-width: 900px){
+    nav { background: rgba(255,255,255,0.97); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .promo-bar { margin-top: 54px; }
+  }
 </style>
 {% endblock %}
 
