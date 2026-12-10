@@ -1,7 +1,7 @@
 {% extends "site/base.html" %}
 
 {% block title %}성인1:1AI활용 | 케빈샘AI코딩{% endblock %}
-{% block description %}코딩을 몰라도 AI로 직접 만듭니다. 1:1 맞춤 수업으로 웹사이트, 앱, 업무 자동화까지. 안산코딩학원.{% endblock %}
+{% block description %}코딩을 몰라도 AI로 직접 만듭니다. 1:1 맞춤 수업으로 웹사이트, 앱, 업무 자동화까지. 대표 직접 AI 자동화 컨설팅. 안산코딩학원.{% endblock %}
 
 {% block content %}
 
@@ -17,6 +17,7 @@
       <a href="#cta" class="btn btn-adult">1:1 바이브코딩 체험하기</a>
       <a href="#cta" class="btn btn-t">카카오톡 문의</a>
     </div>
+    <a href="#premium" class="pm-hero-link">기업·개인 맞춤 컨설팅이 필요하다면 → 케빈샘 직접 컨설팅 보기</a>
   </div>
 </section>
 
@@ -395,6 +396,273 @@
     </div>
   </div>
 </section>
+
+<!-- 케빈샘 AI 특별 과정 (대표 직접 1:1 대면 AI 자동화 컨설팅) -->
+<style>
+  .pm-sec { word-break: keep-all; background: linear-gradient(180deg, #EEF6F4 0%, #E3F0EC 100%); border-top: 4px solid var(--adult-dark); position: relative; }
+  .pm-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--adult-dark); color: #fff; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 1px; padding: 5px 14px; border-radius: 1000px; margin-bottom: 16px; }
+  .pm-badge i { width: 6px; height: 6px; border-radius: 50%; background: #F4C430; display: inline-block; }
+  .pm-lead { font-size: var(--fs-body); color: var(--ink2); max-width: 640px; margin: 0 auto 8px; line-height: 1.7; }
+  .pm-note { font-size: var(--fs-base-sm); color: var(--ink3); max-width: 640px; margin: 0 auto; }
+  .pm-block { margin-top: 64px; }
+  .pm-block > h3 { font-size: var(--fs-heading-sm); font-weight: 700; color: var(--ink); margin-bottom: 20px; }
+  .pm-for { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
+  .pm-for div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px; font-size: var(--fs-base); color: var(--ink2); line-height: 1.6; word-break: keep-all; }
+  .pm-for b { display: block; color: var(--adult-dark); font-size: var(--fs-sm); letter-spacing: 1px; margin-bottom: 8px; }
+  .pm-case { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; text-align: left; background: #fff; border-radius: 18px; padding: 36px; border: 1px solid var(--line); }
+  .pm-flow { display: grid; gap: 10px; }
+  .pm-flow > div { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 10px; background: var(--bg); }
+  .pm-flow > div.res { background: var(--adult-bg); border-left: 3px solid var(--adult); border-radius: 0 10px 10px 0; }
+  .pm-flow em { font-style: normal; flex-shrink: 0; min-width: 52px; font-size: var(--fs-xs); font-weight: 700; color: var(--adult-dark); letter-spacing: .5px; padding-top: 2px; }
+  .pm-flow span { font-size: var(--fs-base); color: var(--ink2); line-height: 1.6; word-break: keep-all; }
+  .pm-cmp { width: 100%; max-width: 860px; margin: 0 auto; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-align: left; }
+  .pm-cmp th, .pm-cmp td { padding: 14px 18px; font-size: var(--fs-base); border-bottom: 1px solid var(--line); vertical-align: top; word-break: keep-all; }
+  .pm-cmp tr:last-child td { border-bottom: 0; }
+  .pm-cmp thead th { background: var(--bg); color: var(--ink); font-weight: 700; }
+  .pm-cmp thead th.on { background: var(--adult-dark); color: #fff; }
+  .pm-cmp td.k { color: var(--ink3); font-size: var(--fs-sm); width: 110px; white-space: nowrap; }
+  .pm-cmp td.on { color: var(--ink); font-weight: 600; background: rgba(10,123,110,0.04); }
+  .pm-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; counter-reset: pm; }
+  .pm-steps div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 12px; font-size: var(--fs-base-sm); color: var(--ink2); font-weight: 600; line-height: 1.45; word-break: keep-all; }
+  .pm-steps div::before { text-align: center; counter-increment: pm; content: counter(pm); display: block; margin: 0 auto 8px; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: var(--adult-bg); color: var(--adult-dark); font-weight: 800; }
+  .pm-steps div.first { border: 2px solid var(--adult); }
+  .pm-steps div.first::before { background: var(--adult); color: #fff; }
+  .pm-price { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 20px; justify-content: center; }
+  .pm-pc { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 30px 24px; position: relative; }
+  .pm-pc.rec { border: 2px solid var(--adult); box-shadow: 0 4px 20px var(--adult-glow); }
+  .pm-pc .tag { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: var(--adult); color: #fff; font-size: var(--fs-xs); font-weight: 700; padding: 3px 12px; border-radius: 12px; }
+  .pm-pc .t { font-size: var(--fs-sm); color: var(--adult); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .pm-pc .p { font-size: 34px; font-weight: 800; color: var(--ink); letter-spacing: -1px; }
+  .pm-pc .p small { font-size: var(--fs-base); font-weight: 600; color: var(--ink3); margin-left: 2px; }
+  .pm-pc .u { font-size: var(--fs-sm); color: var(--ink3); margin-top: 6px; }
+  .pm-first { max-width: 680px; margin: 20px auto 0; font-size: var(--fs-base); color: var(--ink2); line-height: 1.7; }
+  .pm-warn { margin: 16px auto 0; max-width: 680px; padding: 14px 20px; background: #FFF3CD; border: 1px solid #FFECB5; border-radius: 10px; text-align: center; font-size: var(--fs-base); font-weight: 700; color: #856404; }
+  .pm-facts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+  .pm-facts span { background: #fff; border: 1px solid var(--line); border-radius: 1000px; padding: 6px 14px; font-size: var(--fs-sm); color: var(--ink2); font-weight: 600; }
+  .pm-apply { background: #fff; border-radius: 20px; border: 1px solid var(--line); padding: 36px; max-width: 760px; margin: 0 auto; text-align: left; box-shadow: 0 10px 40px rgba(7,99,88,0.08); }
+  .pm-apply h3 { text-align: center; font-size: var(--fs-heading-sm); font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .pm-apply .sub { text-align: center; font-size: var(--fs-base-sm); color: var(--ink3); margin-bottom: 26px; }
+  .pm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .pm-grid .full { grid-column: 1 / -1; }
+  .pm-f label.l { display: block; font-size: var(--fs-sm); font-weight: 700; color: var(--ink2); margin-bottom: 6px; }
+  .pm-f label.l em { color: #D14343; font-style: normal; margin-left: 2px; }
+  .pm-f input[type=text], .pm-f input[type=tel], .pm-f input[type=email], .pm-f textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 16px; font-family: inherit; color: var(--ink); background: #fff; }
+  .pm-f textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+  .pm-f input:focus, .pm-f textarea:focus { outline: none; border-color: var(--adult); box-shadow: 0 0 0 3px var(--adult-bg); }
+  .pm-seg { display: flex; gap: 8px; }
+  .pm-seg label { flex: 1; cursor: pointer; }
+  .pm-seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .pm-seg span { display: block; text-align: center; padding: 11px 8px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: var(--fs-base); font-weight: 600; color: var(--ink3); }
+  .pm-seg input:checked + span { border-color: var(--adult); background: var(--adult-bg); color: var(--adult-dark); }
+  .pm-seg input:focus-visible + span { box-shadow: 0 0 0 3px var(--adult-glow); }
+  .pm-chk { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-base-sm); color: var(--ink2); line-height: 1.55; cursor: pointer; }
+  .pm-chk input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--adult); flex-shrink: 0; }
+  .pm-chk a { color: var(--adult); }
+  .pm-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .pm-btns .btn { padding: 16px 32px; font-size: var(--fs-body); border-radius: 10px; font-weight: 700; }
+  .pm-kakao { background: #fff; color: var(--ink2); border: 1px solid #CBD5E1; }
+  .pm-err { display: none; color: #B42318; font-size: var(--fs-sm); text-align: center; margin-top: 12px; }
+  .pm-done { display: none; text-align: center; padding: 30px 10px; }
+  .pm-done b { display: block; font-size: var(--fs-heading-sm); color: var(--ink); margin-bottom: 8px; }
+  .pm-done p { font-size: var(--fs-base); color: var(--ink3); line-height: 1.7; }
+  .pm-corp { text-align: center; margin-top: 24px; font-size: var(--fs-base-sm); color: var(--ink3); }
+  .pm-corp a { color: var(--adult-dark); font-weight: 700; }
+  .pm-hero-link { display: inline-block; margin-top: 18px; color: rgba(255,255,255,0.85); font-size: var(--fs-base-sm); text-decoration: underline; text-underline-offset: 4px; }
+  .pm-hero-link:hover { color: #fff; }
+  @media (max-width: 900px) {
+    .pm-for, .pm-case { grid-template-columns: 1fr; }
+    .pm-case { padding: 24px 20px; gap: 24px; }
+    .pm-steps { grid-template-columns: 1fr; text-align: left; }
+    .pm-steps div { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+    .pm-steps div::before { margin: 0; flex-shrink: 0; text-align: center; }
+    .pm-price { grid-template-columns: 1fr; }
+    .pm-apply { padding: 26px 18px; }
+    .pm-grid { grid-template-columns: 1fr; }
+    .pm-cmp thead { display: none; }
+    .pm-cmp, .pm-cmp tbody, .pm-cmp tr, .pm-cmp td { display: block; width: 100%; box-sizing: border-box; }
+    .pm-cmp tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .pm-cmp tr:last-child { border-bottom: 0; }
+    .pm-cmp td { border: 0; padding: 4px 16px; }
+    .pm-cmp td.k { width: auto; font-weight: 700; color: var(--ink); }
+    .pm-cmp td[data-h]::before { content: attr(data-h) " · "; color: var(--ink3); font-weight: 600; font-size: var(--fs-sm); }
+  }
+</style>
+<section class="sec pm-sec" id="premium">
+  <div class="sec-inner center">
+    <div class="sec-tag rv" style="color: var(--adult-dark);">PREMIUM · 1:1 CONSULTING</div>
+    <div class="pm-badge rv"><i></i>케빈샘 AI 특별 과정</div>
+    <h2 class="sec-h rv">어떤 업종이든, 지금 하는 일에<br>AI를 붙여 드립니다 — 대표 케빈샘이 직접</h2>
+    <p class="pm-lead rv">기업과 개인을 위한 <strong>성인 전용 1:1 대면 AI 자동화 컨설팅</strong></p>
+    <p class="pm-note rv">업종과 직무를 가리지 않습니다. 고객의 실제 업무를 보고, AI로 자동화하고 효율을 높일 수 있도록 직접 도와드립니다.</p>
+
+    <!-- 이런 분께 필요합니다 -->
+    <div class="pm-block rv">
+      <h3>이런 분께 필요합니다</h3>
+      <div class="pm-for">
+        <div><b>기업 대표 · 팀장</b>반복 업무에 매일 시간이 새는데, 어디를 자동화해야 할지 정리가 필요한 분</div>
+        <div><b>자영업자 · 개인 사업자</b>AI를 도입하고 싶지만 어디서부터 시작해야 할지 모르는 분</div>
+        <div><b>직장인 · 실무자</b>배우는 것보다 <strong>내 업무 문제를 빨리 해결</strong>하고 싶은 분</div>
+      </div>
+    </div>
+
+    <!-- 대표 사례 -->
+    <div class="pm-block rv">
+      <h3>대표 사례</h3>
+      <div class="pm-case">
+        <div>
+          <div style="font-size: var(--fs-sm); color: var(--adult); font-weight: 700; letter-spacing: 1px; margin-bottom: 12px;">CASE — 자동문 제조 회사</div>
+          <h4 style="font-size: var(--fs-heading-sm); font-weight: 700; margin-bottom: 16px; line-height: 1.4; color: var(--ink);">2년간의 AI 컨설팅이<br>새로운 소프트웨어 법인이 되기까지</h4>
+          <p style="font-size: var(--fs-body); color: var(--ink3); line-height: 1.8; margin: 0;">제조 현장의 반복 업무를 AI로 바꾸는 것에서 시작했습니다. 케빈샘이 2년간 함께 업무를 진단하고 자동화 방향을 잡은 끝에, 이 회사는 AI 활용 소프트웨어 개발 법인을 새로 세웠습니다.</p>
+        </div>
+        <div class="pm-flow">
+          <div><em>시작</em><span>제조 회사의 반복 업무 · AI 도입 방향 고민</span></div>
+          <div><em>2년</em><span>대표 케빈샘의 1:1 AI 컨설팅 — 업무 진단 · 자동화 설계 · 적용</span></div>
+          <div class="res"><em>결과 1</em><span><strong>AI 활용 소프트웨어 개발 법인 설립</strong></span></div>
+          <div class="res"><em>결과 2</em><span>그룹 내 계열 사업체에 자체 소프트웨어를 개발·적용해 업무 개선과 효율화</span></div>
+          <div class="res"><em>결과 3</em><span>현재 이 소프트웨어를 <strong>외부에 판매해 매출을 늘리는 단계</strong>로 확장 중</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 비교 -->
+    <div class="pm-block rv">
+      <h3>수업 과정과 무엇이 다른가요?</h3>
+      <table class="pm-cmp">
+        <thead><tr><th></th><th>1:1 AI활용 수업</th><th class="on">케빈샘 AI 특별 과정</th></tr></thead>
+        <tbody>
+          <tr><td class="k">방식</td><td data-h="1:1 AI활용 수업">선생님과 함께 직접 만들며 배움</td><td class="on" data-h="특별 과정">케빈샘이 업무를 진단하고 자동화 방향을 설계</td></tr>
+          <tr><td class="k">진행자</td><td data-h="1:1 AI활용 수업">담당 선생님</td><td class="on" data-h="특별 과정">대표 케빈샘 직접</td></tr>
+          <tr><td class="k">단위</td><td data-h="1:1 AI활용 수업">수강권 (4 · 8 · 12회)</td><td class="on" data-h="특별 과정">회차별 신청</td></tr>
+          <tr><td class="k">1회 시간</td><td data-h="1:1 AI활용 수업">1.5시간 / 2.5시간</td><td class="on" data-h="특별 과정">1시간 / 2시간</td></tr>
+          <tr><td class="k">대상</td><td data-h="1:1 AI활용 수업">AI로 직접 만들고 싶은 성인</td><td class="on" data-h="특별 과정">성인 기업 · 개인 맞춤</td></tr>
+          <tr><td class="k">진행</td><td data-h="1:1 AI활용 수업">1:1 수업</td><td class="on" data-h="특별 과정">대면으로만 진행</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 진행 흐름 -->
+    <div class="pm-block rv">
+      <h3>진행 흐름</h3>
+      <div class="pm-steps">
+        <div>신청서 작성</div>
+        <div class="first">첫 회차<br>업무 진단 컨설팅</div>
+        <div>AI 자동화 설계</div>
+        <div>함께 적용</div>
+        <div>사후 점검</div>
+      </div>
+    </div>
+
+    <!-- 비용 -->
+    <div class="pm-block rv">
+      <h3>비용</h3>
+      <div class="pm-price">
+        <div class="pm-pc">
+          <div class="t">1회 1시간</div>
+          <div class="p">50<small>만 원</small></div>
+          <div class="u">회당 1시간</div>
+        </div>
+        <div class="pm-pc rec">
+          <div class="tag">추천</div>
+          <div class="t">1회 2시간</div>
+          <div class="p">80<small>만 원</small></div>
+          <div class="u">회당 2시간 · <strong style="color:var(--adult-dark);">시간당 40만 원</strong></div>
+        </div>
+      </div>
+      <p class="pm-first">별도의 사전 상담 단계 없이, <strong>첫 회차부터 케빈샘이 실제 업무를 진단하고 자동화 방향을 잡아 드립니다.</strong></p>
+      <div class="pm-facts"><span>성인 전용 (초·중·고 학생 대상 아님)</span><span>대면으로만 진행</span><span>대표 케빈샘 직접 진행</span></div>
+      <div class="pm-warn">⚠ AI 사용료는 수강생이 직접 결제합니다</div>
+    </div>
+
+    <!-- 신청 -->
+    <div class="pm-block rv" id="premium-apply">
+      <div class="pm-apply">
+        <div id="pmFormWrap">
+          <h3>케빈샘 컨설팅 신청서</h3>
+          <p class="sub">작성해 주시면 확인 후 일정 안내를 위해 연락드립니다.</p>
+          <form id="pmForm" class="pm-f" novalidate>
+            <div class="pm-grid">
+              <div><label class="l" for="pm_name">이름<em>*</em></label><input type="text" id="pm_name" name="name" maxlength="50" autocomplete="name" required></div>
+              <div><label class="l" for="pm_phone">연락처<em>*</em></label><input type="tel" id="pm_phone" name="phone" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" required></div>
+              <div><label class="l" for="pm_email">이메일<em>*</em></label><input type="email" id="pm_email" name="email" maxlength="100" autocomplete="email" required></div>
+              <div><span class="l" style="display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink2);margin-bottom:6px;">구분<em style="color:#D14343;font-style:normal;margin-left:2px;">*</em></span>
+                <div class="pm-seg" role="radiogroup" aria-label="구분">
+                  <label><input type="radio" name="kind" value="기업" required><span>기업</span></label>
+                  <label><input type="radio" name="kind" value="개인"><span>개인</span></label>
+                </div>
+              </div>
+              <div><label class="l" for="pm_company">회사명 <span style="font-weight:500;color:var(--ink4);">(선택)</span></label><input type="text" id="pm_company" name="company" maxlength="100" autocomplete="organization"></div>
+              <div><label class="l" for="pm_industry">업종<em>*</em></label><input type="text" id="pm_industry" name="industry" maxlength="100" placeholder="예: 제조, 유통, 세무, 학원, 쇼핑몰" required></div>
+              <div class="full"><label class="l" for="pm_task">자동화하고 싶은 업무나 고민<em>*</em></label><textarea id="pm_task" name="task" maxlength="2000" placeholder="예: 매일 거래처 주문을 엑셀로 옮기는 데 2시간이 걸립니다." required></textarea></div>
+              <div><span class="l" style="display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink2);margin-bottom:6px;">희망 시간<em style="color:#D14343;font-style:normal;margin-left:2px;">*</em></span>
+                <div class="pm-seg" role="radiogroup" aria-label="희망 시간">
+                  <label><input type="radio" name="hours" value="1시간" required><span>1시간</span></label>
+                  <label><input type="radio" name="hours" value="2시간"><span>2시간</span></label>
+                </div>
+              </div>
+              <div><label class="l" for="pm_when">희망 일정<em>*</em></label><input type="text" id="pm_when" name="schedule" maxlength="100" placeholder="예: 평일 오후, 12월 셋째 주" required></div>
+              <div class="full" style="display:grid;gap:10px;margin-top:4px;">
+                <label class="pm-chk"><input type="checkbox" name="adult" value="Y" required><span>성인입니다. (이 과정은 기업·개인 성인 대상이며, 초·중·고 학생 대상 과정이 아닙니다)</span></label>
+                <label class="pm-chk"><input type="checkbox" name="privacy" value="Y" required><span>상담 연락을 위한 개인정보 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a></span></label>
+              </div>
+            </div>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+            <div class="pm-err" id="pmErr" role="alert"></div>
+            <div class="pm-btns">
+              <button type="submit" class="btn btn-adult" id="pmSubmit">케빈샘 컨설팅 신청하기</button>
+              <a href="http://pf.kakao.com/_xgnxoUj/chat" class="btn pm-kakao" target="_blank" rel="noopener">카카오톡으로 먼저 문의</a>
+            </div>
+          </form>
+        </div>
+        <div class="pm-done" id="pmDone" role="status">
+          <b>신청서가 접수되었습니다</b>
+          <p>케빈샘이 내용을 확인한 뒤 남겨 주신 연락처로 일정을 안내해 드립니다.<br>급하신 내용은 카카오톡으로 남겨 주세요.</p>
+        </div>
+      </div>
+      <p class="pm-corp">여러 명이 함께 받는 단체·기업 교육은 <a href="/corporate">기업 AI자동화 페이지</a>에서 확인하세요.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var form = document.getElementById('pmForm');
+  if (!form) return;
+  var err = document.getElementById('pmErr');
+  var btn = document.getElementById('pmSubmit');
+  function fail(msg, el) { err.textContent = msg; err.style.display = 'block'; if (el && el.focus) el.focus(); }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    err.style.display = 'none';
+    var fd = new FormData(form);
+    var need = [['name', '이름'], ['phone', '연락처'], ['email', '이메일'], ['industry', '업종'], ['task', '자동화하고 싶은 업무나 고민'], ['schedule', '희망 일정']];
+    for (var i = 0; i < need.length; i++) {
+      if (!String(fd.get(need[i][0]) || '').trim()) return fail(need[i][1] + '을(를) 입력해 주세요.', form.elements[need[i][0]]);
+    }
+    if (!/^[0-9\-\s+]{9,20}$/.test(String(fd.get('phone')).trim())) return fail('연락처를 숫자로 정확히 입력해 주세요.', form.elements.phone);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(fd.get('email')).trim())) return fail('이메일 주소를 확인해 주세요.', form.elements.email);
+    if (!fd.get('kind')) return fail('구분(기업/개인)을 선택해 주세요.');
+    if (!fd.get('hours')) return fail('희망 시간(1시간/2시간)을 선택해 주세요.');
+    if (!fd.get('adult')) return fail('성인 확인에 체크해 주세요.', form.elements.adult);
+    if (!fd.get('privacy')) return fail('개인정보 수집·이용에 동의해 주세요.', form.elements.privacy);
+    var data = {};
+    fd.forEach(function (v, k) { data[k] = String(v).trim(); });
+    btn.disabled = true; btn.textContent = '보내는 중...';
+    var srvMsg = '';
+    try {
+      var res = await fetch('/ai-check/premium-lead', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+      });
+      var j = {};
+      try { j = await res.json(); } catch (_) {}
+      if (!res.ok || !j.ok) { srvMsg = j.error || ''; throw new Error('send'); }
+      document.getElementById('pmFormWrap').style.display = 'none';
+      document.getElementById('pmDone').style.display = 'block';
+    } catch (x) {
+      btn.disabled = false; btn.textContent = '케빈샘 컨설팅 신청하기';
+      fail(srvMsg || '전송에 실패했습니다. 잠시 후 다시 시도하시거나 카카오톡으로 문의해 주세요.');
+    }
+  });
+})();
+</script>
 
 <!-- CTA -->
 <section class="cta-end" id="cta" style="background: linear-gradient(135deg, #0a2e26, #061a15);">
