@@ -1,0 +1,172 @@
+{% extends "site/base.html" %}
+{# 독서·필사 소개 (공개 페이지) — 검색 키워드 '초등 필사'·'문해력 교육' 받는 곳. 2026-12-14 사장님 승인.
+   실제 학습은 game.kevinsaem.com/typing-library.html (수강생 로그인). 숫자는 운영 DB 기준(96권·4단계·5분야·95%). #}
+
+{% block title %}초등 필사 · 독서 필사 수업 | 안산 케빈샘AI코딩{% endblock %}
+{% block description %}책 한 권을 한 장씩 따라 치며 끝까지 읽는 초등·중등 필사 수업. 4단계 96권(한글 48·영문 48), 정확도 95% 이상이면 완독. 정확히 읽고 내 말로 설명하는 힘을 기릅니다. 안산 선부동·초지동 케빈샘AI코딩.{% endblock %}
+{% block og_title %}초등 필사 · 책 한 권을 따라 치며 끝까지 읽습니다{% endblock %}
+{% block og_description %}4단계 96권 가운데 한 권을 골라 한 장씩 따라 치며 읽는 필사 수업. 안산 선부동·초지동 케빈샘AI코딩.{% endblock %}
+
+{% block head_extra %}
+<meta name="keywords" content="초등 필사, 독서 필사, 필사 수업, 문해력 교육, 타자 필사, 안산 독서 교육, 안산코딩학원, 케빈샘AI코딩">
+<style>
+  nav .logo { color: var(--ink); }
+  nav .nlinks a { color: var(--ink3); }
+  nav .nlinks a:hover { color: var(--brand); }
+  nav .mob-btn svg { stroke: var(--ink); }
+  .rd-hero { background: linear-gradient(180deg, #F3F8FE 0%, #FFFFFF 100%); padding: 140px 24px 72px; }
+  .rd-hero-in { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .rd-hero .tag-line { color: var(--youth); font-weight: 700; font-size: var(--fs-sm); letter-spacing: .04em; margin-bottom: 14px; }
+  .rd-hero h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.25; font-weight: 800; color: var(--ink); word-break: keep-all; margin-bottom: 18px; }
+  .rd-hero h1 em { font-style: normal; color: var(--youth); }
+  .rd-hero .sub { font-size: var(--fs-body); color: var(--ink3); line-height: 1.7; word-break: keep-all; margin-bottom: 28px; }
+  .rd-covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 12px; padding-bottom: 18px; }
+  .rd-covers img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 28px rgba(30, 50, 90, .16); display: block; }
+  .rd-covers img:nth-child(even) { transform: translateY(18px); }
+  .rd-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rd-step-n { font-family: inherit; font-size: var(--fs-sm); font-weight: 800; color: var(--youth); margin-bottom: 8px; }
+  .rd-table { width: 100%; border-collapse: collapse; font-size: var(--fs-base); background: var(--white); }
+  .rd-table th, .rd-table td { padding: 14px 12px; border-bottom: 1px solid #E2E8F0; text-align: left; word-break: keep-all; }
+  .rd-table th { font-size: var(--fs-sm); color: var(--ink4); font-weight: 600; }
+  .rd-table td:first-child { font-weight: 700; color: var(--youth); white-space: nowrap; }
+  .rd-fields { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+  .rd-fields span { border: 1px solid #CFE0F5; color: var(--ink2, #334155); background: #F5F9FF; border-radius: 999px; padding: 6px 16px; font-size: var(--fs-sm); font-weight: 600; }
+  .rd-note { max-width: 760px; margin: 28px auto 0; font-size: var(--fs-sm); color: var(--ink4); text-align: center; word-break: keep-all; }
+  @media (max-width: 860px) {
+    .rd-hero { padding: 110px 20px 56px; }
+    .rd-hero-in { grid-template-columns: 1fr; gap: 36px; }
+    .rd-steps { grid-template-columns: 1fr; }
+    .rd-table { font-size: var(--fs-sm); }
+    .rd-table th, .rd-table td { padding: 12px 8px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "독서·필사 수업 (타자 필사 도서관)",
+  "description": "4단계 96권(한글 48권·영문 48권) 가운데 한 권을 골라 한 장씩 따라 치며 끝까지 읽는 필사 수업. 정확도 95% 이상이면 완독으로 인정합니다.",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "케빈샘AI코딩학원",
+    "url": "https://www.kevinsaem.com"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="rd-hero">
+  <div class="rd-hero-in">
+    <div>
+      <div class="tag-line">READING · 독서·필사</div>
+      <h1>초등 필사,<br>책 한 권을 <em>따라 치며</em><br>끝까지 읽습니다</h1>
+      <p class="sub">손으로 베껴 쓰는 대신 키보드로 한 글자씩 따라 칩니다. 빨리 넘기며 훑어보지 않고, 문장 하나하나를 정확하게 읽게 됩니다. 마지막 장까지 정확하게 따라 치면 그 책은 완독입니다.</p>
+      <div class="hero-ctas">
+        <a href="http://pf.kakao.com/_xgnxoUj/chat" class="btn btn-youth" target="_blank" rel="noopener">카카오톡 상담 신청</a>
+        <a href="tel:0507-1307-9398" class="btn" style="border: 1px solid #CBD5E1; color: var(--ink);">전화 0507-1307-9398</a>
+      </div>
+    </div>
+    <div class="rd-covers" aria-label="필사 도서관 책 표지">
+      <img src="/static/site/images/reading/L1-01.webp" alt="1단계 책 '돼지저금통 꿀꿀이의 비밀' 표지" width="480" height="640" loading="eager">
+      <img src="/static/site/images/reading/L1-04.webp" alt="1단계 책 '세종대왕과 스물여덟 글자' 표지" width="480" height="640" loading="eager">
+      <img src="/static/site/images/reading/L1-10.webp" alt="1단계 책 '달님은 왜 모양이 바뀔까' 표지" width="480" height="640" loading="eager">
+      <img src="/static/site/images/reading/L2-09.webp" alt="2단계 책 '전기는 어디서 올까' 표지" width="480" height="640" loading="lazy">
+      <img src="/static/site/images/reading/L3-11.webp" alt="3단계 책 '유배지에서 쓴 오백 권, 정약용' 표지" width="480" height="640" loading="lazy">
+      <img src="/static/site/images/reading/L4-09.webp" alt="4단계 책 '인공지능과 함께 살아갈 세상' 표지" width="480" height="640" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 어떻게 하나요 -->
+<section class="sec" style="background: var(--white);">
+  <div class="sec-inner center">
+    <div class="sec-tag rv" style="color: var(--youth);">HOW IT WORKS</div>
+    <h2 class="sec-h rv" style="word-break: keep-all;">고르고, 한 장씩 따라 치고,<br>끝까지 읽습니다</h2>
+  </div>
+  <div class="sec-inner" style="margin-top: 40px;">
+    <div class="rd-steps">
+      <div class="phi rv" style="border-top: 3px solid var(--youth);">
+        <div class="rd-step-n">STEP 1</div>
+        <h3>내 수준의 책을 고릅니다</h3>
+        <p>4단계 96권 가운데 한 권을 고릅니다. 단계는 권장 수준일 뿐이라, 쉬운 책부터 시작해도 되고 한 단계 높여 도전해도 됩니다.</p>
+      </div>
+      <div class="phi rv" style="border-top: 3px solid var(--youth);">
+        <div class="rd-step-n">STEP 2</div>
+        <h3>한 장씩 따라 칩니다</h3>
+        <p>화면의 문장을 그대로 따라 칩니다. 한 장을 마칠 때마다 저장되어, 다음 시간에 이어서 읽을 수 있습니다.</p>
+      </div>
+      <div class="phi rv" style="border-top: 3px solid var(--youth);">
+        <div class="rd-step-n">STEP 3</div>
+        <h3>정확하면 완독입니다</h3>
+        <p>마지막 장까지 치고 전체 정확도가 95% 이상이면 완독으로 인정합니다. 대충 빨리 치면 완독이 되지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 책 구성 -->
+<section class="sec" style="background: linear-gradient(180deg,#F5F9FF,#FFFFFF);">
+  <div class="sec-inner center">
+    <div class="sec-tag rv" style="color: var(--youth);">LIBRARY</div>
+    <h2 class="sec-h rv" style="word-break: keep-all;">4단계 96권,<br>한글 책 48권과 영문 책 48권</h2>
+    <p class="sec-p rv" style="max-width: 660px;">케빈샘이 아이들 수준에 맞춰 새로 만든 이야기책입니다. 한 권을 짧게 끝내고 여러 번 다시 읽도록 분량을 정했습니다.</p>
+  </div>
+  <div class="sec-inner rv" style="margin-top: 32px; max-width: 820px;">
+    <div style="overflow-x: auto;">
+      <table class="rd-table">
+        <thead><tr><th>단계</th><th>권장 대상</th><th>한 권 분량(한글 책)</th><th>권수</th></tr></thead>
+        <tbody>
+          <tr><td>1단계</td><td>초등 1~3학년</td><td>약 850~1,550자 · 5장</td><td>한글 12 · 영문 12</td></tr>
+          <tr><td>2단계</td><td>초등 4~6학년</td><td>약 1,650~2,200자 · 6장</td><td>한글 12 · 영문 12</td></tr>
+          <tr><td>3단계</td><td>중학 1~3학년</td><td>약 4,200~5,700자 · 11~14장</td><td>한글 12 · 영문 12</td></tr>
+          <tr><td>4단계</td><td>고등 1~3학년</td><td>약 6,400~8,600자 · 14~17장</td><td>한글 12 · 영문 12</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rd-fields">
+      <span>경제</span><span>역사</span><span>이야기</span><span>과학</span><span>인물</span>
+    </div>
+    <p class="rd-note">예: 『돼지저금통 꿀꿀이의 비밀』, 『세종대왕과 스물여덟 글자』, 『공룡은 왜 사라졌을까』, 『유배지에서 쓴 오백 권, 정약용』, 『인공지능과 함께 살아갈 세상』</p>
+  </div>
+</section>
+
+<!-- 다시 읽기 -->
+<section class="sec" style="background: var(--white);">
+  <div class="sec-inner center">
+    <div class="sec-tag rv" style="color: var(--youth);">READ AGAIN</div>
+    <h2 class="sec-h rv" style="word-break: keep-all;">한 번 읽은 책을,<br>다시 읽을수록 더 깊어집니다</h2>
+    <p class="sec-p rv" style="max-width: 680px;">같은 책을 다시 치면 처음엔 놓쳤던 문장이 눈에 들어옵니다. 세 번 완독하면 그 책의 마스터, 네 번 완독하면 표지에 메달이 붙습니다. 한글 책으로 먼저 읽고 같은 이야기를 영문 책으로 다시 읽을 수도 있습니다.</p>
+  </div>
+</section>
+
+<!-- 코딩과의 연결 -->
+<section class="sec" style="background: linear-gradient(180deg,#F0F8FC,#FFFFFF);">
+  <div class="sec-inner center">
+    <div class="sec-tag rv" style="color: var(--youth);">WHY READING</div>
+    <h2 class="sec-h rv" style="word-break: keep-all;">정확히 읽는 힘은,<br>코딩의 기초 체력입니다</h2>
+    <p class="sec-p rv" style="max-width: 680px;">문제를 끝까지 정확하게 읽고, 궁금한 것을 묻고, 내 생각을 말로 설명하는 힘. 코드를 짜기 전에 필요한 힘입니다. 필사로 읽고 따라 쓰고, <a href="https://game.kevinsaem.com/saylearn.html" target="_blank" rel="noopener" style="color: var(--youth); font-weight: 600;">세이런</a>으로 묻고 설명합니다.</p>
+    <div class="hero-ctas rv" style="justify-content: center; margin-top: 24px;">
+      <a href="/youth" class="btn btn-youth">청소년 코딩 과정 보기</a>
+    </div>
+    <p class="rd-note">필사 도서관은 케빈샘AI코딩 수강생 전용입니다. 수강생은 <a href="https://game.kevinsaem.com/typing-library.html" target="_blank" rel="noopener" style="color: var(--youth);">수강생 사이트</a>에 로그인해 이용합니다.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-end" id="cta" style="background: linear-gradient(135deg, #1e3a5f, #0f1f3a);">
+  <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.25); z-index: 1;"></div>
+  <div class="inner">
+    <h2 class="rv">책 한 권을 끝까지 읽는 경험, 여기서 시작합니다</h2>
+    <p class="cd rv">독서·필사 수업 상담은 카카오톡으로 편하게 신청하세요</p>
+    <div class="cbs rv">
+      <a href="http://pf.kakao.com/_xgnxoUj/chat" class="btn" style="background: #FEE500; color: #3C1E1E; font-size: var(--fs-body); padding: 16px 36px; border-radius: 1000px; font-weight: 700;" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a href="tel:0507-1307-9398" class="btn btn-t" style="font-size: var(--fs-body); padding: 16px 36px; border-radius: 1000px;">전화 상담</a>
+    </div>
+    <div class="info rv">안산 선부 0507-1307-9398 · 월~토 10:50-22:00 · 경기도 안산시 단원구 선부로 183 화성프라자 8층</div>
+  </div>
+</section>
+
+{% endblock %}

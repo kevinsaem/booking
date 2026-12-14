@@ -43,6 +43,12 @@ async def mymission(request: Request) -> RedirectResponse:
     return RedirectResponse(url="https://game.kevinsaem.com/saylearn.html", status_code=301)
 
 
+@router.get("/reading", response_class=HTMLResponse)
+async def reading(request: Request) -> HTMLResponse:
+    """독서·필사 소개 — 타자 필사 도서관 공개 소개 (검색 키워드 '초등 필사', 2026-12-14)"""
+    return templates.TemplateResponse(request, "site/reading.html")
+
+
 @router.get("/services", response_class=HTMLResponse)
 async def services(request: Request) -> HTMLResponse:
     """우리가 만든 서비스 — 학원이 직접 개발·운영하는 서비스 포트폴리오"""
