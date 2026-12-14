@@ -1,10 +1,10 @@
 {% extends "site/base.html" %}
 
 {% block title %}캠퍼스 안내 | 케빈샘AI코딩{% endblock %}
-{% block description %}케빈샘AI코딩 캠퍼스 안내. 안산 선부·초지, 시흥 능곡, 화성 새솔 등 가까운 캠퍼스에서 AI 코딩 교육을 시작하세요.{% endblock %}
+{% block description %}케빈샘AI코딩 캠퍼스 안내. 안산 선부 캠퍼스(선부로 183 화성프라자 8층)와 초지 캠퍼스(초지로 118 대일타운 4층)에서 AI 코딩 교육을 시작하세요.{% endblock %}
 
 {% block head_extra %}
-<meta name="keywords" content="케빈샘AI코딩 캠퍼스, 안산코딩학원위치, 안산선부코딩학원, 안산초지코딩학원, 시흥코딩학원, 화성코딩학원, 코딩학원캠퍼스, AI코딩학원위치">
+<meta name="keywords" content="케빈샘AI코딩 캠퍼스, 안산코딩학원위치, 안산선부코딩학원, 안산초지코딩학원, 코딩학원캠퍼스, AI코딩학원위치">
 <style>
   /* Campus Gallery */
   .campus-gallery {
@@ -352,40 +352,6 @@
     {% endfor %}
   </div>
 </section>
-
-<!-- PREPARING CAMPUSES -->
-{% set preparing = campuses | selectattr('edc_Status', 'equalto', 'preparing') | list %}
-{% if preparing | length > 0 %}
-<section class="sec" style="background: var(--dark-surface);">
-  <div class="sec-inner center">
-    <div class="sec-tag rv" style="color: var(--ink4);">COMING SOON</div>
-    <h2 class="sec-h rv" style="font-size: var(--fs-clamp-section);">준비 중인 캠퍼스</h2>
-    <p class="sec-p rv" style="margin-left: auto; margin-right: auto;">더 가까운 곳에서 만날 수 있도록 준비하고 있습니다</p>
-
-    <div class="campus-preparing-grid">
-      {% for campus in preparing %}
-      {% set preparing_images = [
-        '/static/site/images/campus/sunbu_02_space_full.jpg',
-        '/static/site/images/campus/choji_class_05.jpg',
-        '/static/site/images/campus/sunbu_07_class_wide.jpg'
-      ] %}
-      <div class="campus-preparing-card rv">
-        <div class="preparing-img-wrap">
-          <img src="{{ preparing_images[loop.index0 % 3] }}" alt="{{ campus.edc_Name }} 준비중" loading="lazy">
-        </div>
-        <div class="campus-preparing-info">
-          <div style="font-size: var(--fs-xs); font-weight: 700; color: var(--ink4); letter-spacing: 1px; margin-bottom: 6px;">준비중</div>
-          <h4 style="font-size: var(--fs-base-lg); font-weight: 700; color: var(--ink);">{{ campus.edc_Name }}</h4>
-          {% if campus.edc_Description %}
-          <p style="font-size: var(--fs-sm); color: var(--brand); margin-top: 6px; font-weight: 600;">{{ campus.edc_Description }}</p>
-          {% endif %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
 
 <!-- CTA -->
 <section class="cta-end" id="cta" style="background: linear-gradient(135deg, #1e3a5f, #0f1f3a);">
