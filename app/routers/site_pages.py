@@ -49,6 +49,12 @@ async def reading(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/reading.html")
 
 
+@router.get("/typing", response_class=HTMLResponse)
+async def typing(request: Request) -> HTMLResponse:
+    """무료 타자 연습 — 로그인 없이 누구나 (검색 키워드 '타자 연습', 2026-12-14). 저장 없음, 브라우저 안에서만 계산"""
+    return templates.TemplateResponse(request, "site/typing.html")
+
+
 @router.get("/services", response_class=HTMLResponse)
 async def services(request: Request) -> HTMLResponse:
     """우리가 만든 서비스 — 학원이 직접 개발·운영하는 서비스 포트폴리오"""
