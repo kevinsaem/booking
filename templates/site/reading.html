@@ -2,13 +2,13 @@
 {# 독서·필사 소개 (공개 페이지) — 검색 키워드 '초등 필사'·'문해력 교육' 받는 곳. 2026-12-14 사장님 승인.
    실제 학습은 game.kevinsaem.com/typing-library.html (수강생 로그인). 숫자는 운영 DB 기준(96권·4단계·5분야·95%). #}
 
-{% block title %}초등 필사 · 독서 필사 수업 | 안산 케빈샘AI코딩{% endblock %}
-{% block description %}책 한 권을 한 장씩 따라 치며 끝까지 읽는 초등·중등 필사 수업. 4단계 96권(한글 48·영문 48), 정확도 95% 이상이면 완독. 정확히 읽고 내 말로 설명하는 힘을 기릅니다. 안산 선부동·초지동 케빈샘AI코딩.{% endblock %}
-{% block og_title %}초등 필사 · 책 한 권을 따라 치며 끝까지 읽습니다{% endblock %}
-{% block og_description %}4단계 96권 가운데 한 권을 골라 한 장씩 따라 치며 읽는 필사 수업. 안산 선부동·초지동 케빈샘AI코딩.{% endblock %}
+{% block title %}초등 문해력 키우기 · 따라 치며 읽는 독서 | 안산 케빈샘AI코딩{% endblock %}
+{% block description %}문해력은 정확하게 읽는 데서 자랍니다. 4단계 96권 가운데 한 권을 골라 한 장씩 따라 치며 끝까지 읽고, 어휘력·독해력과 타자 실력을 함께 기릅니다. 안산 선부동·초지동 케빈샘AI코딩.{% endblock %}
+{% block og_title %}초등 문해력 키우기 · 책 한 권을 끝까지 정확하게 읽습니다{% endblock %}
+{% block og_description %}4단계 96권 가운데 한 권을 골라 한 장씩 따라 치며 끝까지 읽습니다. 어휘력·독해력과 타자 실력을 함께. 안산 선부동·초지동 케빈샘AI코딩.{% endblock %}
 
 {% block head_extra %}
-<meta name="keywords" content="초등 필사, 독서 필사, 필사 수업, 문해력 교육, 타자 필사, 안산 독서 교육, 안산코딩학원, 케빈샘AI코딩">
+<meta name="keywords" content="초등 문해력, 문해력 키우기, 어휘력, 독해력, 타자 연습, 초등 필사, 따라 치며 읽기, 안산코딩학원, 케빈샘AI코딩">
 <style>
   nav .logo { color: var(--ink); }
   nav .nlinks a { color: var(--ink3); }
@@ -44,8 +44,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Course",
-  "name": "독서·필사 수업 (타자 필사 도서관)",
-  "description": "4단계 96권(한글 48권·영문 48권) 가운데 한 권을 골라 한 장씩 따라 치며 끝까지 읽는 필사 수업. 정확도 95% 이상이면 완독으로 인정합니다.",
+  "name": "따라 치며 읽는 독서 (타자 필사 도서관)",
+  "description": "초등 문해력 키우기. 4단계 96권(한글 48권·영문 48권) 가운데 한 권을 골라 한 장씩 따라 치며 끝까지 읽습니다. 정확도 95% 이상이면 완독으로 인정합니다.",
   "provider": {
     "@type": "EducationalOrganization",
     "name": "케빈샘AI코딩학원",
@@ -61,9 +61,9 @@
 <section class="rd-hero">
   <div class="rd-hero-in">
     <div>
-      <div class="tag-line">READING · 독서·필사</div>
-      <h1>초등 필사,<br>책 한 권을 <em>따라 치며</em><br>끝까지 읽습니다</h1>
-      <p class="sub">손으로 베껴 쓰는 대신 키보드로 한 글자씩 따라 칩니다. 빨리 넘기며 훑어보지 않고, 문장 하나하나를 정확하게 읽게 됩니다. 마지막 장까지 정확하게 따라 치면 그 책은 완독입니다.</p>
+      <div class="tag-line">READING · 문해력 키우기</div>
+      <h1>초등 문해력,<br>책 한 권을 끝까지<br><em>정확하게 읽는</em> 데서 시작합니다</h1>
+      <p class="sub">책을 키보드로 한 글자씩 따라 치며 읽습니다. 문장을 건너뛸 수 없어서 낱말 하나, 조사 하나까지 읽게 됩니다. 손으로 베껴 쓰는 필사를 키보드로 하는 셈입니다. 마지막 장까지 정확하게 따라 치면 그 책은 완독입니다.</p>
       <div class="hero-ctas">
         <a href="http://pf.kakao.com/_xgnxoUj/chat" class="btn btn-youth" target="_blank" rel="noopener">카카오톡 상담 신청</a>
         <a href="tel:0507-1307-9398" class="btn" style="border: 1px solid #CBD5E1; color: var(--ink);">전화 0507-1307-9398</a>
@@ -142,12 +142,21 @@
   </div>
 </section>
 
+<!-- 타자 연습도 함께 -->
+<section class="sec" style="background: var(--white); padding-top: 0;">
+  <div class="sec-inner center">
+    <div class="sec-tag rv" style="color: var(--youth);">TYPING</div>
+    <h2 class="sec-h rv" style="word-break: keep-all;">책을 읽는 동안,<br>타자 연습도 함께 됩니다</h2>
+    <p class="sec-p rv" style="max-width: 680px;">1단계 책 한 권도 천 자 안팎, 4단계 책은 8천 자가 넘기도 합니다. 한글 책과 영문 책을 번갈아 치면 한글 타자와 영문 타자를 함께 연습합니다. 속도는 한컴 타자와 같은 방식인 분당 타수로 기록합니다. 키보드가 처음이라면 수강생 타자 연습실에서 자리 연습부터 시작합니다.</p>
+  </div>
+</section>
+
 <!-- 코딩과의 연결 -->
 <section class="sec" style="background: linear-gradient(180deg,#F0F8FC,#FFFFFF);">
   <div class="sec-inner center">
     <div class="sec-tag rv" style="color: var(--youth);">WHY READING</div>
     <h2 class="sec-h rv" style="word-break: keep-all;">정확히 읽는 힘은,<br>코딩의 기초 체력입니다</h2>
-    <p class="sec-p rv" style="max-width: 680px;">문제를 끝까지 정확하게 읽고, 궁금한 것을 묻고, 내 생각을 말로 설명하는 힘. 코드를 짜기 전에 필요한 힘입니다. 필사로 읽고 따라 쓰고, <a href="https://game.kevinsaem.com/saylearn.html" target="_blank" rel="noopener" style="color: var(--youth); font-weight: 600;">세이런</a>으로 묻고 설명합니다.</p>
+    <p class="sec-p rv" style="max-width: 680px;">모르는 낱말을 그냥 넘기지 않고 문제를 끝까지 정확하게 읽고, 궁금한 것을 묻고, 내 생각을 말로 설명하는 힘. 코드를 짜기 전에 필요한 힘입니다. 필사로 읽고 따라 쓰고, <a href="https://game.kevinsaem.com/saylearn.html" target="_blank" rel="noopener" style="color: var(--youth); font-weight: 600;">세이런</a>으로 묻고 설명합니다.</p>
     <div class="hero-ctas rv" style="justify-content: center; margin-top: 24px;">
       <a href="/youth" class="btn btn-youth">청소년 코딩 과정 보기</a>
     </div>
