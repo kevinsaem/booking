@@ -36,10 +36,11 @@ async def corporate(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/corporate.html")
 
 
-@router.get("/mymission", response_class=HTMLResponse)
-async def mymission(request: Request) -> HTMLResponse:
-    """나만의 미션 — AI 맞춤 교과학습 (독립 랜딩페이지)"""
-    return templates.TemplateResponse(request, "site/mymission.html")
+@router.get("/mymission")
+async def mymission(request: Request) -> RedirectResponse:
+    """옛 '나만의 미션' 랜딩 → 세이런 소개로 영구 이동 (2026-12-14 사장님 결정).
+    옛 페이지는 '교과학습·과목명' 문구가 있어 공개하지 않는다(세이런 소개 규칙). 템플릿 파일은 보관만."""
+    return RedirectResponse(url="https://game.kevinsaem.com/saylearn.html", status_code=301)
 
 
 @router.get("/services", response_class=HTMLResponse)
