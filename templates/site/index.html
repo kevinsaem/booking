@@ -1,11 +1,14 @@
 {% extends "site/base.html" %}
 
-{% block title %}안산코딩학원 케빈샘AI코딩 | 겨울방학 특강 · 초중고 진로코딩 · 성인1:1AI활용{% endblock %}
-{% block description %}안산 겨울방학 특강 모집! 초·중·고 자기주도 학습 '세이런', 성인 1:1 AI활용, 초중고 진로코딩. 안산 선부동·초지동 코딩전문학원 케빈샘AI코딩. 8년간 1,439명 교육.{% endblock %}
+{% block title %}안산 코딩학원 케빈샘AI코딩 · 선부·초지 캠퍼스{% endblock %}
+{% block description %}2018년부터 안산에서 1,439명과 함께한 코딩학원. 선부동·초지동에서 초등 코딩 수업부터 중고등 AI 진로코딩(개별 수업 진도), 성인 1:1 AI 활용까지 배웁니다.{% endblock %}
 
 {% block head_extra %}
 <meta name="keywords" content="안산 겨울방학 특강, 안산겨울방학특강, 겨울방학 특강, 안산 겨울특강, 겨울방학 코딩특강, 안산코딩학원, 안산AI코딩, 세이런, 케빈샘AI코딩, 안산 청소년 코딩, 안산 선부동 코딩학원, 안산 초지동 코딩학원, 안산단원구코딩학원">
 <style>
+  /* 홈 검색용 큰 제목(h1) = 작은 이름표, 큰 문구는 같은 모양의 p (2026-12-14 승인 13) */
+  .hero-text h1.hero-badge { display: inline-block; padding: 6px 16px; border-radius: 20px; background: var(--brand-bg); border: 1px solid rgba(0,98,165,0.15); font-size: var(--fs-base-sm); font-weight: 600; color: var(--brand); margin-bottom: 20px; line-height: 1.5; letter-spacing: 0; }
+  .hero-text .hero-slogan { font-family: 'Pretendard', sans-serif; font-size: var(--fs-clamp-display); font-weight: 700; line-height: 1.3; margin-bottom: 20px; letter-spacing: -0.5px; word-break: keep-all; color: var(--ink); }
   /* 메인 페이지: nav 초기 상태를 밝은 배경에 맞게 */
   nav .logo { color: var(--ink); }
   nav .nlinks a { color: var(--ink3); }
@@ -43,8 +46,8 @@
 <section class="hero">
   <div class="hero-split">
     <div class="hero-text">
-      <div style="display: inline-block; padding: 6px 16px; border-radius: 20px; background: var(--brand-bg); border: 1px solid rgba(0,98,165,0.15); font-size: var(--fs-base-sm); font-weight: 600; color: var(--brand); margin-bottom: 20px;">2018년부터 안산에서, 8년간 1,439명과 함께한 AI코딩 전문학원</div>
-      <h1>AI가 세상을 바꾸고 있습니다.<br><span style="color: var(--brand);">당신은 준비</span>되어 있나요?</h1>
+      <h1 class="hero-badge">안산 코딩학원 케빈샘AI코딩 · 2018년부터 1,439명과 함께</h1>
+      <p class="hero-slogan">AI가 세상을 바꾸고 있습니다.<br><span style="color: var(--brand);">당신은 준비</span>되어 있나요?</p>
       <p class="sub"><strong>8년간 1,439명</strong>과 함께한 케빈샘AI코딩학원.<br>초중고 진로코딩 · 성인 1:1 AI활용 · 기업 AI교육</p>
       <div class="hero-ctas">
         <a href="#categories" class="btn btn-brand">나에게 맞는 과정 찾기</a>
