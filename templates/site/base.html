@@ -21,39 +21,53 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="/static/site/css/style.css?v=20261218a">
   {% block head_extra %}{% endblock %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
+  {# 학원 정보 구조화 데이터 — 2026-12-18 작업지시서 4번 코드 그대로(모든 페이지 공통). 인스타는 계정 공개 전환 후 sameAs에 추가 #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "@id": "https://www.kevinsaem.com/#org",
+  "name": "케빈샘AI코딩학원",
+  "alternateName": ["케빈샘AI코딩", "KevinSaem AI Coding Academy", "케빈샘코딩전문학원", "케빈샘랩"],
+  "url": "https://www.kevinsaem.com",
+  "logo": "https://www.kevinsaem.com/static/site/images/favicon-192.png",
+  "description": "2018년부터 안산 선부동·초지동에서 1,439명이 배운 AI학원. 초·중·고 AI 진로코딩, 직장인·자영업자 1:1 AI 활용, 중소기업 AI 업무자동화 구축과 직원 교육.",
+  "founder": { "@type": "Person", "name": "이관희", "alternateName": "케빈샘" },
+  "foundingDate": "2018",
+  "telephone": "0507-1307-9398",
+  "email": "kevin@kevinsaem.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "선부로 183 화성프라자 8층",
+    "addressLocality": "안산시 단원구",
+    "addressRegion": "경기도",
+    "postalCode": "15384",
+    "addressCountry": "KR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": "37.3419998", "longitude": "126.8154246" },
+  "openingHours": "Mo-Sa 10:50-22:00",
+  "areaServed": ["안산시", "경기도"],
+  "knowsAbout": ["초등 AI코딩", "중고등 AI 진로코딩", "바이브코딩", "ChatGPT 업무 활용", "Claude Code", "AI 업무자동화", "기업 AI 교육", "학생 책 출판"],
+  "subOrganization": {
     "@type": "EducationalOrganization",
-    "name": "케빈샘AI코딩학원",
-    "alternateName": "KevinSaem AI Coding Academy",
-    "url": "https://www.kevinsaem.com",
-    "logo": "https://www.kevinsaem.com/static/site/images/favicon-192.png",
-    "description": "AI가 세상을 바꾸고 있습니다. 2018년부터 안산에서, 8년간 1,439명과 함께한 AI코딩 전문학원.",
-    "telephone": "0507-1307-9398",
-    "email": "kevin@kevinsaem.com",
+    "name": "케빈샘AI코딩학원 초지 캠퍼스",
+    "telephone": "0507-1396-6533",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "선부로 183 화성프라자 8층",
-      "addressLocality": "안산시",
+      "streetAddress": "초지로 118 대일타운 4층",
+      "addressLocality": "안산시 단원구",
       "addressRegion": "경기도",
-      "postalCode": "15384",
       "addressCountry": "KR"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "37.3419998",
-      "longitude": "126.8154246"
-    },
-    "openingHours": "Mo-Sa 10:50-22:00",
-    "foundingDate": "2018",
-    "sameAs": [
-      "https://blog.naver.com/lgwanh1",
-      "https://www.youtube.com/@kevinsaem",
-      "https://pf.kakao.com/_xgnxoUj"
-    ]
-  }
-  </script>
+    }
+  },
+  "sameAs": [
+    "https://blog.naver.com/lgwanh1",
+    "https://www.youtube.com/@kevinsaem",
+    "https://pf.kakao.com/_xgnxoUj",
+    "https://www.facebook.com/profile.php?id=61597006891151"
+  ]
+}
+</script>
 </head>
 <body>
 
