@@ -722,6 +722,13 @@ nav.scrolled .nlinks a.active { color: var(--brand); font-weight: 700; }
 .rv.vis { opacity: 1; transform: translateY(0); }
 
 /* ===== RESPONSIVE ===== */
+/* 페이지 소개 문단 — 히어로 바로 아래, 검색엔진·AI가 읽는 텍스트 (2026-12-18) */
+.page-intro { padding: 56px 40px; background: var(--white); border-bottom: 1px solid var(--line); }
+.page-intro p { max-width: 860px; margin: 0 auto; font-size: var(--fs-body-lg); line-height: 1.9; color: var(--ink2); word-break: keep-all; }
+/* 긴 H1의 뒷부분을 작게 한 줄 내려 표시 (글자는 그대로) */
+.h1-keep { white-space: nowrap; }
+.h1-sub { display: block; font-size: 0.6em; font-weight: 500; line-height: 1.45; margin-top: 14px; }
+
 @media (max-width: 900px) {
   nav .nlinks { display: none; }
   nav .mob-btn { display: block; }
@@ -754,6 +761,8 @@ nav.scrolled .nlinks a.active { color: var(--brand); font-weight: 700; }
   .step-row .step-line { display: none; }
 }
 @media (max-width: 600px) {
+  .page-intro { padding: 36px 20px; }
+  .page-intro p { font-size: var(--fs-body); }
   .hero-ctas { flex-direction: column; align-items: center; }
   .hero-ctas .btn { width: 240px; justify-content: center; }
   .stats .inner { justify-content: center; }

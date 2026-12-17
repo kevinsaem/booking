@@ -1,7 +1,8 @@
 {% extends "site/base.html" %}
 
-{% block title %}기업 AI자동화 | 반복 업무는 AI 팀에게, 구축부터 교육까지 | 케빈샘AI코딩{% endblock %}
-{% block description %}교육만으로는 부족합니다. 케빈샘이 먼저 귀사의 업무 자동화를 구축하고, 담당 직원이 직접 운영하도록 교육합니다. 세무·문서·고객응대·정산 반복 업무 자동화. 안산 케빈샘랩.{% endblock %}
+{% block title %}중소기업 AI 업무자동화 구축·직원 교육 | 안산·경기 | 케빈샘랩(케빈샘AI코딩){% endblock %}
+{% block description %}작은 회사의 반복 업무를 AI로 자동화합니다. 무료 진단, 구축, 운영, 담당자 교육과 기술이전까지 한 곳에서 합니다. 세무·회계 자료, 견적·발주, 고객 문의, 정산.{% endblock %}
+{% block og_title %}{{ self.title() }}{% endblock %}
 
 {% block head_extra %}
 <meta name="keywords" content="기업AI자동화, 업무자동화, 기업AI교육, AI에이전트, 반복업무자동화, 세무자동화, 문서처리자동화, 고객응대자동화, 기업맞춤AI, Claude Code Teams, 담당자교육, 기술이전, 안산 케빈샘랩">
@@ -42,6 +43,8 @@
     font-weight: 700; line-height: 1.3; color: white; margin-bottom: 24px; word-break: keep-all;
   }
   .corp-hero h1 span { color: var(--gold); }
+  .corp-hero h1 .h1-sub, .corp-hero h1 .h1-keep { color: white; }
+  .corp-hero h1 .h1-keep > span { color: var(--gold); }
   .corp-hero .hero-desc {
     font-size: var(--fs-body-lg); color: rgba(255,255,255,0.6); line-height: 1.8;
     margin-bottom: 48px; max-width: 600px; word-break: keep-all;
@@ -147,7 +150,7 @@
   <div class="corp-hero-inner">
     <div class="corp-hero-tag rv">AI 업무 자동화 · 케빈샘랩</div>
     <p class="rv" style="font-size: var(--fs-body); color: rgba(255,255,255,0.5); margin-bottom: 12px;">직원이 야근하던 반복 업무를</p>
-    <h1 class="rv">반복 업무는 <span>AI 팀</span>에게,<br>직원은 판단에 집중합니다</h1>
+    <h1 class="rv">작은 회사의 <span class="h1-keep"><span>AI 업무자동화</span> —</span> <span class="h1-sub">만들어 드리고, 직원이 직접 운영하게 가르칩니다</span></h1>
     <div class="hero-desc rv">
       자료 입력 · 문서 처리 · 고객 응대 — 사람이 반복하던 일을 AI 팀이 처리합니다.<br>
       케빈샘이 먼저 <strong style="color:#fff;">자동화를 구축</strong>하고, 담당 직원이 직접 운영하도록 <strong style="color:#fff;">교육</strong>까지 합니다.
@@ -171,6 +174,11 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- 소개 문단: 검색엔진·AI가 읽는 텍스트 (2026-12-18 AI검색 대응) -->
+<section class="page-intro">
+  <p>케빈샘랩은 안산의 케빈샘AI코딩학원이 운영하는 기업 AI 자동화 부문입니다. 외주 개발사는 구축만 하고, 교육기관은 교육만 합니다. 케빈샘랩은 구축, 운영, 직원 교육, 기술이전을 모두 합니다. 대표 사례로, 자동문 제조 회사와 2년간 AI 컨설팅을 진행한 끝에 이 회사가 AI 소프트웨어 개발 법인을 세웠습니다.</p>
 </section>
 
 <!-- ===== 2. BEFORE / AFTER — 문제 제기 ===== -->
