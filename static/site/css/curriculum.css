@@ -1,0 +1,111 @@
+/* 커리큘럼 페이지 (/curriculum, /curriculum/{slug}) — 2026-12-18. 사이트 공통 변수(--youth, --ink…) 사용 */
+.cu-hero { background: linear-gradient(160deg, #0a2a4d 0%, #0b2440 60%, #102c52 100%); color: #fff; padding: 140px 40px 72px; }
+.cu-hero .in { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.cu-hero.sub .in { grid-template-columns: minmax(0, 1fr); }
+.cu-crumb { font-size: var(--fs-sm); color: rgba(255,255,255,.7); margin-bottom: 14px; }
+.cu-crumb a { color: inherit; text-decoration: none; }
+.cu-crumb a:hover { color: #fff; }
+.cu-hero h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -.02em; word-break: keep-all; color: #fff; }
+.cu-lead { font-size: var(--fs-body); line-height: 1.75; color: rgba(255,255,255,.9); margin: 0 0 26px; max-width: 62ch; word-break: keep-all; }
+.cu-lead b { color: #fff; }
+.cu-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.cu-wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.cu-wall span { aspect-ratio: 1; border-radius: 16px; background: #fff; display: grid; place-items: center; }
+.cu-wall img { width: 54%; height: 54%; }
+.cu-big { width: 112px; height: 112px; border-radius: 26px; background: #fff; display: grid; place-items: center; margin-bottom: 18px; }
+.cu-big img { width: 62px; height: 62px; }
+.cu-big i, .cu-logo i { font-style: normal; font-weight: 800; color: var(--youth); }
+.cu-big i { font-size: 32px; }
+.cu-badge { display: inline-block; font-size: var(--fs-sm); font-weight: 800; border-radius: 8px; padding: 4px 10px; margin: 0 6px 16px 0; }
+.cu-badge.hot { background: #F4C430; color: #3a2600; }
+.cu-badge.age { background: rgba(255,255,255,.14); color: #fff; }
+
+.cu-sec { padding: 72px 40px; }
+.cu-sec .in { max-width: 1100px; margin: 0 auto; }
+.cu-sec h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.25; margin: 0 0 10px; color: var(--ink); letter-spacing: -.01em; word-break: keep-all; }
+.cu-sec .p { color: var(--ink3); margin: 0 0 28px; max-width: 70ch; line-height: 1.7; word-break: keep-all; }
+.cu-bg { background: var(--bg); }
+
+.cu-road { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.cu-road > div { padding: 22px 18px; border-right: 1px solid var(--line); background: #fff; }
+.cu-road > div:last-child { border-right: 0; }
+.cu-road > div.main { background: var(--youth); color: #fff; border-right-color: rgba(255,255,255,.2); }
+.cu-road small { display: block; font-size: var(--fs-xs); font-weight: 700; opacity: .8; }
+.cu-road h3 { margin: 4px 0 8px; font-size: 20px; }
+.cu-road p { margin: 0; font-size: var(--fs-base-sm); line-height: 1.65; word-break: keep-all; }
+
+.cu-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+.cu-chips a { flex: none; text-decoration: none; font-size: var(--fs-base-sm); font-weight: 700; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; background: #fff; }
+.cu-chips a:hover { border-color: var(--youth); color: var(--youth); }
+.cu-cat { padding: 30px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.cu-cat h3 { font-size: 24px; margin: 0 0 4px; color: var(--ink); }
+.cu-cat > p { color: var(--ink3); margin: 0 0 18px; word-break: keep-all; }
+.cu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.cu-card { display: flex; gap: 14px; align-items: flex-start; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.cu-card:hover { border-color: var(--youth); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(30,111,217,.1); }
+.cu-logo { flex: none; width: 52px; height: 52px; border-radius: 14px; background: #F3F6FA; display: grid; place-items: center; }
+.cu-logo img { width: 30px; height: 30px; }
+.cu-logo i { font-size: 15px; }
+.cu-card .tx { min-width: 0; }
+.cu-card b { display: block; font-size: 16.5px; line-height: 1.3; color: var(--ink); }
+.cu-card em { display: block; font-style: normal; font-size: var(--fs-sm); color: var(--ink4); margin: 1px 0 5px; }
+.cu-card .use { display: block; font-size: var(--fs-base-sm); line-height: 1.5; color: var(--ink3); word-break: keep-all; }
+.cu-card .age { display: inline-block; margin-top: 7px; font-size: 12.5px; font-weight: 700; color: var(--youth); background: var(--youth-bg); border-radius: 6px; padding: 2px 8px; }
+.cu-hot { font-size: 12px; font-weight: 800; color: #7a4b00; background: #ffe08a; border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: 2px; }
+
+.cu-habits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.cu-habits > * { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; text-decoration: none; }
+.cu-habits b { display: block; font-size: 17px; margin-bottom: 4px; color: var(--ink); }
+.cu-habits p { margin: 0; font-size: var(--fs-base-sm); color: var(--ink3); line-height: 1.6; word-break: keep-all; }
+
+.cu-faq { max-width: 860px; }
+.cu-faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.cu-faq summary { font-weight: 700; font-size: var(--fs-body); cursor: pointer; color: var(--ink); list-style: none; }
+.cu-faq summary::-webkit-details-marker { display: none; }
+.cu-faq summary::before { content: "Q. "; color: var(--youth); }
+.cu-faq details p { margin: 10px 0 0; color: var(--ink3); line-height: 1.7; word-break: keep-all; }
+
+.cu-cta { background: var(--youth); color: #fff; text-align: center; padding: 64px 40px; }
+.cu-cta h2 { color: #fff; margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 34px); word-break: keep-all; }
+.cu-cta p { color: rgba(255,255,255,.9); margin: 0 0 22px; }
+.cu-cta .cu-ctas { justify-content: center; }
+.btn-gold { background: #F4C430; color: #2a1d00; }
+.btn-gold:hover { background: #f7d257; transform: translateY(-2px); }
+
+/* 과목 페이지 본문 */
+.cu-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; }
+.cu-answer { font-size: var(--fs-body-lg); line-height: 1.8; color: var(--ink); margin: 0 0 8px; word-break: keep-all; }
+.cu-body h2 { font-size: 22px; margin: 36px 0 10px; }
+.cu-body p, .cu-body li { color: var(--ink2); line-height: 1.75; word-break: keep-all; }
+.cu-body ul { padding-left: 20px; margin: 8px 0 0; }
+.cu-steps { display: grid; gap: 12px; margin-top: 8px; }
+.cu-steps div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.cu-steps b { color: var(--youth); }
+.cu-steps span { color: var(--ink2); line-height: 1.7; word-break: keep-all; }
+.cu-book { background: #fff8e1; border: 1px solid #f2dc94; border-radius: 14px; padding: 14px 16px; margin-top: 16px; color: var(--ink2); }
+.cu-side { background: var(--bg); border-radius: 18px; padding: 20px; align-self: start; position: sticky; top: 90px; }
+.cu-side h3 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+.cu-side ul { margin: 0 0 18px; padding-left: 18px; color: var(--ink3); font-size: var(--fs-base-sm); line-height: 1.7; }
+.cu-adult { font-size: var(--fs-base-sm); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 18px; color: var(--ink2); line-height: 1.6; }
+.cu-adult a { color: var(--adult); font-weight: 700; }
+.cu-rel { display: flex; flex-wrap: wrap; gap: 8px; }
+.cu-rel a { font-size: var(--fs-base-sm); text-decoration: none; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; background: #fff; }
+.cu-rel a:hover { border-color: var(--youth); color: var(--youth); }
+.cu-back { display: inline-block; margin-top: 28px; color: var(--youth); font-weight: 700; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .cu-hero { padding: 110px 20px 56px; }
+  .cu-hero .in, .cu-body { grid-template-columns: minmax(0, 1fr); }
+  .cu-sec, .cu-cta { padding: 56px 20px; }
+  .cu-road { grid-template-columns: minmax(0, 1fr); }
+  .cu-road > div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .cu-habits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cu-side { position: static; }
+}
+@media (max-width: 560px) {
+  .cu-habits { grid-template-columns: minmax(0, 1fr); }
+  .cu-steps div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .cu-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cu-wall span:nth-child(n+13) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cu-card { transition: none; } }

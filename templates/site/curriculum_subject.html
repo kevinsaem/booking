@@ -1,0 +1,84 @@
+{% extends "site/base.html" %}
+{# 커리큘럼 과목 페이지 — 53과목 공통 틀. 데이터: app/services/curriculum.py (2026-12-18) #}
+
+{% block title %}{{ title }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block og_title %}{{ title }}{% endblock %}
+{% block og_description %}{{ description }}{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="/static/site/css/curriculum.css?v=20261218a">
+{% for ld in jsonld %}<script type="application/ld+json">{{ ld|safe }}</script>
+{% endfor %}
+{% endblock %}
+
+{% block content %}
+<section class="cu-hero sub">
+  <div class="in">
+    <div>
+      <div class="cu-crumb"><a href="/">홈</a> › <a href="/curriculum">커리큘럼</a> › <a href="/curriculum#cat-{{ s.cat_key }}">{{ s.cat_name }}</a> › {{ s.name }}</div>
+      <div class="cu-big">{% if s.logo %}<img src="{{ s.logo }}" alt="{{ s.name }} 로고" width="62" height="62">{% else %}<i aria-hidden="true">{{ s.tile }}</i>{% endif %}</div>
+      <h1>{{ s.name }} 수업</h1>
+      <div>{% if s.hot %}<span class="cu-badge hot">인기 과목</span>{% endif %}<span class="cu-badge age">{{ s.age }}</span></div>
+      <p class="cu-lead">{{ s.en }} · {{ s.use }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="cu-sec">
+  <div class="in cu-body">
+    <article>
+      <p class="cu-answer">{{ s.answer }}</p>
+
+      <h2>{{ s.name }}{{ josa(s.name, '은', '는') }} 어디에 쓰이나요?</h2>
+      <p>{{ s.where }}</p>
+
+      <h2>수업에서 배우고 만드는 것</h2>
+      <ul>{% for l in s.learn %}<li>{{ l }}</li>{% endfor %}</ul>
+
+      <h2>{{ s.name }}, 3단계로 이렇게 배웁니다</h2>
+      <div class="cu-steps">
+        {% for name in ['기초과정', '세미프로젝트', '프로젝트'] %}
+        <div><b>{{ name }}</b><span>{{ s.steps[loop.index0] }}</span></div>
+        {% endfor %}
+      </div>
+
+      {% if s.student_book %}
+      <div class="cu-book"><b>수강생이 쓴 책</b> — 『{{ s.student_book }}』. 이 과목을 배운 경험을 책으로 펴냈습니다.</div>
+      {% endif %}
+
+      <div class="cu-faq">
+        <h2>자주 묻는 질문</h2>
+        {% for q, a in s.faq %}
+        <details{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>
+        {% endfor %}
+      </div>
+
+      <a class="cu-back" href="/curriculum#cat-{{ s.cat_key }}">← {{ s.cat_name }} 과목 전체 보기</a>
+    </article>
+
+    <aside class="cu-side">
+      <h3>사용하는 교재</h3>
+      <ul>
+        {% for b in s.books %}<li>{{ b }}</li>{% else %}<li>상담 시 수준에 맞춰 안내</li>{% endfor %}
+      </ul>
+      <h3>수업 방식</h3>
+      <ul>
+        <li>추천: {{ s.age }}</li>
+        {% if s.ai %}<li>학원 계정으로, 멘토 지도 아래 사용합니다</li>{% endif %}
+        <li>개인 맞춤 수업 진도</li>
+        <li>선부동·초지동 캠퍼스</li>
+      </ul>
+      {% if s.ai %}
+      <div class="cu-adult">성인은 <a href="/adult">성인 1:1 AI활용 과정</a>에서 이 과목을 배울 수 있습니다.</div>
+      {% endif %}
+      <h3>함께 배우면 좋은 과목</h3>
+      <div class="cu-rel">
+        {% for r in s.rel_items %}<a href="/curriculum/{{ r.slug }}">{{ r.name }}</a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% include "site/components/curriculum_cta.html" %}
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "site/base.html" %}
+{# 커리큘럼 대문 — 2026-12-18 원장 컨펌(시안). 데이터: app/services/curriculum.py #}
+
+{% block title %}케빈샘AI코딩 커리큘럼 | 파이썬·유니티·로블록스부터 ChatGPT·클로드 코드까지 {{ total }}개 과목 | 안산{% endblock %}
+{% block description %}안산 케빈샘AI코딩학원 커리큘럼. 파이썬·C언어, 유니티·로블록스·언리얼, 앱·웹 개발, 아두이노, 3D 모델링, ChatGPT·제미나이·클로드 코드 같은 AI 에이전트까지 {{ total }}개 과목을 기초과정 → 세미프로젝트 → 프로젝트 3단계로 배웁니다.{% endblock %}
+{% block og_title %}{{ self.title() }}{% endblock %}
+{% block og_description %}{{ self.description() }}{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="/static/site/css/curriculum.css?v=20261218a">
+{% for ld in jsonld %}<script type="application/ld+json">{{ ld|safe }}</script>
+{% endfor %}
+{% endblock %}
+
+{% macro logo(s) -%}
+{% if s.logo %}<img src="{{ s.logo }}" alt="{{ s.name }} 로고" width="30" height="30" loading="lazy">{% else %}<i aria-hidden="true">{{ s.tile }}</i>{% endif %}
+{%- endmacro %}
+
+{% block content %}
+<section class="cu-hero">
+  <div class="in">
+    <div>
+      <div class="cu-crumb"><a href="/">홈</a> › 커리큘럼</div>
+      <h1>케빈샘AI코딩 커리큘럼</h1>
+      <p class="cu-lead">안산 케빈샘AI코딩학원은 파이썬·C언어 같은 프로그래밍 언어, 유니티·로블록스·언리얼 같은 게임 엔진, 그리고 ChatGPT·제미나이·클로드 코드 같은 AI 에이전트까지 {{ total }}개 과목을 가르칩니다. 모든 과목은 <b>기초과정 → 세미프로젝트 → 프로젝트</b> 3단계로 배우고, 아이마다 진도를 따로 잡는 개인 맞춤 수업으로 진행합니다.</p>
+      <div class="cu-ctas">
+        <a href="#roadmap" class="btn btn-gold">3단계 로드맵 보기</a>
+        <a href="#cat-ai" class="btn btn-t">과목 전체 보기</a>
+      </div>
+    </div>
+    <div class="cu-wall" aria-hidden="true">
+      {% for s in wall %}<span>{% if s.logo %}<img src="{{ s.logo }}" alt="" width="40" height="40">{% endif %}</span>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cu-sec" id="roadmap">
+  <div class="in">
+    <h2>배우고, 만들고, 세상에 내놓는 3단계</h2>
+    <p class="p">처음에는 여러 도구를 익히며 좋아하는 분야를 찾고, 마지막에는 스스로 기획한 작품을 완성해 세상에 내놓습니다.</p>
+    <div class="cu-road">
+      {% for r in roadmap %}
+      <div class="{{ 'main' if r.main }}"><small>{{ r.k }}</small><h3>{{ r.t }}</h3><p>{{ r.d }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cu-sec" style="padding-top: 0;">
+  <div class="in">
+    <h2>기초과정 과목 — {{ cats|length }}개 분야, {{ total }}개 과목</h2>
+    <p class="p">기초과정에서는 아래 언어와 도구를 하나씩 익힙니다. 과목을 누르면 무엇에 쓰이는지, 어떤 교재로 무엇을 만드는지 볼 수 있습니다.</p>
+    <div class="cu-chips" role="navigation" aria-label="분야">
+      {% for c in cats %}<a href="#cat-{{ c.key }}">{{ c.name }}</a>{% endfor %}
+    </div>
+    {% for c in cats %}
+    <div class="cu-cat" id="cat-{{ c.key }}">
+      <h3>{{ c.name }}</h3>
+      <p>{{ c.desc }}</p>
+      <div class="cu-grid">
+        {% for s in c['items'] %}
+        <a class="cu-card" href="/curriculum/{{ s.slug }}">
+          <span class="cu-logo">{{ logo(s) }}</span>
+          <span class="tx">
+            <b>{{ s.name }}{% if s.hot %}<span class="cu-hot">인기</span>{% endif %}</b>
+            <em>{{ s.en }}</em>
+            <span class="use">{{ s.use }}</span>
+            <span class="age">{{ s.age }}</span>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cu-sec cu-bg">
+  <div class="in">
+    <h2>모든 과정에 함께하는 공부 습관</h2>
+    <p class="p">어떤 과목을 배우든 함께하는 우리 학원만의 기본기입니다.</p>
+    <div class="cu-habits">
+      {% for h in habits %}
+      {% if h.href %}<a href="{{ h.href }}"{% if h.href.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{% else %}<div>{% endif %}
+        <b>{{ h.t }}</b><p>{{ h.d }}</p>
+      {% if h.href %}</a>{% else %}</div>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cu-sec">
+  <div class="in cu-faq">
+    <h2>커리큘럼 자주 묻는 질문</h2>
+    {% for q, a in faq %}
+    <details><summary>{{ q }}</summary><p>{{ a }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+
+{% include "site/components/curriculum_cta.html" %}
+{% endblock %}

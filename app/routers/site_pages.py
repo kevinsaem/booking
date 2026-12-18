@@ -2,7 +2,7 @@
 # 홈페이지 라우터 (kevinsaem_2026에서 통합)
 # 라우트: /, /youth, /adult, /corporate, /autobiography, /privacy, /refund, /tuition/*
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from app.database import execute_query
@@ -34,6 +34,29 @@ async def autobiography(request: Request) -> HTMLResponse:
 @router.get("/corporate", response_class=HTMLResponse)
 async def corporate(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/corporate.html")
+
+
+@router.get("/curriculum", response_class=HTMLResponse)
+async def curriculum(request: Request) -> HTMLResponse:
+    """커리큘럼 대문 — 3단계 로드맵 + 분야별 과목 카드 (2026-12-18)."""
+    from app.services import curriculum as cu
+    wall_slugs = ["claude-code", "chatgpt", "gemini", "roblox", "unity", "python", "unreal", "scratch",
+                  "arduino", "blender", "flutter", "react", "godot", "n8n", "html-css", "microbit", "canva", "javascript"]
+    ctx = {"cats": cu.CATS, "total": len(cu.SLUGS), "roadmap": cu.ROADMAP, "habits": cu.COMMON_HABITS,
+           "faq": cu.HUB_FAQ, "wall": [cu.BY_SLUG[s] for s in wall_slugs], "jsonld": cu.hub_jsonld()}
+    return templates.TemplateResponse(request, "site/curriculum.html", ctx)
+
+
+@router.get("/curriculum/{slug}", response_class=HTMLResponse)
+async def curriculum_subject(request: Request, slug: str) -> HTMLResponse:
+    """과목 페이지 — 53과목 공통 틀. 없는 과목은 404."""
+    from app.services import curriculum as cu
+    s = cu.get_subject(slug)
+    if not s:
+        raise HTTPException(status_code=404)
+    ctx = {"s": s, "title": cu.page_title(s), "description": cu.page_description(s),
+           "jsonld": cu.subject_jsonld(s), "josa": cu.josa}
+    return templates.TemplateResponse(request, "site/curriculum_subject.html", ctx)
 
 
 @router.get("/mymission")
