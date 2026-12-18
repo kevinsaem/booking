@@ -5,14 +5,26 @@
     <span style="font-size: var(--fs-subtitle); font-weight: 800; letter-spacing: -0.5px;">케빈샘<span style="color: var(--brand);">AI</span>코딩</span>
   </a>
   <div class="nlinks" id="nav-links">
-    <a href="/youth">청소년 코딩</a>
-    <a href="/adult">성인1:1AI활용</a>
-    <a href="/corporate">기업 AI자동화</a>
-    <a href="/autobiography">AI자서전출판</a>
-    <a href="/campus">캠퍼스</a>
-    <a href="/services">우리가 만든 서비스</a>
+    {# 2026-12-18 원장 결정: 메뉴 9개 → 4개 묶음(교육과정▾ · 세이런 · 학원 소개▾ · 소식·블로그), 커리큘럼 추가 #}
+    <div class="ndrop">
+      <a href="#" role="button" class="ndrop-t" aria-haspopup="true" aria-expanded="false">교육과정</a>
+      <div class="ndrop-m">
+        <a href="/youth">청소년 코딩</a>
+        <a href="/curriculum">커리큘럼</a>
+        <a href="/adult">성인1:1AI활용</a>
+        <a href="/corporate">기업 AI자동화</a>
+        <a href="/autobiography">AI자서전출판</a>
+      </div>
+    </div>
     <a href="https://game.kevinsaem.com/saylearn.html" target="_blank" rel="noopener">세이런</a>
-    <a href="/plaza" target="_blank" rel="noopener">작품소개</a>
+    <div class="ndrop">
+      <a href="#" role="button" class="ndrop-t" aria-haspopup="true" aria-expanded="false">학원 소개</a>
+      <div class="ndrop-m">
+        <a href="/campus">캠퍼스</a>
+        <a href="/plaza" target="_blank" rel="noopener">작품소개</a>
+        <a href="/services">우리가 만든 서비스</a>
+      </div>
+    </div>
     <a href="/blog">소식·블로그</a>
     <a href="/#cta" class="cta-nav">상담 예약</a>
     <a href="https://game.kevinsaem.com/" class="cta-nav login-nav" target="_blank" rel="noopener"
@@ -37,7 +49,8 @@ function toggleMobileMenu() {
     links.classList.add('mob-open');
     links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:52px;right:20px;background:white;padding:16px 24px;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,0.1);gap:12px;z-index:101;border:1px solid #E2E8F0;';
     var allLinks = links.querySelectorAll('a');
-    allLinks.forEach(function(a) { a.style.color = '#334155'; });
+    // 버튼(상담 예약·수강생 로그인)은 제 색 유지 — 덮어쓰면 로그인 버튼 글자가 흰 바탕에 흰색으로 사라짐
+    allLinks.forEach(function(a) { if (!a.classList.contains('cta-nav')) a.style.color = '#334155'; });
   }
 }
 document.addEventListener('click', function(e) {
@@ -47,6 +60,21 @@ document.addEventListener('click', function(e) {
     links.classList.remove('mob-open');
     links.removeAttribute('style');
   }
+});
+// 묶음 메뉴(교육과정·학원 소개) — PC는 마우스 올리면 펼침(CSS), 클릭·터치로도 열고 닫기
+document.querySelectorAll('#nav-links .ndrop-t').forEach(function(t) {
+  t.addEventListener('click', function(e) {
+    e.preventDefault(); e.stopPropagation();
+    var d = t.parentNode, open = !d.classList.contains('open');
+    document.querySelectorAll('#nav-links .ndrop.open').forEach(function(x) { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    if (open) { d.classList.add('open'); t.setAttribute('aria-expanded', 'true'); }
+  });
+});
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.ndrop')) document.querySelectorAll('#nav-links .ndrop.open').forEach(function(x) { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') document.querySelectorAll('#nav-links .ndrop.open').forEach(function(x) { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
 });
 // 메뉴 내 링크 클릭 시 자동 닫기
 var navLinks = document.querySelectorAll('#nav-links a');
