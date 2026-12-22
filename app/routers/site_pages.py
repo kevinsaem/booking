@@ -21,6 +21,18 @@ async def youth(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/youth.html")
 
 
+@router.get("/teen", response_class=HTMLResponse)
+async def teen(request: Request) -> HTMLResponse:
+    """중등 — 고민(스스로 공부 못하는 이유)으로 시작, 세이런 → 코딩·AI 진로 (2026-12-22)"""
+    return templates.TemplateResponse(request, "site/teen.html")
+
+
+@router.get("/elementary", response_class=HTMLResponse)
+async def elementary(request: Request) -> HTMLResponse:
+    """초등 — 고민(보는 아이→만드는 아이)으로 시작, 세이런 → 학년별 시작 → 작품 (2026-12-22)"""
+    return templates.TemplateResponse(request, "site/elementary.html")
+
+
 @router.get("/adult", response_class=HTMLResponse)
 async def adult(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/adult.html")

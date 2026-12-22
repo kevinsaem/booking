@@ -13,6 +13,8 @@ from app.database import execute_query, DB_MODE
 LANDING_PAGES = {
     "/": "홈 (메인)",
     "/youth": "청소년 코딩",
+    "/teen": "중등",
+    "/elementary": "초등",
     "/adult": "성인 1:1 AI활용",
     "/corporate": "기업 AI교육",
     "/autobiography": "AI자서전 출판",

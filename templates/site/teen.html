@@ -1,0 +1,228 @@
+{% extends "site/base.html" %}
+{# 2026-12-22 중등 페이지 신설 — 전달 문서(초·중 분리) + 원장 결정:
+   과목명(국영수) 대신 고민 키워드·'언어·외국어·수리·탐구 영역' / 시간표만 공개, 교습비는 상담 안내 /
+   첫 화면에 AI·코딩 없음(고민으로 시작) — 순서: 공감 → 원인 → 해결(세이런) → 진로 → 시간 안내 → 사례 → FAQ·상담 #}
+
+{% block title %}안산 중학생 공부습관 잡는 법 | 스스로 묻는 힘 | 케빈샘{% endblock %}
+{% block description %}안산 선부동·초지동 중학생, 학원 다녀도 스스로 공부 안 되는 이유는 '모르는 게 쌓인 것'입니다. 언어·외국어·수리·탐구 영역을 스스로 묻는 힘으로 다시 쌓는 케빈샘 세이런.{% endblock %}
+{% block canonical %}https://www.kevinsaem.com/teen{% endblock %}
+{% block og_title %}{{ self.title() }}{% endblock %}
+{% block og_description %}{{ self.description() }}{% endblock %}
+{% block og_url %}https://www.kevinsaem.com/teen{% endblock %}
+
+{% block head_extra %}
+<meta name="keywords" content="안산 중학생 공부습관, 중학생 스스로 공부, 안산 선부동 중학생 학원, 중학생 공부 안 하는 이유, 안산 초지동 중등, 중학생 자기주도학습, 예비중 공부, 세이런, 케빈샘">
+<style>
+  .tn-lead { max-width: 640px; }
+  .tn-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+  .tn-3 .it { padding: 22px 20px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); text-align: left; word-break: keep-all; }
+  .tn-3 .it b { display: block; font-size: var(--fs-body-lg); color: var(--ink); margin-bottom: 6px; }
+  .tn-3 .it span { font-size: var(--fs-base); color: var(--ink3); line-height: 1.7; }
+  .tn-areas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+  .tn-areas span { padding: 8px 16px; border-radius: 999px; background: var(--youth-bg); color: var(--youth); font-weight: 700; font-size: var(--fs-base); }
+  .tn-road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; counter-reset: rd; }
+  .tn-road .st { padding: 22px 20px; border-radius: 14px; background: var(--dark-surface); text-align: left; word-break: keep-all; }
+  .tn-road .st .n { font-size: var(--fs-sm); font-weight: 700; color: var(--youth); letter-spacing: 1px; }
+  .tn-road .st b { display: block; font-size: var(--fs-body-lg); margin: 6px 0 4px; color: var(--ink); }
+  .tn-road .st span { font-size: var(--fs-base); color: var(--ink3); line-height: 1.7; }
+  .tn-tbl { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: var(--fs-base); }
+  .tn-tbl th, .tn-tbl td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; word-break: keep-all; }
+  .tn-tbl th { width: 28%; color: var(--ink3); font-weight: 600; background: var(--dark-surface); }
+  .tn-tbl td { color: var(--ink); }
+  .tbd { background: #FFF3BF; color: #7A5B00; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+  .tn-faq { margin-top: 28px; }
+  .tn-faq .q { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .tn-faq h3 { font-size: var(--fs-body); font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+  .tn-faq p { font-size: var(--fs-base); color: var(--ink3); line-height: 1.8; word-break: keep-all; }
+  .tn-img { border-radius: 14px; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .tn-ph3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+  .tn-ph3 figure, .tn-ph2 figure { margin: 0; }
+  .tn-ph3 img, .tn-ph2 img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; display: block; }
+  .tn-ph3 figcaption, .tn-ph2 figcaption { font-size: var(--fs-sm); color: var(--ink4); margin-top: 6px; text-align: left; }
+  .tn-ph2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 28px; }
+  .tn-vid { max-width: 760px; margin: 36px auto 0; text-align: left; }
+  .tn-other { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  @media (max-width: 768px) {
+    .tn-3, .tn-road, .tn-ph3 { grid-template-columns: 1fr; }
+    .tn-tbl th { width: 34%; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "중학생 세이런 — 스스로 묻는 공부 습관",
+  "description": "학원을 다녀도 스스로 공부하지 못하는 중학생을 위한 과정. 막힌 지점으로 돌아가 언어·외국어·수리·탐구 영역을 스스로 질문하며 다시 쌓고, 기초가 잡히면 코딩과 AI로 이어집니다.",
+  "educationalLevel": "중학생",
+  "provider": { "@id": "https://www.kevinsaem.com/#org" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "중1부터 코딩을 시작해도 늦지 않을까요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "늦지 않습니다. 대부분의 학생이 코딩을 처음 접한 상태에서 시작합니다. 케빈샘은 먼저 스스로 묻는 공부 습관을 잡고, 기초가 잡히면 코딩과 AI로 넘어갑니다. 아이마다 진도를 따로 잡는 개인 맞춤 수업 진도라 시작 시기보다 지금의 수준이 더 중요합니다." } },
+    { "@type": "Question", "name": "다른 학원과 병행할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네, 병행할 수 있습니다. 학교와 다른 학원 일정에 맞춰 요일과 시간을 정합니다." } },
+    { "@type": "Question", "name": "교습비는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "교습비는 상담 때 교육청에 신고한 교습비를 그대로 안내해 드립니다. 카카오톡이나 전화로 편하게 물어봐 주세요." } },
+    { "@type": "Question", "name": "상담은 어떻게 신청하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "카카오톡 상담, 전화(선부 0507-1307-9398, 초지 0507-1396-6533), 네이버 예약으로 신청할 수 있습니다. 월요일부터 토요일까지 오전 10시 50분부터 밤 10시까지 상담합니다." } }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- ① 공감 -->
+<section class="hero hero-dark hero-short">
+  <div class="hero-video" style="background: url('/static/site/images/real_youth_class1.jpg') center/cover no-repeat;"></div>
+  <div class="hero-overlay" style="background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(10,30,60,0.8) 100%);"></div>
+  <div class="hero-content">
+    <div class="tag-line" style="color: rgba(120,200,230,0.95);">중등 · 공부 습관</div>
+    <h1 style="word-break: keep-all;">학원을 다녀도 중학생이<br>스스로 공부하지 못하는 이유</h1>
+    <p class="sub" style="word-break: keep-all;">문제집을 바꿔도, 과외를 붙여도 그때뿐이라면 —<br>원인은 <strong>모르는 것이 쌓인 것</strong>입니다.</p>
+    <div class="hero-ctas">
+      <a href="https://booking.naver.com/booking/13/bizes/535076" class="btn btn-youth" target="_blank" rel="noopener">상담 예약</a>
+      <a href="/curriculum" class="btn btn-t">중등 커리큘럼 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ② 원인 진단 -->
+<section class="sec" style="background: var(--white);">
+  <div class="sec-inner center">
+    <p class="sec-tag rv" style="color: var(--youth);">왜 무너지는가</p>
+    <h2 class="sec-h rv" style="word-break: keep-all;">게을러서가 아니라,<br>모르는 게 쌓여서입니다</h2>
+  </div>
+  <div class="sec-inner" style="margin-top: 36px;">
+    <div class="step-split rv">
+      <div><img src="/static/site/images/15.jpeg" alt="막힌 지점을 멘토와 함께 짚어 보는 학생" class="tn-img" loading="lazy"></div>
+      <div style="word-break: keep-all; text-align: left;">
+    <p class="sec-p tn-lead" style="word-break: keep-all; text-align: left; margin: 0;">중1에 한 번 막힌 지점이 있으면 그 위에 다음 내용이 얹히지 않습니다. 두 개, 세 개 쌓이면 수업이 외국어처럼 들립니다.</p>
+    <p class="sec-p tn-lead" style="word-break: keep-all; margin-top: 12px; text-align: left;">그래서 책을 펴도 재미가 없고, 아이는 자연스럽게 피하게 됩니다. 이 아이에게 필요한 건 더 많은 분량이 아니라, <strong style="color: var(--ink);">막힌 그 지점으로 돌아가 알 때까지 들여다보는 경험</strong>입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 해결 — 세이런 (자세한 설명은 /winter, 여기선 짧게) -->
+<section class="sec" style="background: linear-gradient(180deg,#F0F8FC,#FFFFFF);">
+  <div class="sec-inner center">
+    <p class="sec-tag rv" style="color: var(--youth);">세이런(SayLearn)</p>
+    <h2 class="sec-h rv" style="word-break: keep-all;">선생님이 묻는 공부가 아니라,<br>아이가 묻는 공부</h2>
+    <div class="tn-3 rv">
+      <div class="it"><b>정답을 바로 떠먹이지 않습니다</b><span>힌트를 한 단계씩만 주고, 마지막 한 걸음은 아이가 스스로 내딛게 합니다.</span></div>
+      <div class="it"><b>모르면 모른다고 말하게 합니다</b><span>어디서 막혔는지 자기 말로 설명하는 순간, 막힌 지점이 보입니다.</span></div>
+      <div class="it"><b>알 때까지 다시 들여다봅니다</b><span>넘어가지 않고 돌아갑니다. 쌓인 것을 하나씩 걷어냅니다.</span></div>
+    </div>
+    <div class="tn-areas rv"><span>언어 영역</span><span>외국어 영역</span><span>수리 영역</span><span>탐구 영역</span></div>
+    <p class="sec-p rv tn-lead" style="word-break: keep-all; margin-top: 20px;">네 영역은 코딩을 배우기 위한 생각의 기초입니다. 묻고, 설명하고, 서술하는 힘이 자라면 서술형·수행평가처럼 학교 공부를 따라가는 힘도 함께 붙습니다.</p>
+    <div class="vid-box tn-vid rv">
+      <div class="vw"><iframe src="https://www.youtube.com/embed/NGSWvl4FRW8" title="다시 물어봐도 돼 - 질문이 두려운 아이에게" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="vc">다시 물어봐도 돼 — 질문이 두려운 아이에게 · 케빈샘이 AI로 만든 뮤직비디오</div>
+    </div>
+    <div class="hero-ctas rv" style="justify-content: center; margin-top: 24px;">
+      <a href="/winter" class="btn btn-youth">세이런 자세히 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 진로 — AI·코딩은 여기서 처음 등장 -->
+<section class="sec" style="background: var(--white);">
+  <div class="sec-inner center">
+    <p class="sec-tag rv" style="color: var(--youth);">그다음</p>
+    <h2 class="sec-h rv" style="word-break: keep-all;">기초가 잡히면,<br>코딩과 AI로 넘어갑니다</h2>
+    <p class="sec-p rv tn-lead" style="word-break: keep-all;">2022 개정 교육과정으로 학교 정보 수업이 두 배로 늘었습니다. 초등학교는 34시간, 중학교는 68시간 이상입니다. 기초가 단단한 아이는 코딩을 배울 때 막히는 지점이 적습니다.</p>
+    <div class="tn-road rv">
+      <div class="st"><div class="n">1단계</div><b>기초 — 세이런</b><span>스스로 묻고 설명하는 습관을 잡습니다.</span></div>
+      <div class="st"><div class="n">2단계</div><b>만들기 — 파이썬·앱</b><span>생각한 것을 직접 프로그램과 앱으로 만듭니다.</span></div>
+      <div class="st"><div class="n">3단계</div><b>진로 — 특성화고·디미고·SW</b><span>만든 것을 바탕으로 진로를 정합니다.</span></div>
+    </div>
+    <div class="tn-ph3 rv">
+      <figure><img src="/static/site/images/real_youth_coding.jpg" alt="직접 프로그램을 만드는 학생들" loading="lazy"><figcaption>직접 만들어 보는 수업</figcaption></figure>
+      <figure><img src="/static/site/images/campus/sunbu_08_app_dev.jpg" alt="앱을 개발하는 수강생" loading="lazy"><figcaption>앱 만들기</figcaption></figure>
+      <figure><img src="/static/site/images/12.jpeg" alt="대회에 참가한 수강생들" loading="lazy"><figcaption>대회 참가</figcaption></figure>
+    </div>
+    <div class="vid-box tn-vid rv">
+      <div class="vw"><iframe src="https://www.youtube.com/embed/ptEaskdaGLA" title="안산 코딩 청소년 연구원 인터뷰" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="vc">안산 코딩 청소년 연구원 인터뷰 — 수강생이 직접 이야기합니다</div>
+    </div>
+    <div class="hero-ctas rv" style="justify-content: center; margin-top: 28px;">
+      <a href="/curriculum" class="btn btn-t" style="color: var(--youth); border-color: var(--youth);">전체 커리큘럼 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 객관 정보 — 시간표만 공개, 교습비는 상담 안내(원장 결정 2026-12-22) -->
+<section class="sec" style="background: var(--dark-surface);">
+  <div class="sec-inner" style="max-width: 740px;">
+    <p class="sec-tag rv center" style="color: var(--youth);">수업 안내</p>
+    <h2 class="sec-h rv center" style="word-break: keep-all;">수업 시간을 그대로 안내합니다</h2>
+    <p class="sec-p rv center" style="word-break: keep-all;">정해진 시간표가 따로 없습니다. 월요일부터 토요일까지, 운영 시간 안에서 원하는 요일과 시간을 골라 정합니다. 학교·다른 학원과 병행할 수 있습니다.</p>
+    <table class="tn-tbl rv">
+      <tr><th>요일</th><td>월~토 중 원하는 요일 (일요일 휴무)</td></tr>
+      <tr><th>시간</th><td>운영 시간(월~토 10:50~22:00) 안에서 원하는 시간</td></tr>
+      <tr><th>주 횟수·정원</th><td>상담 때 아이 일정에 맞춰 안내해 드립니다</td></tr>
+      <tr><th>교습비</th><td>상담 때 교육청에 신고한 교습비를 그대로 안내해 드립니다</td></tr>
+      <tr><th>캠퍼스</th><td>선부 캠퍼스(선부로 183 화성프라자 8층) · 초지 캠퍼스(초지로 118 대일타운 4층)</td></tr>
+    </table>
+    <div class="tn-ph2 rv">
+      <figure><img src="/static/site/images/campus/sunbu_02_space_full.jpg" alt="선부 캠퍼스 수업 공간" loading="lazy"><figcaption>선부 캠퍼스</figcaption></figure>
+      <figure><img src="/static/site/images/campus/choji_class_03.jpg" alt="초지 캠퍼스 수업 공간" loading="lazy"><figcaption>초지 캠퍼스</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+{# ⑥ 사례 — 실제 중등 사례가 생기면 되살림(원장 결정 2026-12-22: 지어내지 않고 일단 뺌)
+<!-- ⑥ 사례 -->
+<section class="sec" style="background: var(--white);">
+  <div class="sec-inner center">
+    <p class="sec-tag rv" style="color: var(--youth);">달라진 아이</p>
+    <h2 class="sec-h rv" style="word-break: keep-all;">질문을 안 하던 아이가,<br>먼저 손을 들기까지</h2>
+    <p class="sec-p rv"><span class="tbd">[확인 필요: 중등 실제 사례 1~2개, 익명 처리]</span></p>
+  </div>
+</section>
+
+#}
+<!-- ⑦ FAQ -->
+<section class="sec" style="background: var(--white); padding-top: 0;">
+  <div class="sec-inner" style="max-width: 740px;">
+    <p class="sec-tag rv center" style="color: var(--youth);">FAQ</p>
+    <h2 class="sec-h rv center">자주 묻는 질문</h2>
+    <div class="tn-faq">
+      <div class="q rv"><h3>Q. 중1부터 코딩을 시작해도 늦지 않을까요?</h3>
+        <p><strong style="color: var(--ink);">늦지 않습니다.</strong> 대부분의 학생이 코딩을 처음 접한 상태에서 시작합니다. 케빈샘은 먼저 스스로 묻는 공부 습관을 잡고, 기초가 잡히면 코딩과 AI로 넘어갑니다. 아이마다 진도를 따로 잡는 개인 맞춤 수업 진도라 시작 시기보다 지금의 수준이 더 중요합니다.</p></div>
+      <div class="q rv"><h3>Q. 다른 학원과 병행할 수 있나요?</h3>
+        <p><strong style="color: var(--ink);">네, 병행할 수 있습니다.</strong> 학교와 다른 학원 일정에 맞춰 요일과 시간을 정합니다.</p></div>
+      <div class="q rv"><h3>Q. 교습비는 얼마인가요?</h3>
+        <p>교습비는 상담 때 <strong style="color: var(--ink);">교육청에 신고한 교습비를 그대로</strong> 안내해 드립니다. 카카오톡이나 전화로 편하게 물어봐 주세요.</p></div>
+      <div class="q rv"><h3>Q. 상담은 어떻게 신청하나요?</h3>
+        <p>카카오톡 상담, 전화(선부 0507-1307-9398, 초지 0507-1396-6533), 네이버 예약으로 신청할 수 있습니다. 월요일부터 토요일까지 오전 10시 50분부터 밤 10시까지 상담합니다.</p></div>
+    </div>
+    <div class="tn-other rv" style="margin-top: 36px;">
+      <a href="/elementary" class="btn btn-t" style="color: var(--youth); border-color: var(--youth);">초등학생이라면 → 초등 페이지</a>
+      <a href="/winter" class="btn btn-t" style="color: var(--youth); border-color: var(--youth);">세이런 겨울방학 특강</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-end" id="cta" style="background: linear-gradient(135deg, #1e3a5f, #0f1f3a);">
+  <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.25); z-index: 1;"></div>
+  <div class="inner">
+    <h2 class="rv" style="word-break: keep-all;">막힌 지점부터,<br>다시 함께 들여다봅니다</h2>
+    <p class="cd rv">상담 때 아이가 어디서 막혔는지 함께 찾아 드립니다</p>
+    <div class="cbs rv">
+      <a href="https://booking.naver.com/booking/13/bizes/535076" class="btn btn-youth" target="_blank" rel="noopener">상담 예약</a>
+      <a href="http://pf.kakao.com/_xgnxoUj/chat" class="btn" style="background: #FEE500; color: #3C1E1E;" target="_blank" rel="noopener">카카오톡</a>
+      <a href="/campus" class="btn btn-t">선부점·초지점 지도</a>
+    </div>
+    <div class="info rv">선부 0507-1307-9398 · 초지 0507-1396-6533 · 월~토 10:50-22:00</div>
+  </div>
+</section>
+
+{% endblock %}

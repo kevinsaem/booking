@@ -10,6 +10,8 @@
       <a href="#" role="button" class="ndrop-t" aria-haspopup="true" aria-expanded="false">교육과정</a>
       <div class="ndrop-m">
         <a href="/youth">청소년 코딩</a>
+        <a href="/elementary">초등 코딩</a>
+        <a href="/teen">중등 공부습관·진로</a>
         <a href="/curriculum">커리큘럼</a>
         <a href="/adult">성인1:1AI활용</a>
         <a href="/corporate">기업 AI자동화</a>
@@ -59,6 +61,13 @@ document.addEventListener('click', function(e) {
   if (links.classList.contains('mob-open') && !links.contains(e.target) && !btn.contains(e.target)) {
     links.classList.remove('mob-open');
     links.removeAttribute('style');
+  }
+});
+// 현재 페이지 메뉴 표시(2026-12-22 초·중등 페이지 추가 때) — 주소가 같은 메뉴를 굵게·브랜드색
+document.querySelectorAll('#nav-links a[href^="/"]').forEach(function(a) {
+  if (a.getAttribute('href') === location.pathname && !a.classList.contains('cta-nav')) {
+    a.setAttribute('aria-current', 'page'); a.style.fontWeight = '700'; a.style.color = 'var(--brand)';
+    var dd = a.closest('.ndrop'); if (dd) { var t = dd.querySelector('.ndrop-t'); t.style.color = 'var(--brand)'; t.style.fontWeight = '700'; }
   }
 });
 // 묶음 메뉴(교육과정·학원 소개) — PC는 마우스 올리면 펼침(CSS), 클릭·터치로도 열고 닫기
