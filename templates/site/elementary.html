@@ -77,6 +77,8 @@
   .pg-ba q { display: block; margin-top: 12px; font-size: var(--fs-base); color: var(--ink); line-height: 1.7; quotes: "\201C" "\201D"; }
   .pg-ba small { display: block; margin-top: 6px; font-size: var(--fs-sm); color: var(--ink4); }
   @media (max-width: 768px) { .pg-ba { grid-template-columns: 1fr; } }
+    .pg-mbr { display: none; }
+  @media (max-width: 768px) { .pg-h-long { font-size: 24px; } .pg-mbr { display: inline; } }
   .pg-other { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
   .pg-note { font-size: var(--fs-sm); color: var(--ink4); margin-top: 14px; }
   @media (max-width: 960px) { .pg-chain { grid-template-columns: repeat(2, 1fr); } .pg-areas { grid-template-columns: repeat(2, 1fr); } }
@@ -240,7 +242,7 @@
 <section class="sec" id="fit" style="background: var(--white);">
   <div class="sec-inner center">
     <p class="sec-tag rv" style="color: var(--youth);">이런 아이에게 맞아요</p>
-    <h2 class="sec-h rv" style="word-break: keep-all;">우리 아이 이야기라면,<br>한번 들러 주세요</h2>
+    <h2 class="sec-h rv" style="word-break: keep-all;">혹시 우리 아이 이야기인가요?</h2>
     <ul class="pg-fit rv">
       <li>학원 가기 싫어하는 아이</li>
       <li>따라 하기 수업이 지루하거나 잘 맞지 않았던 아이</li>
@@ -299,7 +301,7 @@
 <section class="sec" style="background: var(--white);">
   <div class="sec-inner" style="max-width: 740px;">
     <p class="sec-tag rv center" style="color: var(--youth);">수업 안내</p>
-    <h2 class="sec-h rv center" style="word-break: keep-all;">수업 시간을 그대로 안내합니다</h2>
+    <h2 class="sec-h rv center pg-h-long" style="word-break: keep-all;">아이의 속도에 맞추어 진행되는<br>개인진도 수업으로<br>수업시간을 자유롭게 <br class="pg-mbr">정할 수 있습니다.</h2>
     <p class="sec-p rv center" style="word-break: keep-all;">정해진 시간표가 따로 없습니다. 월요일부터 토요일까지, 운영 시간 안에서 원하는 요일과 시간을 골라 정합니다. 학교·다른 학원과 병행할 수 있습니다.</p>
     <table class="pg-tbl rv">
       <tr><th>요일</th><td>월~토 중 원하는 요일 (일요일 휴무)</td></tr>
