@@ -12,9 +12,9 @@ from app.database import execute_query, DB_MODE
 # 통계를 수집하는 랜딩페이지 (경로 → 관리자 화면 표시 이름)
 LANDING_PAGES = {
     "/": "홈 (메인)",
-    "/youth": "청소년 코딩",
-    "/teen": "중등",
-    "/elementary": "초등",
+    "/youth": "중·고등과정",
+    "/teen": "중등(→중·고등 이동)",
+    "/elementary": "초등과정",
     "/adult": "성인 1:1 AI활용",
     "/corporate": "기업 AI교육",
     "/autobiography": "AI자서전 출판",

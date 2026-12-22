@@ -21,15 +21,15 @@ async def youth(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/youth.html")
 
 
-@router.get("/teen", response_class=HTMLResponse)
-async def teen(request: Request) -> HTMLResponse:
-    """중등 — 고민(스스로 공부 못하는 이유)으로 시작, 세이런 → 코딩·AI 진로 (2026-12-22)"""
-    return templates.TemplateResponse(request, "site/teen.html")
+@router.get("/teen")
+async def teen(request: Request) -> RedirectResponse:
+    """옛 중등 페이지 → 중·고등과정(/youth)으로 영구 이동 (2026-12-22 원장 결정). 템플릿 teen.html 은 보관만."""
+    return RedirectResponse(url="/youth", status_code=301)
 
 
 @router.get("/elementary", response_class=HTMLResponse)
 async def elementary(request: Request) -> HTMLResponse:
-    """초등 — 고민(보는 아이→만드는 아이)으로 시작, 세이런 → 학년별 시작 → 작품 (2026-12-22)"""
+    """초등과정 — 묻는 습관·다섯 영역 기초(세이런) → 만들기(코딩) (2026-12-22 재기획)"""
     return templates.TemplateResponse(request, "site/elementary.html")
 
 
