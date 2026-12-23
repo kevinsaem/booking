@@ -130,6 +130,11 @@ async def llms_txt():
 async def sitemap():
     return FileResponse("static/sitemap.xml", media_type="application/xml")
 
+@app.get("/BingSiteAuth.xml", include_in_schema=False)
+async def bing_verification():
+    """빙 웹마스터 도구 소유 확인 파일 (2026-12-23 원장 요청)"""
+    return FileResponse("static/BingSiteAuth.xml", media_type="application/xml")
+
 @app.get("/googlef5954532d359599b.html", include_in_schema=False)
 async def google_verification():
     return FileResponse("static/googlef5954532d359599b.html", media_type="text/html")
