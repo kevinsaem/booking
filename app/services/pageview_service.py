@@ -4,10 +4,12 @@
 # - record_pageview(): 방문 1건 기록 (미들웨어에서 호출)
 # 통계 화면은 관리자 시스템 프로젝트에서 조회 전용으로 구현한다.
 # 수집 항목 명세: 작업지시서_접속통계_관리자메뉴.md
+# 2026-12-23: 저장 위치를 옛 MS-SQL → 서버 안 SQLite 파일(pageview_store)로 변경. 상담 버튼 클릭도 기록.
 
 import re
 from urllib.parse import urlparse, parse_qs
 from app.database import execute_query, DB_MODE
+from app.services import pageview_store
 
 # 통계를 수집하는 랜딩페이지 (경로 → 관리자 화면 표시 이름)
 LANDING_PAGES = {
@@ -19,6 +21,10 @@ LANDING_PAGES = {
     "/corporate": "기업 AI교육",
     "/autobiography": "AI자서전 출판",
     "/campus": "캠퍼스",
+    "/curriculum": "커리큘럼",
+    "/reading": "독서·글쓰기",
+    "/winter": "겨울방학 특강",
+    "/typing": "타자 연습",
     "/services": "우리가 만든 서비스",
     "/corporate-survey": "기업 설문",
     "/tuition/youth": "청소년 수강료",
@@ -33,6 +39,21 @@ OUTBOUND_PAGES = {
 }
 
 TRACKED_PAGES = {**LANDING_PAGES, **OUTBOUND_PAGES}
+# 앞부분만 맞으면 기록하는 경로 (커리큘럼 과목별 상세 등)
+TRACKED_PREFIXES = ("/curriculum/",)
+
+_SAFE_PATH = re.compile(r"^/[A-Za-z0-9/_\-]{0,100}$")
+
+
+def is_tracked(path: str) -> bool:
+    return path in TRACKED_PAGES or any(path.startswith(p) for p in TRACKED_PREFIXES)
+
+
+def clean_page_path(raw: str) -> str:
+    """화면에서 보낸 페이지 주소를 안전한 형태로 (모양이 이상하면 '')."""
+    p = (raw or "").split("?")[0].split("#")[0].strip()
+    p = p.rstrip("/") or "/"
+    return p if _SAFE_PATH.match(p) else ""
 
 # 봇/크롤러 User-Agent 키워드 (통계에서 제외)
 _BOT_KEYWORDS = (
@@ -171,25 +192,30 @@ def ensure_pageview_table() -> None:
 
 
 def record_pageview(path: str, query_string: str, referrer: str, user_agent: str, ip: str) -> None:
-    """방문 1건 기록 (실패해도 페이지 응답에는 영향 없음)"""
-    utm_source, utm_medium, utm_campaign = _parse_utm(query_string)
-    execute_query(
-        """INSERT INTO ek_PageView
-           (pv_path, pv_query, pv_referrer, pv_ref_host,
-            pv_utm_source, pv_utm_medium, pv_utm_campaign,
-            pv_device, pv_user_agent, pv_ip, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now','localtime'))""",
-        (
-            path[:100],
-            (query_string or "")[:500],
-            (referrer or "")[:500],
-            _ref_host(referrer)[:100],
-            (utm_source or "")[:100],
-            (utm_medium or "")[:100],
-            (utm_campaign or "")[:200],
-            _device_type(user_agent),
-            (user_agent or "")[:500],
-            (ip or "")[:45],
-        ),
-        fetch="none",
+    """방문 1건 기록 (실패해도 페이지 응답에는 영향 없음 — 호출하는 쪽에서 예외 처리)"""
+    pageview_store.add_event(
+        "view", path,
+        query=query_string or "",
+        referrer=referrer or "",
+        ref_host=_ref_host(referrer),
+        utm=_parse_utm(query_string),
+        device=_device_type(user_agent),
+        user_agent=user_agent or "",
+        ip=ip or "",
+    )
+
+
+def record_click(target: str, page: str, referrer: str, user_agent: str, ip: str) -> bool:
+    """상담 버튼(네이버 예약·카톡·전화) 클릭 1건 기록. 버튼 종류·페이지가 이상하면 버림.
+    같은 사람이 같은 버튼을 10초 안에 또 누르면 한 번으로 친다."""
+    if target not in pageview_store.CLICK_TARGETS:
+        return False
+    page = clean_page_path(page)
+    if not page:
+        return False
+    return pageview_store.add_event(
+        "click", page, target=target,
+        referrer=referrer or "", ref_host=_ref_host(referrer),
+        device=_device_type(user_agent), user_agent=user_agent or "", ip=ip or "",
+        dedupe_seconds=10,
     )

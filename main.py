@@ -15,7 +15,8 @@ from starlette.concurrency import run_in_threadpool
 from app.config import settings
 from app.database import init_db, close_db
 from app.routers import booking_pages, admin_pages, api, auth, payment, teacher_pages, message, agreement, site_pages
-from app.services.pageview_service import TRACKED_PAGES, OUTBOUND_PAGES, is_bot, record_pageview, ensure_pageview_table
+from app.services.pageview_service import OUTBOUND_PAGES, is_bot, is_tracked, record_pageview, record_click
+from app.services.pageview_store import ensure_store as ensure_pageview_store
 
 # 프로덕션 JWT 시크릿 키 검증
 if settings.DB_MODE == "production" and "not-for-production" in settings.JWT_SECRET:
@@ -76,18 +77,41 @@ async def pageview_tracker(request: Request, call_next):
         )
         if (
             request.method == "GET"
-            and path in TRACKED_PAGES
+            and is_tracked(path)
             and ok
             and not is_bot(request.headers.get("user-agent", ""))
         ):
             referrer = request.headers.get("referer", "")
             ua = request.headers.get("user-agent", "")
-            ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() \
-                or (request.client.host if request.client else "")
+            ip = _client_ip(request)
             await run_in_threadpool(record_pageview, path, request.url.query, referrer, ua, ip)
     except Exception as e:
         print(f"⚠️ 방문 기록 실패 (응답에는 영향 없음): {e}")
     return response
+
+
+def _client_ip(request: Request) -> str:
+    return request.headers.get("x-forwarded-for", "").split(",")[0].strip() \
+        or (request.client.host if request.client else "")
+
+
+# 상담 버튼(네이버 예약·카톡·전화) 클릭 기록 — 화면이 navigator.sendBeacon 으로 보냄 (2026-12-23)
+# 본문: t=naver|kakao|tel & p=/youth  (form-urlencoded). 항상 204, 이상한 값은 조용히 버림.
+@app.post("/t/click", include_in_schema=False)
+async def track_click(request: Request):
+    try:
+        ua = request.headers.get("user-agent", "")
+        if not is_bot(ua):
+            from urllib.parse import parse_qs
+            body = (await request.body())[:1000].decode("utf-8", "ignore")
+            q = parse_qs(body)
+            target = (q.get("t") or [""])[0]
+            page = (q.get("p") or [""])[0]
+            await run_in_threadpool(record_click, target, page,
+                                    request.headers.get("referer", ""), ua, _client_ip(request))
+    except Exception as e:
+        print(f"⚠️ 버튼 클릭 기록 실패 (응답에는 영향 없음): {e}")
+    return Response(status_code=204)
 
 
 # SEO: robots.txt, sitemap.xml (static 마운트 전에 등록)
@@ -124,7 +148,10 @@ app.include_router(api.router)             # JSON API: /api/v1/*
 @app.on_event("startup")
 async def startup():
     await init_db()
-    ensure_pageview_table()
+    try:
+        ensure_pageview_store()  # 방문·클릭 기록 파일 (data/pageview.db)
+    except Exception as e:
+        print(f"⚠️ 방문 기록 파일 준비 실패: {e}")
 
 
 @app.on_event("shutdown")

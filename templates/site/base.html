@@ -95,6 +95,21 @@
       });
     }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
     rvEls.forEach(el => rvOb.observe(el));
+    // 상담 버튼 클릭 기록 (네이버 예약·카톡·전화) — 어느 페이지에서 눌렀는지 관리자 접속통계에 집계 (2026-12-23)
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '', t = '';
+      if (/booking\.naver\.com|naver\.me\//.test(h)) t = 'naver';
+      else if (/pf\.kakao\.com/.test(h)) t = 'kakao';
+      else if (/^tel:/.test(h)) t = 'tel';
+      if (!t) return;
+      try {
+        var d = new URLSearchParams({ t: t, p: location.pathname });
+        if (navigator.sendBeacon) navigator.sendBeacon('/t/click', d);
+        else fetch('/t/click', { method: 'POST', body: d, keepalive: true });
+      } catch (_) {}
+    }, true);
   </script>
   {% block scripts %}{% endblock %}
 
