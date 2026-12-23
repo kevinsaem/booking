@@ -79,6 +79,7 @@
   @media (max-width: 768px) { .pg-ba { grid-template-columns: 1fr; } }
     .pg-mbr { display: none; }
   @media (max-width: 768px) { .pg-h-long { font-size: 24px; } .pg-mbr { display: inline; } }
+  .pg-ai-note { position: absolute; right: 14px; bottom: 10px; z-index: 3; font-size: 11px; color: rgba(255,255,255,0.6); }
   .pg-other { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
   .pg-note { font-size: var(--fs-sm); color: var(--ink4); margin-top: 14px; }
   @media (max-width: 960px) { .pg-chain { grid-template-columns: repeat(2, 1fr); } .pg-areas { grid-template-columns: repeat(2, 1fr); } }
@@ -155,7 +156,7 @@
 
 <!-- ① 공감 — 첫 화면엔 AI·코딩 없음 -->
 <section class="hero hero-dark hero-short">
-  <div class="hero-video" style="background: url('/static/site/images/campus/choji_lobby_01.jpg') center/cover no-repeat;"></div>
+  <div class="hero-video" style="background: url('/static/site/images/youth_hero_ai.jpg') center/cover no-repeat;"></div>
   <div class="hero-overlay" style="background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(10,30,60,0.8) 100%);"></div>
   <div class="hero-content">
     <div class="tag-line" style="color: rgba(120,200,230,0.95);">중·고등과정</div>
@@ -166,6 +167,7 @@
       <a href="#admission" class="btn btn-t">입시 준비는 이렇게</a>
     </div>
   </div>
+  <div class="pg-ai-note">AI로 만든 이미지입니다</div>
 </section>
 
 <!-- ② 원인 -->
