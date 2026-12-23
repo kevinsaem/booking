@@ -1,0 +1,31 @@
+# 케빈샘AI코딩학원 (KevinSaem AI Coding Academy)
+
+> 경기도 안산시 단원구 선부동(본원)·초지동에 있는 AI학원. 2018년 개원, 1,439명 수강.
+> 초·중·고는 아이 수준·속도에 맞춘 개인 맞춤 수업 진도와 알 때까지 묻는 학습 방식 '세이런(SayLearn)',
+> 직장인·자영업자는 대면 1:1 AI 활용 수업, 중소기업은 AI 도입·업무자동화 구축과 직원 교육(케빈샘랩)을 한다.
+> 대표 이관희(케빈샘). 선부 본원 0507-1307-9398, 초지 캠퍼스 0507-1396-6533.
+> 운영 월~금 14:00-21:00, 토 10:30-16:00. 성인 1:1은 일요일 예약 가능(선부 본원).
+
+## 고객별 안내
+- [초등과정](https://www.kevinsaem.com/elementary): 아이 수준에서 시작해 차근차근, 충분히 이해할 때까지 묻는 세이런. 다섯 영역 기초 + 엔트리·스크래치로 만들기
+- [중·고등과정](https://www.kevinsaem.com/youth): 막힌 곳부터 한 칸씩 기초를 다시, 서술형·수행평가·면접처럼 입시가 묻는 힘 준비
+- [직장인·성인 1:1 AI 활용](https://www.kevinsaem.com/adult): ChatGPT·Claude Code·Cursor로 내 업무 자동화, 4회 32만 원부터
+- [대표 1:1 AI 컨설팅](https://www.kevinsaem.com/adult#premium): 대표 케빈샘이 업무를 진단하고 자동화를 설계하는 '케빈샘 AI 특별 과정'
+- [기업 AI 도입·업무자동화](https://www.kevinsaem.com/corporate): 무료 진단 → 구축 → 운영 → 담당자 교육·기술이전 (케빈샘랩)
+- [커리큘럼 53개 과목](https://www.kevinsaem.com/curriculum)
+- [겨울방학 특강 세이런](https://www.kevinsaem.com/winter)
+- [캠퍼스 위치](https://www.kevinsaem.com/campus)
+
+## 자주 묻는 질문
+- 아이마다 진도가 다른가요? 네, 초·중·고는 아이마다 진도를 따로 잡는 개인 맞춤 수업 진도입니다(1:1 수업은 성인 과정).
+- 코딩 경험이 없어도 되나요? 네, 대부분 경험 없이 시작합니다.
+- 성인도 다니나요? 네, 40~60대 비전공자도 선부 본원에서 1:1로 배웁니다.
+- 회사 AI 도입을 맡길 수 있나요? 네, 업무를 무료로 진단한 뒤 구축하고 담당자를 교육합니다.
+- 체험 수업이 있나요? 네, 초등 1일 체험이 가능합니다.
+- 학원 차량이 있나요? 네, 안산 전 지역을 운행합니다.
+
+## 채널
+- 네이버 블로그: https://blog.naver.com/lgwanh1
+- 유튜브: https://www.youtube.com/@kevinsaem
+- 카카오톡 채널: https://pf.kakao.com/_xgnxoUj
+- 페이스북: https://www.facebook.com/profile.php?id=61597006891151

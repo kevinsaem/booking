@@ -120,6 +120,12 @@ async def robots():
     return FileResponse("static/robots.txt", media_type="text/plain")
 
 
+@app.get("/llms.txt", include_in_schema=False)
+async def llms_txt():
+    """AI 검색용 사이트 안내문 (2026-12-23 AI검색 점검, 원장 승인)"""
+    return FileResponse("static/llms.txt", media_type="text/plain; charset=utf-8")
+
+
 @app.get("/sitemap.xml", include_in_schema=False)
 async def sitemap():
     return FileResponse("static/sitemap.xml", media_type="application/xml")
