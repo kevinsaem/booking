@@ -156,3 +156,23 @@ token.json          # OAuth 토큰 (gitignore 처리됨)
 너는 내 의도와 결과물 사이에 있어. Workflow를 읽어. 맞는 Tool을 집어. 끝내. 터지면 고치고, 같은 방식으로 다시는 안 터지게 만들어.
 
 꼼수 없이. 추측 없이. 내가 안 봐도 돌아가게 만들어.
+
+---
+
+## 두 폴더가 맞닿는 곳 (홈페이지 booking ↔ 관리자 unified) — 2026-12-24 원장 결정
+
+폴더·저장소는 나눠 둔다(합치지 않음). 대신 **한쪽을 고치면 다른 쪽도 같이 고쳐야 하는 곳**을 여기 적어 두고 매번 챙긴다.
+
+| 바꾸는 것 | 같이 고칠 곳 |
+|---|---|
+| 홈페이지에 새 페이지 추가 (booking `app/routers/site_pages.py`) | unified `app/routers/blog.py` 의 `sitemap()` 주소 목록 + booking `app/services/pageview_service.py` LANDING_PAGES + booking `static/llms.txt` |
+| 커리큘럼 과목 추가·삭제 (booking `app/services/curriculum.py`) | unified `app/routers/blog.py` 의 `_CURRICULUM_SLUGS` |
+| www.kevinsaem.com 의 `/admin /student /parent /mentor /auth /m /blog /startup /ai-check /s/ /w/ /r-ad/ /mkt-report/ /surem/ /health /sitemap.xml /robots.txt` | 이 주소들은 **unified(8600)** 가 보여 준다. 나머지 주소는 booking(8500). 갈림길은 서버 nginx `/etc/nginx/sites-enabled/kevinsaem` (booking.kevinsaem.com 은 `.../booking`) |
+| 그림·파일 경로 `/static/css/ /static/js/ /static/images/ /static/uploads/` | www 에서는 **/opt/admin/app/static/** 에서 나간다. booking 페이지용 파일은 `static/site/` 에 둔다(booking `static/css` 등에 두면 www 에서 안 보임) |
+| 짧은 영상·뮤직비디오 파일 | unified `app/static/uploads/shorts/` 에 저장 → 주소는 `https://www.kevinsaem.com/static/uploads/shorts/...` |
+| 새 글이 생기면 빙에 알림(IndexNow) | 키 파일은 booking `/f2c4bb8354114fa69d8ce745f0630453.txt`, 보내는 프로그램은 unified `tools/indexnow_submit.py` (서버 cron `/etc/cron.d/admin-indexnow` 매시 17분). 키를 바꾸면 두 곳 다 |
+| 학생 게임웹 세이런 안내 `game.kevinsaem.com/saylearn.html` | www `/elementary /youth /winter` 로 링크. 이 주소를 바꾸면 게임웹 saylearn.html 도. www `/saylearn` 은 이 화면으로 넘겨 준다 |
+| 데이터베이스 | 세 프로젝트(booking·unified·게임웹)가 **같은 DB** 를 쓴다. 기존 테이블·컬럼 ALTER/DROP 금지 |
+
+- booking 의 `static/sitemap.xml`·`/sitemap.xml` 라우트는 www 에서는 쓰이지 않는다(www 사이트맵은 unified 가 만든다).
+- 깃 원격: booking 폴더 → github `kevinsaem/booking`, unified 폴더 → github `kevinsaem/kevinsaem_unified` 하나씩만. 서로의 저장소를 원격으로 걸지 않는다.
