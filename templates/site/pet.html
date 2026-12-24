@@ -52,7 +52,7 @@ h1{font-size:clamp(36px,6.4vw,54px)}.hero p{font-size:17px;max-width:28em}
 <style>
 form{max-width:680px;margin:auto}h2{font-size:32px;margin-bottom:8px}#form>h2,#form>h2+p{text-align:center}
 fieldset{border:0;background:#fff;border-radius:30px;padding:26px clamp(16px,4vw,32px);margin:24px 0 0;box-shadow:0 5px 0 #f6dfca}legend{float:left;width:100%;font:400 25px Jua,sans-serif;padding:0 0 0 38px;margin-bottom:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23f59a8b'%3E%3Cellipse cx='30' cy='40' rx='15' ry='12'/%3E%3Cellipse cx='11' cy='27' rx='6' ry='8'/%3E%3Cellipse cx='23' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='38' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='50' cy='27' rx='6' ry='8'/%3E%3C/g%3E%3C/svg%3E") 0 3px/28px no-repeat}legend+*{clear:both}
-label.f{display:block;font:400 18px Jua,sans-serif;margin-top:16px}small{font-size:14px;font-weight:400;display:block}
+label.f{display:block;font:400 18px Jua,sans-serif;margin-top:16px}textarea{resize:vertical;line-height:1.5}.wish-note{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:6px 4px 0;color:#8a5a44}.wish-note span:last-child{white-space:nowrap;color:#8a6a58}small{font-size:14px;font-weight:400;display:block}
 input:not([type=radio],[type=checkbox],[type=file]),textarea{width:100%;font:16px "Noto Sans KR",sans-serif;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-top:6px;min-height:52px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}input::placeholder{color:#8a6a58}.pick label{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:9px 20px;min-height:46px;cursor:pointer}
@@ -80,7 +80,7 @@ input:not([type=radio],[type=checkbox],[type=file]),textarea{width:100%;font:16p
 <p>코끝부터 꼬리까지</p></div></div>
 <p style="text-align:center;margin:10px 0 0">밝은 곳에서, 사람 없이 찍어 주세요.</p>
 <div class="two"><label class="f" for="pet">이름<input id="pet" maxlength="20" placeholder="예: 호두"></label>
-<label class="f" for="trait">특징 (선택)<input id="trait" maxlength="100" placeholder="예: 간식 앞에서만 얌전해요"></label></div>
+<label class="f" for="trait">특징 (선택)<input id="trait" maxlength="100" placeholder="예: 간식 앞에서만 얌전해요"></label><label class="f" for="wish">우리 아이가 했으면 하는 말 (선택)<textarea id="wish" maxlength="100" rows="3" placeholder="예) 엄마 아빠, 새해에도 산책 많이 가요!"></textarea></label><p id="wishNote" class="wish-note"><span>영상 길이와 분위기에 맞게 조금 각색될 수 있어요.</span><span id="wishCount">0/100</span></p></div>
 <label class="f" id="k1">종류</label><div class="pick" role="radiogroup" aria-labelledby="k1"><label><input type="radio" name="kind" value="강아지" checked>강아지</label><label><input type="radio" name="kind" value="고양이">고양이</label><label><input type="radio" name="kind" value="기타">다른 친구</label></div>
 <label class="f" id="k2">목소리</label><div class="pick" role="radiogroup" aria-labelledby="k2"><label><input type="radio" name="voice" value="남자아이" checked>남자아이</label><label><input type="radio" name="voice" value="여자아이">여자아이</label></div>
 <label class="f" id="k3">인사</label><div class="pick" role="radiogroup" aria-labelledby="k3"><label><input type="radio" name="greet" value="새해 인사" checked>새해 인사</label><label><input type="radio" name="greet" value="감사 인사">감사 인사</label></div>
@@ -141,7 +141,7 @@ if(saved&&saved.no){showDone(saved.no,saved.pet);loadStatus().catch(()=>{})}
 else loadStatus().then(s=>s.open?left(s.left):closed()).catch(()=>{$('left').textContent='무료, 선착순'});
 
 // 쓰던 글자는 새로 고쳐도 남게 (사진은 다시 골라야 함)
-const TEXT_IDS=['pet','trait','owner','phone'];
+const TEXT_IDS=['pet','trait','wish','owner','phone'];
 try{const d=JSON.parse(sessionStorage.getItem(DRAFT_KEY)||'{}');TEXT_IDS.forEach(k=>{if(d[k])$(k).value=d[k]});['kind','voice','greet'].forEach(n=>{if(d[n]){const el=document.querySelector(`[name=${n}][value="${CSS.escape(d[n])}"]`);if(el)el.checked=true}})}catch(_){}
 $('form').addEventListener('input',()=>{try{const d={};TEXT_IDS.forEach(k=>d[k]=$(k).value);['kind','voice','greet'].forEach(n=>d[n]=val(n));sessionStorage.setItem(DRAFT_KEY,JSON.stringify(d))}catch(_){}});
 
@@ -159,8 +159,9 @@ for(const k of['front','side'])$(k).onchange=async e=>{
   try{photos[k]=await shrink(f)}catch(x){$('err').textContent=x&&x.big?'사진이 너무 커요(15MB까지). 다른 사진을 골라 주세요.':'열 수 없는 사진이에요. JPG나 PNG 사진으로 골라 주세요.'}
   e.target.value='';show();
 };
+const wishCount=()=>{$('wishCount').textContent=$('wish').value.length+'/100'};$('wish').addEventListener('input',wishCount);
 $('phone').onblur=()=>{const d=$('phone').value.replace(/\D/g,'');if(/^01\d{8,9}$/.test(d))$('phone').value=d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3')};
-const FIELD_ID={front:'front',side:'side',petName:'pet',trait:'trait',ownerName:'owner',phone:'phone',agreePrivacy:'c1',agreePhoto:'c2',agreeBranding:'c3',agreeYoutube:'c4'};
+const FIELD_ID={front:'front',side:'side',petName:'pet',trait:'trait',wish:'wish',ownerName:'owner',phone:'phone',agreePrivacy:'c1',agreePhoto:'c2',agreeBranding:'c3',agreeYoutube:'c4'};
 $('form').onsubmit=async e=>{
   e.preventDefault();if(busy)return;
   const bad=(id,t)=>{$('err').textContent=t;const el=$(id);if(el){el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}};
@@ -177,7 +178,7 @@ $('form').onsubmit=async e=>{
     if(!csrf)await loadStatus();
     const fd=new FormData();
     fd.append('front',photos.front.blob,'front.jpg');fd.append('side',photos.side.blob,'side.jpg');
-    const fields={petName:pet,kind:val('kind'),trait:$('trait').value.trim(),voice:val('voice'),greeting:val('greet'),ownerName:$('owner').value.trim(),phone:$('phone').value,
+    const fields={petName:pet,kind:val('kind'),trait:$('trait').value.trim(),wish:$('wish').value.trim(),voice:val('voice'),greeting:val('greet'),ownerName:$('owner').value.trim(),phone:$('phone').value,
       agreePrivacy:$('c1').checked?'1':'',agreePhoto:$('c2').checked?'1':'',agreeBranding:$('c3').checked?'1':'',agreeYoutube:$('c4').checked?'1':'',agreeMarketing:$('c5').checked?'1':'',
       from:FROM,website:$('website').value,csrf};
     for(const[k,v]of Object.entries(fields))fd.append(k,v);
@@ -212,6 +213,6 @@ function upload(fd){
   });
 }
 $('top').onclick=()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-show();
+show();wishCount();
 }
 </script></body></html>
