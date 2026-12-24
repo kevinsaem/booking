@@ -28,6 +28,9 @@ def test_pet_page_renders_with_seo_and_no_prototype_leftovers() -> None:
     assert 'id="wish" maxlength="100"' in t and "우리 아이가 했으면 하는 말 (선택)" in t
     assert "영상 길이와 분위기에 맞게 조금 각색될 수 있어요." in t and "wish:$('wish').value.trim()" in t
     assert 'id="prog"' in t and "upload.onprogress" in t and 'id="top"' in t and "첫 화면으로 가기" in t
+    # 신청 끝: 카톡 1:1 채팅으로 이름·번호 꼭 보내기 강조 (원장 지시 2026-12-24)
+    assert "꼭 해 주세요" in t and "1:1 채팅으로" in t and "문구 복사하고 1:1 채팅하기" in t
+    assert "보호자: ${owner}" in t and "휴대폰: ${fmtPhone(phone)}" in t
 
 
 def test_pet_static_assets() -> None:
