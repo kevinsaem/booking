@@ -35,6 +35,7 @@ def test_pet_page_renders_with_seo_and_no_prototype_leftovers() -> None:
     assert 'id="sido"' in t and 'id="sigungu"' in t and "API+'/regions'" in t and "사는 지역(시·군)" in t
     assert 'id="waitNote"' in t and "예비로 신청하기" in t and "예비 ${waitNo}번으로 신청됐어요" in t
     # 이미 신청된 번호 → 알림 창 + 휴대폰 번호 칸으로 (2026-12-24)
+    assert "완성 영상을 학원 유튜브·인스타그램·페이스북·블로그에 공개해요." in t  # 2026-12-25 동의 범위 확대
     assert '<dialog id="dup"' in t and "이미 신청된 번호예요" in t and "휴대폰 번호 고치기" in t and "dupAlert()" in t
 
 

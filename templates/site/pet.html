@@ -99,7 +99,7 @@ select{width:100%;font:16px "Noto Sans KR",sans-serif;color:inherit;background:v
 <label class="chk"><input type="checkbox" id="c1"><span><b>(필수)</b> 개인정보 수집·이용에 동의해요.</span></label>
 <label class="chk"><input type="checkbox" id="c2"><span><b>(필수)</b> 만 14세 이상이고, 써도 되는 사진이에요.</span></label>
 <label class="chk"><input type="checkbox" id="c3"><span><b>(필수)</b> 영상에 학원 이름과 신청 안내가 들어가요.</span></label>
-<label class="chk"><input type="checkbox" id="c4"><span><b>(필수)</b> 완성 영상을 학원 유튜브에 공개해요.</span></label>
+<label class="chk"><input type="checkbox" id="c4"><span><b>(필수)</b> 완성 영상을 학원 유튜브·인스타그램·페이스북·블로그에 공개해요.</span></label>
 <label class="chk"><input type="checkbox" id="c5"><span>(선택) 학원 소식과 수강 안내 문자를 받을게요.</span></label></fieldset>
 <p id="err" role="alert"></p><button id="send">무료로 신청하기</button><div id="prog" hidden aria-live="polite"><div class="bar"><i id="pbar"></i></div><span id="ptxt">창을 닫지 말고 잠시만 기다려 주세요.</span></div></form>
 <dialog id="dup" aria-labelledby="dupH"><h3 id="dupH">이미 신청된 번호예요</h3><p>이 휴대폰 번호로 이미 신청이 들어와 있어요. 한 번호로 한 번만 신청할 수 있어요.</p><p>번호를 잘못 적으셨다면 고쳐서 다시 신청해 주세요.</p><button type="button" id="dupFix">휴대폰 번호 고치기</button><a class="dup-ask" href="https://pf.kakao.com/_xgnxoUj/chat" target="_blank" rel="noopener">이미 신청하셨다면 카카오톡 채널로 문의</a></dialog>
@@ -200,7 +200,7 @@ $('form').onsubmit=async e=>{
   if(!$('sido').value)return bad('sido','사는 곳(시·도)을 골라 주세요.');
   if(subsOf($('sido').value).length&&!$('sigungu').value)return bad('sigungu','사는 곳(시·군)을 골라 주세요.');
   for(const c of['c1','c2','c3'])if(!$(c).checked)return bad(c,'필수 항목에 모두 동의해 주세요.');
-  if(!$('c4').checked)return bad('c4','완성 영상은 학원 유튜브에 공개해서 링크로 보내 드려요. 유튜브 공개에 동의해야 신청할 수 있어요.');
+  if(!$('c4').checked)return bad('c4','완성 영상은 학원 유튜브·인스타그램·페이스북·블로그에 공개하고, 유튜브 링크로 보내 드려요. 공개에 동의해야 신청할 수 있어요.');
   const pet=$('pet').value.trim(),owner=$('owner').value.trim(),phone=fmtPhone($('phone').value);
   busy=$('send').disabled=true;$('send').textContent='사진을 보내는 중이에요';$('err').textContent='';progress(0);
   try{
