@@ -48,7 +48,36 @@ h1{font-size:clamp(36px,6.4vw,54px)}.hero p{font-size:17px;max-width:28em}
 <p><span class="left" id="left" aria-live="polite">무료, 선착순</span></p>
 <a class="go" id="go" href="#apply">신청하기</a>
 <p id="waitSub" class="waitsub" hidden>자리가 나면 예비 순서대로 자동 접수돼요.</p>
+<a class="seeMade" id="seeMade" href="#made" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c4485a" fill-opacity=".18"/><path d="M10 8l6 4-6 4z" fill="#c4485a"/></svg>만들어 드린 영상 보기 <span class="n" id="madeN"></span></a>
 </div></header>
+
+{# 만들어 드린 영상 (원장 결정 2026-12-25) — 관리자(unified /admin/pet-greetings 상세)에서 '보여주기' 켠 것만 /api/pet/showcase 로 받아 그림. 0편이면 숨김 #}
+<style>
+.seeMade{display:flex;width:fit-content;align-items:center;gap:8px;margin:18px auto 0;background:#fff;color:var(--ink);font:400 18px Jua,sans-serif;text-decoration:none;border-radius:99px;padding:11px 22px;min-height:48px;box-shadow:0 4px 0 #f0b594}
+.seeMade .n{background:var(--red);color:#fff;border-radius:99px;padding:0 10px;font-size:15px}
+.made{text-align:center}.made h2{font-size:clamp(28px,4.6vw,38px)}.made .sub{margin:8px auto 22px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,min(160px,42vw));justify-content:center;gap:16px}
+.mcard{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:center;color:inherit;font:inherit}
+.mcard .th{display:block;position:relative;aspect-ratio:9/16;border:6px solid #fff;border-radius:26px;overflow:hidden;box-shadow:0 6px 0 #f0d2bd;background:#fff}
+.mcard .th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:20px}
+.mcard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 4px 12px rgba(86,51,34,.25)}
+.mcard .nm{display:block;margin-top:10px;font:400 21px Jua,sans-serif}.mcard .mt{display:block;font-size:14px;color:#8a6551}
+.made .more{margin-top:20px;font-size:15px;color:#8a6551}
+#mdlg{border:0;border-radius:30px;padding:16px 16px 20px;background:var(--bg);color:var(--ink);width:min(340px,92vw);text-align:center}
+#mdlg::backdrop{background:rgba(60,35,22,.65)}#mdlg video{width:100%;aspect-ratio:9/16;border-radius:20px;background:#000;display:block}
+#mdlg .tt{font:400 22px Jua,sans-serif;margin:12px 0 2px}#mdlg .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;color:var(--ink);z-index:1}
+#mdlg .go{font-size:19px;padding:12px 28px;margin-top:10px}
+</style>
+<section class="made band" id="made" hidden aria-labelledby="madeH"><div class="in">
+<h2 id="madeH">실제로 만들어 드린 영상</h2>
+<p class="sub">보내 주신 사진 두 장으로 이렇게 만들었어요.</p>
+<div class="mgrid" id="mgrid"></div>
+<p class="more">영상이 늘면 여기에 계속 쌓여요.</p>
+</div></section>
+<dialog id="mdlg" aria-labelledby="mdt"><button class="x" type="button" aria-label="닫기">×</button>
+<video id="mdv" controls playsinline preload="none"></video>
+<p class="tt" id="mdt"></p><p id="mdm" style="margin:0;font-size:14px;color:#8a6551"></p>
+<a class="go" href="#apply" id="mgo">우리 아이도 신청하기</a></dialog>
 
 <style>
 form{max-width:680px;margin:auto}h2{font-size:32px;margin-bottom:8px}#form>h2,#form>h2+p{text-align:center}
@@ -99,7 +128,7 @@ select{width:100%;font:16px "Noto Sans KR",sans-serif;color:inherit;background:v
 <label class="chk"><input type="checkbox" id="c1"><span><b>(필수)</b> 개인정보 수집·이용에 동의해요.</span></label>
 <label class="chk"><input type="checkbox" id="c2"><span><b>(필수)</b> 만 14세 이상이고, 써도 되는 사진이에요.</span></label>
 <label class="chk"><input type="checkbox" id="c3"><span><b>(필수)</b> 영상에 학원 이름과 신청 안내가 들어가요.</span></label>
-<label class="chk"><input type="checkbox" id="c4"><span><b>(필수)</b> 완성 영상을 학원 유튜브·인스타그램·페이스북·블로그에 공개해요.</span></label>
+<label class="chk"><input type="checkbox" id="c4"><span><b>(필수)</b> 완성 영상을 학원 홈페이지·유튜브·인스타그램·페이스북·블로그에 공개해요.</span></label>
 <label class="chk"><input type="checkbox" id="c5"><span>(선택) 학원 소식과 수강 안내 문자를 받을게요.</span></label></fieldset>
 <p id="err" role="alert"></p><button id="send">무료로 신청하기</button><div id="prog" hidden aria-live="polite"><div class="bar"><i id="pbar"></i></div><span id="ptxt">창을 닫지 말고 잠시만 기다려 주세요.</span></div></form>
 <dialog id="dup" aria-labelledby="dupH"><h3 id="dupH">이미 신청된 번호예요</h3><p>이 휴대폰 번호로 이미 신청이 들어와 있어요. 한 번호로 한 번만 신청할 수 있어요.</p><p>번호를 잘못 적으셨다면 고쳐서 다시 신청해 주세요.</p><button type="button" id="dupFix">휴대폰 번호 고치기</button><a class="dup-ask" href="https://pf.kakao.com/_xgnxoUj/chat" target="_blank" rel="noopener">이미 신청하셨다면 카카오톡 채널로 문의</a></dialog>
@@ -200,7 +229,7 @@ $('form').onsubmit=async e=>{
   if(!$('sido').value)return bad('sido','사는 곳(시·도)을 골라 주세요.');
   if(subsOf($('sido').value).length&&!$('sigungu').value)return bad('sigungu','사는 곳(시·군)을 골라 주세요.');
   for(const c of['c1','c2','c3'])if(!$(c).checked)return bad(c,'필수 항목에 모두 동의해 주세요.');
-  if(!$('c4').checked)return bad('c4','완성 영상은 학원 유튜브·인스타그램·페이스북·블로그에 공개하고, 유튜브 링크로 보내 드려요. 공개에 동의해야 신청할 수 있어요.');
+  if(!$('c4').checked)return bad('c4','완성 영상은 학원 홈페이지·유튜브·인스타그램·페이스북·블로그에 공개하고, 유튜브 링크로 보내 드려요. 공개에 동의해야 신청할 수 있어요.');
   const pet=$('pet').value.trim(),owner=$('owner').value.trim(),phone=fmtPhone($('phone').value);
   busy=$('send').disabled=true;$('send').textContent='사진을 보내는 중이에요';$('err').textContent='';progress(0);
   try{
@@ -247,6 +276,33 @@ function toPhone(){const el=$('phone');el.scrollIntoView({block:'center',behavio
 function dupAlert(){$('err').textContent='이 휴대폰 번호로 이미 신청됐어요. 번호를 확인해 주세요.';const d=$('dup');if(d.showModal){d.showModal();$('dupFix').focus()}else toPhone()}
 $('dupFix').onclick=()=>$('dup').close();$('dup').addEventListener('close',toPhone);
 $('top').onclick=()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+// 만들어 드린 영상 — 목록을 받아 카드로 그림(글자는 textContent 로만 넣음)
+(function(){
+  const grid=$('mgrid'),dlg=$('mdlg'),dv=$('mdv');
+  const close=()=>{if(dlg.open)dlg.close()};
+  dlg.querySelector('.x').onclick=close;$('mgo').onclick=close;
+  dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+  dlg.addEventListener('close',()=>{dv.pause();dv.removeAttribute('src');dv.load()});
+  const safe=u=>typeof u==='string'&&/^\/static\/uploads\/pet_showcase\/[0-9a-f]{32}\.(mp4|jpg)$/.test(u);
+  fetch(API+'/showcase',{credentials:'same-origin'}).then(r=>r.ok?r.json():{items:[]}).then(d=>{
+    const items=(d&&Array.isArray(d.items)?d.items:[]).filter(it=>safe(it.video)&&safe(it.poster));
+    if(!items.length)return;
+    for(const it of items){
+      const b=document.createElement('button');b.type='button';b.className='mcard';
+      const th=document.createElement('span');th.className='th';
+      const im=document.createElement('img');im.src=it.poster;im.alt=`${it.name} 영상 첫 장면`;im.loading='lazy';im.width=540;im.height=960;
+      const pl=document.createElement('span');pl.className='play';pl.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#c4485a"/></svg>';
+      th.append(im,pl);
+      const nm=document.createElement('span');nm.className='nm';nm.textContent=it.name;
+      const mt=document.createElement('span');mt.className='mt';mt.textContent=`${it.kind} · ${it.greeting}`;
+      b.append(th,nm,mt);b.setAttribute('aria-label',`${it.name} 영상 보기`);
+      b.onclick=()=>{try{film.pause()}catch(_){}dv.poster=it.poster;dv.src=it.video;$('mdt').textContent=it.name;$('mdm').textContent=`${it.kind} · ${it.greeting}`;dlg.showModal();dv.play().catch(()=>{})};
+      grid.append(b);
+    }
+    $('madeN').textContent=`${items.length}편`;$('seeMade').hidden=false;$('made').hidden=false;
+  }).catch(()=>{});
+})();
 show();wishCount();
 }
+
 </script></body></html>
