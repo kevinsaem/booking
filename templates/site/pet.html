@@ -63,7 +63,7 @@ input:not([type=radio],[type=checkbox],[type=file]),textarea{width:100%;font:16p
 .btn{display:block;width:100%;min-height:54px;border:0;border-radius:99px;padding:13px;margin-top:10px;background:#fee500;color:#191600;font:700 16px "Noto Sans KR",sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 .note{background:var(--soft);border-radius:22px;padding:16px 18px;font-size:15px}.note dt{font-weight:700}.note dd{margin:0 0 8px}.note dl{margin:0}
 .chk{display:flex;gap:10px;padding:10px 0;cursor:pointer}.chk input{width:22px;height:22px;flex:none;accent-color:var(--red);margin:2px 0 0}
-#err{color:var(--link);font-weight:700;min-height:1.6em}#send{width:100%;min-height:62px;border:0;border-radius:99px;box-shadow:0 5px 0 #96303f;background:var(--red);color:#fff;font:400 23px Jua,sans-serif;cursor:pointer}#send:disabled{opacity:.6}
+#err{color:var(--link);font-weight:700;min-height:1.6em}#send{width:100%;min-height:62px;border:0;border-radius:99px;box-shadow:0 5px 0 #96303f;background:var(--red);color:#fff;font:400 23px Jua,sans-serif;cursor:pointer}#send:disabled{opacity:.75;cursor:wait}#prog{margin-top:14px;text-align:center;font-weight:700;color:var(--ink,#563322)}#prog[hidden]{display:none}#prog .bar{height:12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 2px #f1c9b3;overflow:hidden;margin-bottom:8px}#prog .bar i{display:block;height:100%;width:0;background:var(--red);border-radius:99px;transition:width .2s}#top{display:block;width:100%;min-height:54px;margin-top:26px;border:2px solid var(--red);border-radius:99px;background:transparent;color:var(--red);font:400 20px Jua,sans-serif;cursor:pointer}
 .shots p{text-align:center;margin:8px 0 0;font-size:15px}.note summary{cursor:pointer;min-height:44px;padding-top:10px;color:var(--link);text-decoration:underline}.trap{position:absolute;left:-9999px}a{color:var(--link)}
 </style>
 <main class="band" id="apply">
@@ -96,10 +96,10 @@ input:not([type=radio],[type=checkbox],[type=file]),textarea{width:100%;font:16p
 <label class="chk"><input type="checkbox" id="c3"><span><b>(필수)</b> 영상에 학원 이름과 신청 안내가 들어가요.</span></label>
 <label class="chk"><input type="checkbox" id="c4"><span><b>(필수)</b> 완성 영상을 학원 유튜브에 공개해요.</span></label>
 <label class="chk"><input type="checkbox" id="c5"><span>(선택) 학원 소식과 수강 안내 문자를 받을게요.</span></label></fieldset>
-<p id="err" role="alert"></p><button id="send">무료로 신청하기</button></form>
+<p id="err" role="alert"></p><button id="send">무료로 신청하기</button><div id="prog" hidden aria-live="polite"><div class="bar"><i id="pbar"></i></div><span id="ptxt">창을 닫지 말고 잠시만 기다려 주세요.</span></div></form>
 <section id="done" class="note" tabindex="-1" hidden style="max-width:680px;margin:auto;padding:32px;font-size:17px"><h2 id="dh"></h2><p id="dp"></p><div id="talk"><p><b>한 단계 남았어요.</b> 카톡 채널을 추가하고 이 문구를 보내 주세요. 완성되면 그 채팅방으로 유튜브 링크를 보내 드려요.</p>
 <p id="msg" style="background:var(--bg);border-radius:10px;padding:14px;font-weight:700;user-select:all"></p><a class="btn" href="https://pf.kakao.com/_xgnxoUj" target="_blank" rel="noopener">카카오톡 채널 추가하기</a><a class="btn" id="copy" href="https://pf.kakao.com/_xgnxoUj/chat" target="_blank" rel="noopener">문구 복사하고 채팅하기</a>
-<div style="background:var(--butter);border-radius:24px;padding:22px 18px;margin-top:34px;text-align:center"><b style="font:400 22px Jua,sans-serif">기다리는 동안 놀러 오세요</b><a class="btn" style="background:var(--red);color:#fff" href="https://game.kevinsaem.com/saylearn.html?from=pet" target="_blank" rel="noopener" data-track="saylearn">말하며 배우는 공부, 세이런</a><a style="display:inline-block;padding:12px 12px 0" href="https://www.kevinsaem.com/?from=pet" target="_blank" rel="noopener" data-track="home">학원 둘러보기</a></div></div></section>
+<div style="background:var(--butter);border-radius:24px;padding:22px 18px;margin-top:34px;text-align:center"><b style="font:400 22px Jua,sans-serif">기다리는 동안 놀러 오세요</b><a class="btn" style="background:var(--red);color:#fff" href="https://game.kevinsaem.com/saylearn.html?from=pet" target="_blank" rel="noopener" data-track="saylearn">말하며 배우는 공부, 세이런</a><a style="display:inline-block;padding:12px 12px 0" href="https://www.kevinsaem.com/?from=pet" target="_blank" rel="noopener" data-track="home">학원 둘러보기</a></div></div><button type="button" id="top">첫 화면으로 가기 ↑</button></section>
 </main>
 <style>.how{background:var(--butter);position:relative;padding-top:74px}.how::before{content:"";position:absolute;left:0;right:0;top:-1px;height:26px;background:radial-gradient(circle at 26px -1px,var(--bg) 25px,transparent 26px) 0 0/52px 26px repeat-x}.duo{display:block;width:min(420px,100%);height:auto;margin:0 auto;border-bottom:8px solid #fffaf0;border-radius:0 0 6px 6px}.how .duo+h2{margin-top:22px}.how h2{font-size:clamp(32px,5vw,46px)}.how h2,.how h2+p,.how .in{text-align:center}.how ol{list-style:none;padding:0;margin:28px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;counter-reset:n;text-align:left}.how li{counter-increment:n;display:flex;align-items:center;min-height:88px;flex:1 1 280px;max-width:480px;background:#fffaf0;border-radius:28px;padding:20px 20px 20px 86px;position:relative}.how li::before{content:counter(n);position:absolute;left:16px;top:16px;width:56px;height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23c4485a'%3E%3Cellipse cx='30' cy='40' rx='15' ry='12'/%3E%3Cellipse cx='11' cy='27' rx='6' ry='8'/%3E%3Cellipse cx='23' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='38' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='50' cy='27' rx='6' ry='8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;color:#fff;font:400 20px/74px Jua,sans-serif;text-align:center}.how li b{display:block;font:400 21px Jua,sans-serif}</style>
 <section class="how band" id="how"><div class="in"><img class="duo" src="/static/pet/duo.webp?v={{ ASSET_V }}" alt="나란히 앉은 강아지 호두와 마루" width="1000" height="697" loading="lazy"><h2>우리 예쁜 아이도 만들어 보세요</h2><ol><li><b>정면, 옆면 사진 찍기</b></li><li><b>신청서 보내기</b></li><li><b><a href="https://pf.kakao.com/_xgnxoUj" target="_blank" rel="noopener">카톡 채널</a> 추가하고 채팅하기</b></li><li><b>유튜브 링크 받아 전하기</b></li></ol>
@@ -172,7 +172,7 @@ $('form').onsubmit=async e=>{
   for(const c of['c1','c2','c3'])if(!$(c).checked)return bad(c,'필수 항목에 모두 동의해 주세요.');
   if(!$('c4').checked)return bad('c4','완성 영상은 학원 유튜브에 공개해서 링크로 보내 드려요. 유튜브 공개에 동의해야 신청할 수 있어요.');
   const pet=$('pet').value.trim();
-  busy=$('send').disabled=true;$('send').textContent='사진을 보내는 중이에요';$('err').textContent='';
+  busy=$('send').disabled=true;$('send').textContent='사진을 보내는 중이에요';$('err').textContent='';progress(0);
   try{
     if(!csrf)await loadStatus();
     const fd=new FormData();
@@ -181,8 +181,7 @@ $('form').onsubmit=async e=>{
       agreePrivacy:$('c1').checked?'1':'',agreePhoto:$('c2').checked?'1':'',agreeBranding:$('c3').checked?'1':'',agreeYoutube:$('c4').checked?'1':'',agreeMarketing:$('c5').checked?'1':'',
       from:FROM,website:$('website').value,csrf};
     for(const[k,v]of Object.entries(fields))fd.append(k,v);
-    const r=await fetch(API+'/applications',{method:'POST',body:fd,credentials:'same-origin'});
-    let j={};try{j=await r.json()}catch(_){}
+    const r=await upload(fd);const j=r.json;
     if(r.status===201){
       try{sessionStorage.setItem(DONE_KEY,JSON.stringify({no:j.no,pet:j.petName||pet}));sessionStorage.removeItem(DRAFT_KEY)}catch(_){}
       showDone(j.no,j.petName||pet);
@@ -194,8 +193,25 @@ $('form').onsubmit=async e=>{
     else if(r.status===403){csrf='';await loadStatus().catch(()=>{});$('err').textContent='확인이 필요해요. 한 번만 더 눌러 주세요.'}
     else{$('err').textContent='접수하지 못했어요. 쓰신 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.'}
   }catch{$('err').textContent='접수 결과를 확인하지 못했어요. 쓰신 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요. 이미 접수됐다면 알려 드려요.'}
-  busy=$('send').disabled=false;$('send').textContent='무료로 신청하기';
+  busy=$('send').disabled=false;$('send').textContent='무료로 신청하기';$('prog').hidden=true;
 };
+// 사진 보내는 동안 몇 % 갔는지 보여 줌 (느린 휴대폰 데이터에서도 멈춘 게 아님을 알게)
+function progress(pct){
+  $('prog').hidden=false;$('pbar').style.width=pct+'%';
+  if(pct<100){$('send').textContent=`사진을 보내는 중이에요 ${pct}%`;$('ptxt').textContent='창을 닫지 말고 잠시만 기다려 주세요.'}
+  else{$('send').textContent='접수하는 중이에요';$('ptxt').textContent='거의 다 됐어요.'}
+}
+function upload(fd){
+  return new Promise((ok,fail)=>{
+    const x=new XMLHttpRequest();x.open('POST',API+'/applications');x.withCredentials=true;x.timeout=180000;
+    x.upload.onprogress=e=>{if(e.lengthComputable)progress(Math.min(100,Math.round(e.loaded/e.total*100)))};
+    x.upload.onload=()=>progress(100);
+    x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(_){}ok({status:x.status,json:j})};
+    x.onerror=x.ontimeout=x.onabort=()=>fail(new Error('network'));
+    x.send(fd);
+  });
+}
+$('top').onclick=()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 show();
 }
 </script></body></html>
