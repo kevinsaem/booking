@@ -31,6 +31,9 @@ def test_pet_page_renders_with_seo_and_no_prototype_leftovers() -> None:
     # 신청 끝: 카톡 1:1 채팅으로 이름·번호 꼭 보내기 강조 (원장 지시 2026-12-24)
     assert "꼭 해 주세요" in t and "1:1 채팅으로" in t and "문구 복사하고 1:1 채팅하기" in t
     assert "보호자: ${owner}" in t and "휴대폰: ${fmtPhone(phone)}" in t
+    # 사는 곳 시·도 → 시·군 (목록은 관리자 앱 /api/pet/regions) · 예비 신청 (2026-12-24)
+    assert 'id="sido"' in t and 'id="sigungu"' in t and "API+'/regions'" in t and "사는 지역(시·군)" in t
+    assert 'id="waitNote"' in t and "예비로 신청하기" in t and "예비 ${waitNo}번으로 신청됐어요" in t
 
 
 def test_pet_static_assets() -> None:
