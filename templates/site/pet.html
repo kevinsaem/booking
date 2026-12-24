@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 {# 반려동물 인사 영상 무료 신청 — www.kevinsaem.com/pet (2026-12-24 원장 지시)
    화면은 원장 시안(Index.html) 그대로. 접수·사진 보관·관리자는 관리자 앱(unified): /api/pet/status, /api/pet/applications
-   예시 영상 바꾸기: static/pet/hodu-santa.mp4 · poster-santa.jpg 파일만 교체하고 아래 ASSET_V 숫자만 올리면 됨 #}
-{% set ASSET_V = "20261224b" %}
+   예시 영상 바꾸기: static/pet/hodu-newyear.mp4 · poster-newyear.jpg 파일만 교체하고 아래 ASSET_V 숫자만 올리면 됨 #}
+{% set ASSET_V = "20261225" %}
 <html lang="ko"><head><meta charset="utf-8">
 <title>반려동물 인사 영상 무료 신청 | 케빈샘AI코딩학원</title>
 <meta name="description" content="우리 집 강아지, 고양이가 직접 말하는 인사 영상을 무료로 만들어 드립니다. 정면과 옆면 사진을 보내 주세요. 선착순 10마리.">
@@ -44,7 +44,7 @@ h1{font-size:clamp(36px,6.4vw,54px)}.hero p{font-size:17px;max-width:28em}
 <p class="who">안산 케빈샘AI코딩학원</p>
 <h1>우리 집 막내의 새해 인사</h1>
 <p>사진 두 장이면, 이런 영상을 받아요.</p>
-<div class="film"><video id="film" src="/static/pet/hodu-santa.mp4?v={{ ASSET_V }}" poster="/static/pet/poster-santa.jpg?v={{ ASSET_V }}" muted loop playsinline preload="metadata" aria-label="호두가 산타에게 바라는 것을 말하는 예시 영상"></video><button id="sound" type="button">소리 켜고 보기</button></div>
+<div class="film"><video id="film" src="/static/pet/hodu-newyear.mp4?v={{ ASSET_V }}" poster="/static/pet/poster-newyear.jpg?v={{ ASSET_V }}" muted loop playsinline preload="metadata" aria-label="한복 입은 호두가 새해 덕담을 하는 예시 영상"></video><button id="sound" type="button">소리 켜고 보기</button></div>
 <p><span class="left" id="left" aria-live="polite">무료, 선착순</span></p>
 <a class="go" id="go" href="#apply">신청하기</a>
 <p id="waitSub" class="waitsub" hidden>자리가 나면 예비 순서대로 자동 접수돼요.</p>

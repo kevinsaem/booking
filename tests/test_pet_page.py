@@ -40,7 +40,7 @@ def test_pet_page_renders_with_seo_and_no_prototype_leftovers() -> None:
 
 
 def test_pet_static_assets() -> None:
-    for f, ctype in [("hodu-santa.mp4", "video/mp4"), ("poster-santa.jpg", "image/jpeg"), ("duo.webp", "image/webp"),
+    for f, ctype in [("hodu-newyear.mp4", "video/mp4"), ("poster-newyear.jpg", "image/jpeg"), ("duo.webp", "image/webp"),
                      ("og.jpg", "image/jpeg"), ("qr.png", "image/png"), ("qr.svg", "image/svg")]:
         r = httpx.get(f"{BASE}/static/pet/{f}")
         assert r.status_code == 200 and r.headers["content-type"].startswith(ctype), f
