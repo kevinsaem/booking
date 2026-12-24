@@ -66,6 +66,7 @@ input:not([type=radio],[type=checkbox],[type=file]),textarea{width:100%;font:16p
 .chk{display:flex;gap:10px;padding:10px 0;cursor:pointer}.chk input{width:22px;height:22px;flex:none;accent-color:var(--red);margin:2px 0 0}
 #err{color:var(--link);font-weight:700;min-height:1.6em}#send{width:100%;min-height:62px;border:0;border-radius:99px;box-shadow:0 5px 0 #96303f;background:var(--red);color:#fff;font:400 23px Jua,sans-serif;cursor:pointer}#send:disabled{opacity:.75;cursor:wait}#prog{margin-top:14px;text-align:center;font-weight:700;color:var(--ink,#563322)}#prog[hidden]{display:none}#prog .bar{height:12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 2px #f1c9b3;overflow:hidden;margin-bottom:8px}#prog .bar i{display:block;height:100%;width:0;background:var(--red);border-radius:99px;transition:width .2s}#top{display:block;width:100%;min-height:54px;margin-top:26px;border:2px solid var(--red);border-radius:99px;background:transparent;color:var(--red);font:400 20px Jua,sans-serif;cursor:pointer}
 select{width:100%;font:16px "Noto Sans KR",sans-serif;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-top:6px;min-height:52px}.region{gap:8px 12px}.region-note{font-size:14px;margin:6px 4px 0;color:#8a5a44}.waitnote{background:var(--butter);border-radius:24px;padding:16px 18px;margin-top:16px;font-size:15px}.waitnote b{display:block;font:400 21px Jua,sans-serif}.waitsub{font-size:15px;margin:10px auto 0}
+#dup{max-width:min(420px,calc(100vw - 32px));border:0;border-radius:28px;padding:26px 22px 20px;background:#fff;color:var(--ink);box-shadow:0 8px 0 #f1c9b3;text-align:center}#dup::backdrop{background:rgba(86,51,34,.45)}#dup h3{font:400 25px/1.3 Jua,sans-serif;color:var(--red);margin:0 0 10px}#dup p{margin:0 0 8px;font-size:16px}#dupFix{display:block;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:99px;background:var(--red);color:#fff;font:400 20px Jua,sans-serif;box-shadow:0 4px 0 #96303f;cursor:pointer}.dup-ask{display:inline-block;margin-top:14px;padding:6px 4px;font-size:15px}
 .must{background:#fff;border:3px solid var(--red);border-radius:24px;padding:18px 16px;margin-top:14px;box-shadow:0 5px 0 #f1c9b3}.must .tag{display:inline-block;background:var(--red);color:#fff;font:400 16px Jua,sans-serif;border-radius:99px;padding:3px 14px}.must h3{font:400 clamp(20px,5.6vw,24px)/1.3 Jua,sans-serif;text-wrap:balance;color:var(--red);margin:10px 0 6px}.must .step{display:flex;align-items:center;gap:10px;font-weight:700;margin:16px 0 0}.must .step b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:400 17px/30px Jua,sans-serif;text-align:center}.must .btn{margin-top:8px}#msg{background:var(--bg);border-radius:12px;padding:14px;margin:8px 0 0;font-weight:700;white-space:pre-line;user-select:all}.must .why{background:var(--butter);border-radius:16px;padding:12px 14px;margin:16px 0 0;font-size:15px}
 .shots p{text-align:center;margin:8px 0 0;font-size:15px}.note summary{cursor:pointer;min-height:44px;padding-top:10px;color:var(--link);text-decoration:underline}.trap{position:absolute;left:-9999px}a{color:var(--link)}
 </style>
@@ -101,6 +102,7 @@ select{width:100%;font:16px "Noto Sans KR",sans-serif;color:inherit;background:v
 <label class="chk"><input type="checkbox" id="c4"><span><b>(필수)</b> 완성 영상을 학원 유튜브에 공개해요.</span></label>
 <label class="chk"><input type="checkbox" id="c5"><span>(선택) 학원 소식과 수강 안내 문자를 받을게요.</span></label></fieldset>
 <p id="err" role="alert"></p><button id="send">무료로 신청하기</button><div id="prog" hidden aria-live="polite"><div class="bar"><i id="pbar"></i></div><span id="ptxt">창을 닫지 말고 잠시만 기다려 주세요.</span></div></form>
+<dialog id="dup" aria-labelledby="dupH"><h3 id="dupH">이미 신청된 번호예요</h3><p>이 휴대폰 번호로 이미 신청이 들어와 있어요. 한 번호로 한 번만 신청할 수 있어요.</p><p>번호를 잘못 적으셨다면 고쳐서 다시 신청해 주세요.</p><button type="button" id="dupFix">휴대폰 번호 고치기</button><a class="dup-ask" href="https://pf.kakao.com/_xgnxoUj/chat" target="_blank" rel="noopener">이미 신청하셨다면 카카오톡 채널로 문의</a></dialog>
 <section id="done" class="note" tabindex="-1" hidden style="max-width:680px;margin:auto;padding:32px;font-size:17px"><h2 id="dh"></h2><p id="dp"></p><div id="talk"><div class="must"><span class="tag">꼭 해 주세요</span><h3>카톡 1:1 채팅으로<br>이름과 번호를 보내 주세요</h3>
 <p class="step"><b>1</b>카카오톡 채널 추가</p><a class="btn" href="https://pf.kakao.com/_xgnxoUj" target="_blank" rel="noopener">카카오톡 채널 추가하기</a>
 <p class="step"><b>2</b>아래 문구를 1:1 채팅으로 보내기</p><p id="msg"></p><a class="btn" id="copy" href="https://pf.kakao.com/_xgnxoUj/chat" target="_blank" rel="noopener">문구 복사하고 1:1 채팅하기</a>
@@ -215,7 +217,7 @@ $('form').onsubmit=async e=>{
       try{sessionStorage.setItem(DONE_KEY,JSON.stringify({no:j.no,pet:j.petName||pet,owner,phone,waitNo}));sessionStorage.removeItem(DRAFT_KEY)}catch(_){}
       showDone(j.no,j.petName||pet,owner,phone,waitNo);
     }else if(j.code==='CLOSED'){closed()}
-    else if(j.code==='DUPLICATE'){$('err').innerHTML='이 번호로 이미 접수됐어요. <a href="https://pf.kakao.com/_xgnxoUj/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 문의해 주세요.'}
+    else if(j.code==='DUPLICATE'){dupAlert()}
     else if(j.code==='INVALID'){bad(FIELD_ID[j.field]||'pet',j.message||'입력한 내용을 확인해 주세요.')}
     else if(j.code==='TOO_LARGE'){bad(FIELD_ID[j.field]||'front',j.message||'사진이 너무 커요. 다른 사진을 골라 주세요.')}
     else if(j.code==='RATE_LIMIT'){$('err').textContent='잠시 뒤 다시 시도해 주세요.'}
@@ -240,6 +242,10 @@ function upload(fd){
     x.send(fd);
   });
 }
+// 이미 신청된 번호 — 알림 창을 띄우고, 닫으면 휴대폰 번호 칸으로 (원장 지시)
+function toPhone(){const el=$('phone');el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>{el.focus({preventScroll:true});el.select()},350)}
+function dupAlert(){$('err').textContent='이 휴대폰 번호로 이미 신청됐어요. 번호를 확인해 주세요.';const d=$('dup');if(d.showModal){d.showModal();$('dupFix').focus()}else toPhone()}
+$('dupFix').onclick=()=>$('dup').close();$('dup').addEventListener('close',toPhone);
 $('top').onclick=()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 show();wishCount();
 }

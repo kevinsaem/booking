@@ -34,6 +34,8 @@ def test_pet_page_renders_with_seo_and_no_prototype_leftovers() -> None:
     # 사는 곳 시·도 → 시·군 (목록은 관리자 앱 /api/pet/regions) · 예비 신청 (2026-12-24)
     assert 'id="sido"' in t and 'id="sigungu"' in t and "API+'/regions'" in t and "사는 지역(시·군)" in t
     assert 'id="waitNote"' in t and "예비로 신청하기" in t and "예비 ${waitNo}번으로 신청됐어요" in t
+    # 이미 신청된 번호 → 알림 창 + 휴대폰 번호 칸으로 (2026-12-24)
+    assert '<dialog id="dup"' in t and "이미 신청된 번호예요" in t and "휴대폰 번호 고치기" in t and "dupAlert()" in t
 
 
 def test_pet_static_assets() -> None:
