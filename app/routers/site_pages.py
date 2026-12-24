@@ -27,6 +27,15 @@ async def teen(request: Request) -> RedirectResponse:
     return RedirectResponse(url="/youth", status_code=301)
 
 
+@router.get("/saylearn")
+@router.get("/saylearn/")
+async def saylearn(request: Request) -> RedirectResponse:
+    """www.kevinsaem.com/saylearn → 세이런 안내(학년 고르는 화면, 게임웹)로 이동 (2026-12-24 원장 결정).
+    소개 페이지가 바뀔 수 있어 임시 이동(302). 붙어 온 ?from= 같은 꼬리표는 그대로 넘긴다."""
+    q = request.url.query
+    return RedirectResponse(url="https://game.kevinsaem.com/saylearn.html" + (f"?{q}" if q else ""), status_code=302)
+
+
 @router.get("/elementary", response_class=HTMLResponse)
 async def elementary(request: Request) -> HTMLResponse:
     """초등과정 — 묻는 습관·다섯 영역 기초(세이런) → 만들기(코딩) (2026-12-22 재기획)"""

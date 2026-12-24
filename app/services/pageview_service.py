@@ -36,6 +36,7 @@ LANDING_PAGES = {
 # 외부 사이트로 넘겨주는 중계 경로 (302 리다이렉트 시점에 클릭 1건 기록)
 OUTBOUND_PAGES = {
     "/plaza": "작품소개 (game.kevinsaem.com)",
+    "/saylearn": "세이런 안내 (game.kevinsaem.com)",
 }
 
 TRACKED_PAGES = {**LANDING_PAGES, **OUTBOUND_PAGES}

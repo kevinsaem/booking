@@ -135,6 +135,11 @@ async def bing_verification():
     """빙 웹마스터 도구 소유 확인 파일 (2026-12-23 원장 요청)"""
     return FileResponse("static/BingSiteAuth.xml", media_type="application/xml")
 
+@app.api_route("/f2c4bb8354114fa69d8ce745f0630453.txt", methods=["GET", "HEAD"], include_in_schema=False)
+async def indexnow_key():
+    """IndexNow 키 파일 — 새 글 주소를 빙에 바로 알릴 때 우리 사이트 것임을 확인 (2026-12-24 원장 결정)"""
+    return FileResponse("static/f2c4bb8354114fa69d8ce745f0630453.txt", media_type="text/plain")
+
 @app.get("/googlef5954532d359599b.html", include_in_schema=False)
 async def google_verification():
     return FileResponse("static/googlef5954532d359599b.html", media_type="text/html")
