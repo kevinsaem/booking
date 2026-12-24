@@ -19,7 +19,8 @@ _BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 DB_PATH = os.environ.get("PAGEVIEW_DB_PATH") or os.path.join(_BASE, "data", "pageview.db")
 
 # 상담 버튼 종류 (화면에서 보내는 값 → 저장값). 이 목록 밖의 값은 버린다.
-CLICK_TARGETS = {"naver": "네이버 예약", "kakao": "카카오톡 상담", "tel": "전화"}
+CLICK_TARGETS = {"naver": "네이버 예약", "kakao": "카카오톡 상담", "tel": "전화",
+                 "saylearn": "세이런 (펫 신청 완료 화면)", "home": "학원 둘러보기 (펫 신청 완료 화면)"}
 
 _lock = threading.Lock()
 _ready = False

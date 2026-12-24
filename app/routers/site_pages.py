@@ -36,6 +36,12 @@ async def saylearn(request: Request) -> RedirectResponse:
     return RedirectResponse(url="https://game.kevinsaem.com/saylearn.html" + (f"?{q}" if q else ""), status_code=302)
 
 
+@router.get("/pet", response_class=HTMLResponse)
+async def pet(request: Request) -> HTMLResponse:
+    """반려동물 인사 영상 무료 신청 (2026-12-24 원장 지시). 접수·관리자는 관리자 앱(/api/pet/*, /admin/pet-greetings)."""
+    return templates.TemplateResponse(request, "site/pet.html")
+
+
 @router.get("/elementary", response_class=HTMLResponse)
 async def elementary(request: Request) -> HTMLResponse:
     """초등과정 — 묻는 습관·다섯 영역 기초(세이런) → 만들기(코딩) (2026-12-22 재기획)"""

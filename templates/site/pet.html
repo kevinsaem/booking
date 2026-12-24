@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+{# 반려동물 인사 영상 무료 신청 — www.kevinsaem.com/pet (2026-12-24 원장 지시)
+   화면은 원장 시안(Index.html) 그대로. 접수·사진 보관·관리자는 관리자 앱(unified): /api/pet/status, /api/pet/applications
+   예시 영상 바꾸기: static/pet/hodu-maru.mp4 · poster.jpg 파일만 교체하고 아래 ASSET_V 숫자만 올리면 됨 #}
+{% set ASSET_V = "20261224" %}
+<html lang="ko"><head><meta charset="utf-8">
+<title>반려동물 인사 영상 무료 신청 | 케빈샘AI코딩학원</title>
+<meta name="description" content="우리 집 강아지, 고양이가 직접 말하는 인사 영상을 무료로 만들어 드립니다. 정면과 옆면 사진을 보내 주세요. 선착순 10마리.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://www.kevinsaem.com/pet">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="케빈샘AI코딩학원">
+<meta property="og:url" content="https://www.kevinsaem.com/pet">
+<meta property="og:title" content="우리 집 막내의 새해 인사 — 반려동물 인사 영상 무료 신청">
+<meta property="og:description" content="사진 두 장이면, 우리 아이가 직접 말하는 인사 영상을 무료로 만들어 드려요. 선착순 마감.">
+<meta property="og:image" content="https://www.kevinsaem.com/static/pet/og.jpg?v={{ ASSET_V }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/site/images/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="/static/site/images/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 귀엽고 따뜻하게: 복숭아, 크림, 버터, 코코아. 어두운 화면에서도 같은 색을 쓴다 */
+:root{color-scheme:light;--bg:#fff8ee;--ink:#563322;--soft:#fff0e2;--line:#c39a80;--red:#c4485a;--link:#ab3549;--peach:#ffd3b8;--butter:#ffe394}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}.in{max-width:1000px;margin:auto}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--peach);padding-bottom:84px;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:radial-gradient(circle at 26px 27px,var(--bg) 25px,transparent 26px) 0 0/52px 26px repeat-x}
+.hero .in{text-align:center}.hero p{margin:10px auto}.who{font-weight:700}.film{position:relative;width:min(262px,76vw);aspect-ratio:406/720;margin:20px auto 22px;border:8px solid #fff;border-radius:38px;overflow:hidden;background:#fff;box-shadow:0 8px 0 #f0b594}.film video{display:block;width:100%;height:100%;object-fit:cover;border-radius:30px}#sound{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;min-height:44px;border:0;border-radius:99px;padding:8px 20px;background:#fff;color:var(--ink);font:400 17px Jua,sans-serif;cursor:pointer}
+h1{font-size:clamp(36px,6.4vw,54px)}.hero p{font-size:17px;max-width:28em}
+.left{display:inline-block;background:var(--butter);border-radius:99px;padding:8px 20px;font:400 18px Jua,sans-serif}
+.go{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font:400 21px Jua,sans-serif;text-decoration:none;border-radius:99px;padding:15px 36px;box-shadow:0 5px 0 #96303f}
+</style>
+<header class="hero band"><div class="in">
+<p class="who">안산 케빈샘AI코딩학원</p>
+<h1>우리 집 막내의 새해 인사</h1>
+<p>사진 두 장이면, 이런 영상을 받아요.</p>
+<div class="film"><video id="film" src="/static/pet/hodu-maru.mp4?v={{ ASSET_V }}" poster="/static/pet/poster.jpg?v={{ ASSET_V }}" muted loop playsinline preload="metadata" aria-label="호두와 마루가 말하는 예시 영상"></video><button id="sound" type="button">소리 켜고 보기</button></div>
+<p><span class="left" id="left" aria-live="polite">무료, 선착순</span></p>
+<a class="go" id="go" href="#apply">신청하기</a>
+</div></header>
+
+<style>
+form{max-width:680px;margin:auto}h2{font-size:32px;margin-bottom:8px}#form>h2,#form>h2+p{text-align:center}
+fieldset{border:0;background:#fff;border-radius:30px;padding:26px clamp(16px,4vw,32px);margin:24px 0 0;box-shadow:0 5px 0 #f6dfca}legend{float:left;width:100%;font:400 25px Jua,sans-serif;padding:0 0 0 38px;margin-bottom:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23f59a8b'%3E%3Cellipse cx='30' cy='40' rx='15' ry='12'/%3E%3Cellipse cx='11' cy='27' rx='6' ry='8'/%3E%3Cellipse cx='23' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='38' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='50' cy='27' rx='6' ry='8'/%3E%3C/g%3E%3C/svg%3E") 0 3px/28px no-repeat}legend+*{clear:both}
+label.f{display:block;font:400 18px Jua,sans-serif;margin-top:16px}small{font-size:14px;font-weight:400;display:block}
+input:not([type=radio],[type=checkbox],[type=file]),textarea{width:100%;font:16px "Noto Sans KR",sans-serif;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-top:6px;min-height:52px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}input::placeholder{color:#8a6a58}.pick label{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:9px 20px;min-height:46px;cursor:pointer}
+.pick label:has(:checked){background:var(--red);border-color:var(--red);color:#fff;font-weight:700}.pick input{position:absolute;opacity:0}
+.drop{display:block;background:var(--soft);border:3px dashed #eeb08f;border-radius:26px;padding:22px;text-align:center;cursor:pointer;font:400 17px Jua,sans-serif}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within,.pick label:focus-within,:focus-visible{outline:3px solid #8a4a2d;outline-offset:2px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.shots .drop{padding:14px 8px}.shots svg,.shots img{display:block;width:100%;height:150px;object-fit:contain;margin-bottom:8px}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:99px;padding:13px;margin-top:10px;background:#fee500;color:#191600;font:700 16px "Noto Sans KR",sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.note{background:var(--soft);border-radius:22px;padding:16px 18px;font-size:15px}.note dt{font-weight:700}.note dd{margin:0 0 8px}.note dl{margin:0}
+.chk{display:flex;gap:10px;padding:10px 0;cursor:pointer}.chk input{width:22px;height:22px;flex:none;accent-color:var(--red);margin:2px 0 0}
+#err{color:var(--link);font-weight:700;min-height:1.6em}#send{width:100%;min-height:62px;border:0;border-radius:99px;box-shadow:0 5px 0 #96303f;background:var(--red);color:#fff;font:400 23px Jua,sans-serif;cursor:pointer}#send:disabled{opacity:.6}
+.shots p{text-align:center;margin:8px 0 0;font-size:15px}.note summary{cursor:pointer;min-height:44px;padding-top:10px;color:var(--link);text-decoration:underline}.trap{position:absolute;left:-9999px}a{color:var(--link)}
+</style>
+<main class="band" id="apply">
+<form id="form" novalidate>
+<h2>신청서</h2><fieldset><legend>우리 아이</legend>
+<div class="shots">
+<div><label class="drop" for="front"><svg viewBox="0 0 160 120" aria-hidden="true"><g transform="translate(80 60) scale(.8)"><path d="M-50 118q-6-62 50-62t50 62z" fill="#e0a56c"/><ellipse cx="0" cy="102" rx="25" ry="30" fill="#fff0da"/>
+<path d="M-52-34q-42 0-38 48 4 34 26 26 16-8 18-44zM52-34q42 0 38 48-4 34-26 26-16-8-18-44z" fill="#b97843"/><path d="M0-62c46 0 70 28 70 66 0 40-30 60-70 60s-70-20-70-60c0-38 24-66 70-66z" fill="#eab57d"/>
+<path d="M-26-56q2-20 18-14 8-14 20 0 16-2 14 14-24 14-52 0z" fill="#f6cfa0"/><ellipse cx="0" cy="30" rx="29" ry="22" fill="#fff0da"/>
+<circle cx="-34" cy="10" r="8.5" fill="#4a2a1b"/><circle cx="34" cy="10" r="8.5" fill="#4a2a1b"/><circle cx="-31" cy="7" r="3" fill="#fff"/><circle cx="37" cy="7" r="3" fill="#fff"/>
+<ellipse cx="-49" cy="29" rx="11" ry="7" fill="#ff9f8f"/><ellipse cx="49" cy="29" rx="11" ry="7" fill="#ff9f8f"/><ellipse cx="0" cy="21" rx="9" ry="6.5" fill="#4a2a1b"/><path d="M-13 33q6.500 9 13 0 6.500 9 13 0" fill="none" stroke="#4a2a1b" stroke-width="3.500" stroke-linecap="round"/></g></svg><img alt="올린 정면 사진" hidden><span>정면 사진 고르기</span><input id="front" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label>
+<p>얼굴 크게, 두 귀까지</p></div>
+<div><label class="drop" for="side"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M30 72Q8 62 16 40" fill="none" stroke="#b97843" stroke-width="11" stroke-linecap="round"/><path d="M46 92v18M84 92v18" stroke="#c98d57" stroke-width="15" stroke-linecap="round"/><rect x="24" y="56" width="80" height="44" rx="22" fill="#eab57d"/><path d="M36 92v18M95 92v18" stroke="#eab57d" stroke-width="15" stroke-linecap="round"/><ellipse cx="136" cy="54" rx="19" ry="13" fill="#fff0da"/><circle cx="108" cy="43" r="33" fill="#eab57d"/><ellipse cx="135" cy="54" rx="17" ry="11" fill="#fff0da"/><ellipse cx="151" cy="48" rx="6" ry="5" fill="#4a2a1b"/><circle cx="122" cy="37" r="5" fill="#4a2a1b"/><circle cx="124" cy="35" r="1.800" fill="#fff"/><ellipse cx="113" cy="52" rx="7" ry="5" fill="#ff9f8f"/><path d="M95 17q-24 4-19 37 4 20 18 12 12-10 9-42z" fill="#b97843"/></svg><img alt="올린 옆면 사진" hidden><span>옆면 사진 고르기</span><input id="side" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label>
+<p>코끝부터 꼬리까지</p></div></div>
+<p style="text-align:center;margin:10px 0 0">밝은 곳에서, 사람 없이 찍어 주세요.</p>
+<div class="two"><label class="f" for="pet">이름<input id="pet" maxlength="20" placeholder="예: 호두"></label>
+<label class="f" for="trait">특징 (선택)<input id="trait" maxlength="100" placeholder="예: 간식 앞에서만 얌전해요"></label></div>
+<label class="f" id="k1">종류</label><div class="pick" role="radiogroup" aria-labelledby="k1"><label><input type="radio" name="kind" value="강아지" checked>강아지</label><label><input type="radio" name="kind" value="고양이">고양이</label><label><input type="radio" name="kind" value="기타">다른 친구</label></div>
+<label class="f" id="k2">목소리</label><div class="pick" role="radiogroup" aria-labelledby="k2"><label><input type="radio" name="voice" value="남자아이" checked>남자아이</label><label><input type="radio" name="voice" value="여자아이">여자아이</label></div>
+<label class="f" id="k3">인사</label><div class="pick" role="radiogroup" aria-labelledby="k3"><label><input type="radio" name="greet" value="새해 인사" checked>새해 인사</label><label><input type="radio" name="greet" value="감사 인사">감사 인사</label></div>
+</fieldset>
+<fieldset><legend>보내 드릴 곳</legend><div class="two">
+<label class="f" for="owner">보호자 이름<input id="owner" maxlength="30" autocomplete="name"></label>
+<label class="f" for="phone">휴대폰 번호<input id="phone" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" placeholder="010-0000-0000"></label></div>
+<label class="trap" aria-hidden="true">비워 두세요<input id="website" tabindex="-1" autocomplete="off"></label></fieldset>
+<fieldset><legend>동의</legend>
+<div class="note">이름, 연락처, 사진을 영상 제작과 전달에 쓰고, 전달 후 60일 안에 지워요.<details><summary>개인정보 안내 자세히 보기</summary><dl><dt>받는 정보</dt><dd>보호자 이름, 휴대폰 번호, 반려동물 사진·이름·종류·특징</dd><dt>쓰는 곳</dt><dd>신청 확인, 카카오톡 채널 채팅과 신청서 대조, 인사 영상 제작과 전달</dd><dt>보관 기간</dt><dd>신청 정보와 사진은 영상 전달 후 60일 이내 파기</dd><dt>저장과 제작 도구</dt><dd>신청 내용과 사진은 케빈샘AI코딩학원 서버(국내)에 보관하고 학원 관리자만 볼 수 있습니다. 사진은 Google의 AI 영상 도구(Flow)에 넣어 영상을 만듭니다. Google의 해외 서버에서 처리될 수 있습니다.</dd><dt>문자 수신에 동의한 경우</dt><dd>학원 소식과 수강 안내를 영상 전달 후 60일까지만 보냅니다.</dd><dt>완성 영상</dt><dd>학원 유튜브 채널에 공개하고 링크로 전해 드립니다. 보호자 이름과 연락처는 넣지 않습니다. 영상은 위 보관 기간과 별개로 계속 공개되며, 요청하시면 내려 드립니다.</dd><dt>동의하지 않을 권리</dt><dd>동의하지 않으셔도 됩니다. 다만 영상을 만들어 드릴 수 없습니다.</dd></dl>문의: 케빈샘AI코딩학원 kevin@kevinsaem.com, <a href="https://www.kevinsaem.com/privacy" target="_blank" rel="noopener">개인정보처리방침</a></details></div>
+<label class="chk"><input type="checkbox" id="c1"><span><b>(필수)</b> 개인정보 수집·이용에 동의해요.</span></label>
+<label class="chk"><input type="checkbox" id="c2"><span><b>(필수)</b> 만 14세 이상이고, 써도 되는 사진이에요.</span></label>
+<label class="chk"><input type="checkbox" id="c3"><span><b>(필수)</b> 영상에 학원 이름과 신청 안내가 들어가요.</span></label>
+<label class="chk"><input type="checkbox" id="c4"><span><b>(필수)</b> 완성 영상을 학원 유튜브에 공개해요.</span></label>
+<label class="chk"><input type="checkbox" id="c5"><span>(선택) 학원 소식과 수강 안내 문자를 받을게요.</span></label></fieldset>
+<p id="err" role="alert"></p><button id="send">무료로 신청하기</button></form>
+<section id="done" class="note" tabindex="-1" hidden style="max-width:680px;margin:auto;padding:32px;font-size:17px"><h2 id="dh"></h2><p id="dp"></p><div id="talk"><p><b>한 단계 남았어요.</b> 카톡 채널을 추가하고 이 문구를 보내 주세요. 완성되면 그 채팅방으로 유튜브 링크를 보내 드려요.</p>
+<p id="msg" style="background:var(--bg);border-radius:10px;padding:14px;font-weight:700;user-select:all"></p><a class="btn" href="https://pf.kakao.com/_xgnxoUj" target="_blank" rel="noopener">카카오톡 채널 추가하기</a><a class="btn" id="copy" href="https://pf.kakao.com/_xgnxoUj/chat" target="_blank" rel="noopener">문구 복사하고 채팅하기</a>
+<div style="background:var(--butter);border-radius:24px;padding:22px 18px;margin-top:34px;text-align:center"><b style="font:400 22px Jua,sans-serif">기다리는 동안 놀러 오세요</b><a class="btn" style="background:var(--red);color:#fff" href="https://game.kevinsaem.com/saylearn.html?from=pet" target="_blank" rel="noopener" data-track="saylearn">말하며 배우는 공부, 세이런</a><a style="display:inline-block;padding:12px 12px 0" href="https://www.kevinsaem.com/?from=pet" target="_blank" rel="noopener" data-track="home">학원 둘러보기</a></div></div></section>
+</main>
+<style>.how{background:var(--butter);position:relative;padding-top:74px}.how::before{content:"";position:absolute;left:0;right:0;top:-1px;height:26px;background:radial-gradient(circle at 26px -1px,var(--bg) 25px,transparent 26px) 0 0/52px 26px repeat-x}.duo{display:block;width:min(420px,100%);height:auto;margin:0 auto;border-bottom:8px solid #fffaf0;border-radius:0 0 6px 6px}.how .duo+h2{margin-top:22px}.how h2{font-size:clamp(32px,5vw,46px)}.how h2,.how h2+p,.how .in{text-align:center}.how ol{list-style:none;padding:0;margin:28px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;counter-reset:n;text-align:left}.how li{counter-increment:n;display:flex;align-items:center;min-height:88px;flex:1 1 280px;max-width:480px;background:#fffaf0;border-radius:28px;padding:20px 20px 20px 86px;position:relative}.how li::before{content:counter(n);position:absolute;left:16px;top:16px;width:56px;height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23c4485a'%3E%3Cellipse cx='30' cy='40' rx='15' ry='12'/%3E%3Cellipse cx='11' cy='27' rx='6' ry='8'/%3E%3Cellipse cx='23' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='38' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='50' cy='27' rx='6' ry='8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;color:#fff;font:400 20px/74px Jua,sans-serif;text-align:center}.how li b{display:block;font:400 21px Jua,sans-serif}</style>
+<section class="how band" id="how"><div class="in"><img class="duo" src="/static/pet/duo.webp?v={{ ASSET_V }}" alt="나란히 앉은 강아지 호두와 마루" width="1000" height="697" loading="lazy"><h2>우리 예쁜 아이도 만들어 보세요</h2><ol><li><b>정면, 옆면 사진 찍기</b></li><li><b>신청서 보내기</b></li><li><b><a href="https://pf.kakao.com/_xgnxoUj" target="_blank" rel="noopener">카톡 채널</a> 추가하고 채팅하기</b></li><li><b>유튜브 링크 받아 전하기</b></li></ol>
+<a class="go" id="go2" href="#apply">우리 아이 신청하기</a></div></section>
+<footer class="band" style="background:#ffd3b8;padding-block:28px;text-align:center"><div class="in"><b>안산 케빈샘AI코딩학원</b><br>선부 본원 0507-1307-9398<br>초지 캠퍼스 0507-1396-6533<br><small>케빈샘 펫영상은 학원이 AI로 만들어 드리는 무료 인사 영상입니다.</small><small><a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a></small></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),val=n=>document.querySelector(`[name=${n}]:checked`).value;
+const API='/api/pet',DONE_KEY='pet_done',DRAFT_KEY='pet_draft';
+const ALLOWED_FROM=['qr','kakao','youtube','search'];
+const FROM=(()=>{const f=(new URLSearchParams(location.search).get('from')||'').toLowerCase();return ALLOWED_FROM.includes(f)?f:'direct'})();
+const film=$('film'),sound=$('sound');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)film.play().catch(()=>{});
+sound.onclick=()=>{if(film.muted||film.paused){film.muted=false;film.currentTime=0;film.play().catch(()=>{});sound.textContent='소리 끄기'}else{film.muted=true;sound.textContent='소리 켜고 보기'}};
+const photos={};let busy=false,csrf='',limit=0;
+
+// 버튼 클릭 기록(카톡·세이런·학원 둘러보기) — 홈페이지 공통 기록(/t/click)
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  const t=a.dataset.track||(/pf\.kakao\.com/.test(a.href)?'kakao':'');if(!t)return;
+  try{const d=new URLSearchParams({t,p:'/pet'});navigator.sendBeacon?navigator.sendBeacon('/t/click',d):fetch('/t/click',{method:'POST',body:d,keepalive:true})}catch(_){}
+},true);
+
+function finish(h,p){$('form').hidden=true;$('done').hidden=false;$('dh').textContent=h;$('dp').textContent=p;$('go').hidden=$('go2').hidden=true;$('talk').hidden=true;$('done').focus()}
+function talk(no,pet){$('msg').textContent=`${no}번 ${pet} 영상 신청했어요!`;$('talk').hidden=false}
+$('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('msg').textContent).catch(()=>{})});
+function left(n){$('left').textContent=n>0?`무료, 선착순 ${limit}마리 중 ${n}자리 남음`:'신청이 마감됐어요'}
+function closed(){left(0);finish('신청이 마감됐어요',(limit?`선착순 ${limit}마리가`:'선착순 자리가')+' 모두 찼습니다. 관심 가져 주셔서 고맙습니다.')}
+function showDone(no,pet){finish(`${pet}, 접수됐어요!`,`신청 번호는 ${no}번입니다.`);talk(no,pet)}
+
+async function loadStatus(){
+  const r=await fetch(API+'/status',{credentials:'same-origin',cache:'no-store'});
+  if(!r.ok)throw new Error('status');
+  const s=await r.json();csrf=s.csrf||'';limit=s.limit||0;return s;
+}
+// 이미 접수한 탭이면 완료 화면 그대로 (세이런·학원 보고 돌아와도 번호가 남아 있게)
+let saved=null;try{saved=JSON.parse(sessionStorage.getItem(DONE_KEY)||'null')}catch(_){}
+if(saved&&saved.no){showDone(saved.no,saved.pet);loadStatus().catch(()=>{})}
+else loadStatus().then(s=>s.open?left(s.left):closed()).catch(()=>{$('left').textContent='무료, 선착순'});
+
+// 쓰던 글자는 새로 고쳐도 남게 (사진은 다시 골라야 함)
+const TEXT_IDS=['pet','trait','owner','phone'];
+try{const d=JSON.parse(sessionStorage.getItem(DRAFT_KEY)||'{}');TEXT_IDS.forEach(k=>{if(d[k])$(k).value=d[k]});['kind','voice','greet'].forEach(n=>{if(d[n]){const el=document.querySelector(`[name=${n}][value="${CSS.escape(d[n])}"]`);if(el)el.checked=true}})}catch(_){}
+$('form').addEventListener('input',()=>{try{const d={};TEXT_IDS.forEach(k=>d[k]=$(k).value);['kind','voice','greet'].forEach(n=>d[n]=val(n));sessionStorage.setItem(DRAFT_KEY,JSON.stringify(d))}catch(_){}});
+
+function show(){
+  for(const k of['front','side']){const l=$(k).parentElement,m=l.querySelector('img');l.querySelector('svg').style.display=photos[k]?'none':'';m.hidden=!photos[k];if(photos[k])m.src=photos[k].url;l.querySelector('span').textContent=(k==='front'?'정면':'옆면')+(photos[k]?' 사진 바꾸기':' 사진 고르기')}
+}
+async function shrink(f){
+  if(f.size>15*1024*1024)throw Object.assign(new Error('big'),{big:true});
+  const u=URL.createObjectURL(f);
+  try{const m=new Image;m.src=u;await m.decode();const k=Math.min(1,1600/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);
+    const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.88));return{blob,url:c.toDataURL('image/jpeg',.6)}}finally{URL.revokeObjectURL(u)}
+}
+for(const k of['front','side'])$(k).onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;$('err').textContent='';
+  try{photos[k]=await shrink(f)}catch(x){$('err').textContent=x&&x.big?'사진이 너무 커요(15MB까지). 다른 사진을 골라 주세요.':'열 수 없는 사진이에요. JPG나 PNG 사진으로 골라 주세요.'}
+  e.target.value='';show();
+};
+$('phone').onblur=()=>{const d=$('phone').value.replace(/\D/g,'');if(/^01\d{8,9}$/.test(d))$('phone').value=d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3')};
+const FIELD_ID={front:'front',side:'side',petName:'pet',trait:'trait',ownerName:'owner',phone:'phone',agreePrivacy:'c1',agreePhoto:'c2',agreeBranding:'c3',agreeYoutube:'c4'};
+$('form').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  const bad=(id,t)=>{$('err').textContent=t;const el=$(id);if(el){el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}};
+  if(!photos.front)return bad('front','정면 사진을 골라 주세요.');
+  if(!photos.side)return bad('side','옆면 사진을 골라 주세요.');
+  if(!$('pet').value.trim())return bad('pet','우리 아이 이름을 적어 주세요.');
+  if(!$('owner').value.trim())return bad('owner','보호자 이름을 적어 주세요.');
+  if(!/^01\d{8,9}$/.test($('phone').value.replace(/\D/g,'')))return bad('phone','휴대폰 번호를 확인해 주세요.');
+  for(const c of['c1','c2','c3'])if(!$(c).checked)return bad(c,'필수 항목에 모두 동의해 주세요.');
+  if(!$('c4').checked)return bad('c4','완성 영상은 학원 유튜브에 공개해서 링크로 보내 드려요. 유튜브 공개에 동의해야 신청할 수 있어요.');
+  const pet=$('pet').value.trim();
+  busy=$('send').disabled=true;$('send').textContent='사진을 보내는 중이에요';$('err').textContent='';
+  try{
+    if(!csrf)await loadStatus();
+    const fd=new FormData();
+    fd.append('front',photos.front.blob,'front.jpg');fd.append('side',photos.side.blob,'side.jpg');
+    const fields={petName:pet,kind:val('kind'),trait:$('trait').value.trim(),voice:val('voice'),greeting:val('greet'),ownerName:$('owner').value.trim(),phone:$('phone').value,
+      agreePrivacy:$('c1').checked?'1':'',agreePhoto:$('c2').checked?'1':'',agreeBranding:$('c3').checked?'1':'',agreeYoutube:$('c4').checked?'1':'',agreeMarketing:$('c5').checked?'1':'',
+      from:FROM,website:$('website').value,csrf};
+    for(const[k,v]of Object.entries(fields))fd.append(k,v);
+    const r=await fetch(API+'/applications',{method:'POST',body:fd,credentials:'same-origin'});
+    let j={};try{j=await r.json()}catch(_){}
+    if(r.status===201){
+      try{sessionStorage.setItem(DONE_KEY,JSON.stringify({no:j.no,pet:j.petName||pet}));sessionStorage.removeItem(DRAFT_KEY)}catch(_){}
+      showDone(j.no,j.petName||pet);
+    }else if(j.code==='CLOSED'){closed()}
+    else if(j.code==='DUPLICATE'){$('err').innerHTML='이 번호로 이미 접수됐어요. <a href="https://pf.kakao.com/_xgnxoUj/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 문의해 주세요.'}
+    else if(j.code==='INVALID'){bad(FIELD_ID[j.field]||'pet',j.message||'입력한 내용을 확인해 주세요.')}
+    else if(j.code==='TOO_LARGE'){bad(FIELD_ID[j.field]||'front',j.message||'사진이 너무 커요. 다른 사진을 골라 주세요.')}
+    else if(j.code==='RATE_LIMIT'){$('err').textContent='잠시 뒤 다시 시도해 주세요.'}
+    else if(r.status===403){csrf='';await loadStatus().catch(()=>{});$('err').textContent='확인이 필요해요. 한 번만 더 눌러 주세요.'}
+    else{$('err').textContent='접수하지 못했어요. 쓰신 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.'}
+  }catch{$('err').textContent='접수 결과를 확인하지 못했어요. 쓰신 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요. 이미 접수됐다면 알려 드려요.'}
+  busy=$('send').disabled=false;$('send').textContent='무료로 신청하기';
+};
+show();
+}
+</script></body></html>

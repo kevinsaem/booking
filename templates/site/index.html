@@ -93,6 +93,17 @@
 <a href="/winter" class="promo-bar" style="display:block; text-decoration:none; background:linear-gradient(90deg,#0062A5,#00A6C0); color:#fff; text-align:center; padding:11px 16px; font-size:var(--fs-base-sm); font-weight:600; letter-spacing:-0.3px;">
   ❄️ <strong>2026 안산 겨울방학 특강</strong> — 초·중·고 자기주도 학습 '세이런' 모집 중 · 원하는 날 내 속도로 시작 <span style="opacity:.85;">&nbsp;자세히 보기 →</span>
 </a>
+<!-- 반려동물 인사 영상 무료 신청 링크 (2026-12-24) — 접수 중이고 관리자 '홈페이지 링크 보이기'가 켜져 있을 때만 보임 -->
+<a href="/pet" id="petBar" style="display:none; text-decoration:none; background:#ffd3b8; color:#563322; text-align:center; padding:9px 16px; font-size:var(--fs-base-sm); font-weight:600; letter-spacing:-0.3px;">
+  <strong>우리 집 막내의 새해 인사</strong> — 강아지·고양이가 말하는 인사 영상, 무료로 만들어 드려요 <span style="opacity:.85;">&nbsp;신청하기 →</span>
+</a>
+<script>
+(function(){
+  var b=document.getElementById('petBar'); if(!b||!window.fetch) return;
+  fetch('/api/pet/status',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null})
+    .then(function(s){ if(s&&s.home){ b.style.display='block'; } }).catch(function(){});
+})();
+</script>
 
 <script>
 /* 공지바를 메뉴 실제 높이만큼 아래로 (메뉴 줄바꿈·글꼴 차이 대응) */
