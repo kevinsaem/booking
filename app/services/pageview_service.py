@@ -33,11 +33,12 @@ LANDING_PAGES = {
     "/refund": "환불 규정",
     "/pet": "반려동물 인사 영상 신청",
     "/pet/videos": "반려동물 인사 영상 — 만들어 드린 영상",
+    "/works": "작품소개",
 }
 
 # 외부 사이트로 넘겨주는 중계 경로 (302 리다이렉트 시점에 클릭 1건 기록)
 OUTBOUND_PAGES = {
-    "/plaza": "작품소개 (game.kevinsaem.com)",
+    "/plaza": "옛 작품소개 주소 (→ /works)",
     "/saylearn": "세이런 안내 (game.kevinsaem.com)",
 }
 

@@ -150,10 +150,18 @@ async def corporate_survey(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/corporate-survey.html")
 
 
+@router.get("/works", response_class=HTMLResponse)
+async def works(request: Request) -> HTMLResponse:
+    """작품소개 — 학생 광장 공개 작품을 손님용으로(이름 가림·대표 그림 있는 초중고 작품). 2026-12-25 원장 결정."""
+    from app.services import home_works as hw
+    data = await hw.load()
+    return templates.TemplateResponse(request, "site/works.html", {"data": data, "CATS": hw.CATS, "BANDS": hw.BANDS})
+
+
 @router.get("/plaza")
 async def plaza():
-    """작품소개 중계: 클릭 수 기록(미들웨어) 후 game.kevinsaem.com으로 이동"""
-    return RedirectResponse("https://game.kevinsaem.com/plaza.html", status_code=302)
+    """옛 작품소개 주소 — 2026-12-25부터 홈페이지 작품소개(/works)로 이동 (학생 광장은 game.kevinsaem.com 그대로)"""
+    return RedirectResponse("/works", status_code=302)
 
 
 @router.get("/campus", response_class=HTMLResponse)

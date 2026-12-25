@@ -1,0 +1,139 @@
+{% extends "site/base.html" %}
+{# 작품소개 — 학생 광장 공개 작품을 손님용으로 (2026-12-25 원장 결정: 홈페이지 디자인·이름 가운데 가림·대표 그림 있는 작품 자동 + 관리자 숨김) #}
+
+{% block title %}학생 작품소개 | 초등·중고등 학생이 직접 만든 게임·웹·앱 | 케빈샘AI코딩{% endblock %}
+{% block description %}안산 케빈샘AI코딩 학생들이 직접 만들어 인터넷에 공개한 게임·웹·앱{% if data and data.count %} {{ data.count }}개{% endif %}. 카드를 누르면 바로 해 볼 수 있습니다. 초등과정·중·고등과정 안내와 1일 체험 상담.{% endblock %}
+{% block og_title %}{{ self.title() }}{% endblock %}
+
+{% block head_extra %}
+<style>
+.wk-hero{padding:120px 40px 64px;text-align:center;background:radial-gradient(900px 360px at 50% -10%,var(--brand-bg),transparent 70%),var(--white)}
+.wk-hero .sec-tag{justify-content:center}
+.wk-hero h1{font-size:var(--fs-clamp-cta);font-weight:800;color:var(--ink);line-height:1.28;letter-spacing:-1px;word-break:keep-all;margin-bottom:20px}
+.wk-hero .lead{font-size:var(--fs-clamp-body);color:var(--ink3);line-height:1.85;max-width:660px;margin:0 auto;word-break:keep-all}
+.wk-stats{display:flex;justify-content:center;gap:48px;margin-top:40px;flex-wrap:wrap}
+.wk-stats div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wk-stats b{font-size:var(--fs-heading-lg);font-weight:800;color:var(--brand);line-height:1}
+.wk-stats span{font-size:var(--fs-base-sm);color:var(--ink3)}
+.wk-list{background:var(--dark-surface);padding-top:56px}
+.wk-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:28px}
+.wk-chip{font:inherit;font-size:var(--fs-base);font-weight:600;padding:9px 16px;border-radius:1000px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
+.wk-chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.wk-sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.wk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.wk-card{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.wk-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.wk-thumb{position:relative;aspect-ratio:16/10;background:#eef2f6}
+.wk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.wk-cat{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);color:var(--brand);font-size:var(--fs-sm);font-weight:700;padding:4px 10px;border-radius:1000px}
+.wk-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.wk-title{font-size:var(--fs-body);font-weight:800;word-break:keep-all}
+.wk-desc{font-size:var(--fs-base-sm);color:var(--ink3);line-height:1.55;margin:0;min-height:22px}
+.wk-meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:var(--fs-sm);color:var(--ink3);margin-top:2px}
+.wk-who{font-weight:700;color:var(--ink2)}
+.wk-go{margin-top:auto;padding-top:10px;font-size:var(--fs-base);font-weight:700;color:var(--brand)}
+.wk-note{font-size:var(--fs-sm);color:var(--ink4);margin-top:24px;text-align:center}
+.wk-cta{background:var(--white)}
+.wk-cta h2{font-size:var(--fs-clamp-section);font-weight:800;color:var(--ink);word-break:keep-all;margin-bottom:12px}
+.wk-cta>div>p{font-size:var(--fs-body);color:var(--ink3);word-break:keep-all;margin-bottom:32px}
+.wk-path{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:0 auto 28px}
+.wk-pcard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:24px;border-radius:16px;border:1px solid var(--line);background:var(--dark-surface);text-decoration:none;color:var(--ink)}
+.wk-pcard span{font-size:var(--fs-base-sm);font-weight:700}
+.wk-pcard strong{font-size:var(--fs-subtitle);font-weight:800;word-break:keep-all}
+.wk-pcard em{font-style:normal;font-size:var(--fs-base);font-weight:700;color:var(--brand);margin-top:6px}
+.wk-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.wk-b{padding:14px 24px;border-radius:1000px;font-size:var(--fs-base);font-weight:700;text-decoration:none}
+.wk-b.kakao{background:#FEE500;color:#191919}.wk-b.naver{background:#03C75A;color:#fff}.wk-b.tel{background:var(--ink);color:#fff}
+@media(max-width:760px){.wk-hero{padding:84px 20px 48px}.wk-stats{gap:28px}.wk-path{grid-template-columns:1fr}.wk-grid{grid-template-columns:1fr 1fr;gap:12px}.wk-body{padding:12px}.wk-title{font-size:var(--fs-base)}.wk-desc{display:none}.wk-sep{display:none}}
+@media(max-width:350px){.wk-grid{grid-template-columns:1fr}.wk-desc{display:block}}
+/* 밝은 첫 화면이라 맨 위 메뉴를 진한 글씨로 */
+nav:not(.scrolled) .logo{color:var(--ink)}
+nav:not(.scrolled) .nlinks>a:not(.cta-nav),nav:not(.scrolled) .ndrop-t{color:var(--ink3)}
+nav:not(.scrolled) .mob-btn svg{stroke:var(--ink)}
+.wk-empty{text-align:center;padding:48px 20px;color:var(--ink3);font-size:var(--fs-body)}
+.wk-empty a{color:var(--brand);font-weight:700}
+</style>
+{% if data and data.works %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"케빈샘AI코딩 학생 작품","numberOfItems":{{ data.count }},"itemListElement":[{% for w in data.works %}{"@type":"ListItem","position":{{ loop.index }},"item":{"@type":"CreativeWork","name":{{ w.title|tojson }},"url":{{ w.url|tojson }},"image":{{ w.thumbnail|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="wk-hero">
+  <div class="sec-tag" style="color: var(--brand);">STUDENT WORKS</div>
+  <h1>아이들이 직접 만들어<br>인터넷에 올린 작품</h1>
+  <p class="lead">케빈샘AI코딩 학생들이 만들어 실제 주소로 공개한 게임·웹·앱입니다.<br>카드를 누르면 바로 해 볼 수 있어요.</p>
+  {% if data and data.count %}
+  <div class="wk-stats">
+    <div><b>{{ data.count }}개</b><span>지금 볼 수 있는 작품</span></div>
+    {% if data.students %}<div><b>{{ data.students }}명</b><span>만든 학생</span></div>{% endif %}
+    {% if data.grade_range %}<div><b>{{ data.grade_range }}</b><span>만든 학년</span></div>{% endif %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="sec wk-list">
+  <div class="sec-inner">
+    {% if data and data.works %}
+    <div class="wk-filters">
+      <button type="button" class="wk-chip on" data-f="all">전체 {{ data.count }}</button>
+      <span class="wk-sep"></span>
+      {% for k, label in BANDS.items() %}{% if data.band_counts[k] %}<button type="button" class="wk-chip" data-f="band" data-v="{{ k }}">{{ label }} {{ data.band_counts[k] }}</button>{% endif %}{% endfor %}
+      <span class="wk-sep"></span>
+      {% for k, label in CATS.items() %}{% if data.cat_counts[k] %}<button type="button" class="wk-chip" data-f="cat" data-v="{{ k }}">{{ label }} {{ data.cat_counts[k] }}</button>{% endif %}{% endfor %}
+    </div>
+    <div class="wk-grid">
+      {% for w in data.works %}
+      <a class="wk-card" href="{{ w.url }}" target="_blank" rel="noopener nofollow" data-band="{{ w.band }}" data-cat="{{ w.category }}">
+        <div class="wk-thumb"><img src="{{ w.thumbnail }}" alt="{{ w.title }}" loading="lazy" onerror="this.style.visibility='hidden'"><span class="wk-cat">{{ CATS[w.category] }}</span></div>
+        <div class="wk-body">
+          <strong class="wk-title">{{ w.title }}</strong>
+          {% if w.description %}<p class="wk-desc">{{ w.description }}</p>{% endif %}
+          <div class="wk-meta"><span class="wk-who">{{ w.author }} · {{ w.grade }}</span>{% if w.stack %}<span class="wk-stack">{{ w.stack }}</span>{% endif %}</div>
+          <span class="wk-go">직접 해 보기 ↗</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="wk-note">학생 이름은 가운데 글자를 가렸습니다. 작품은 학생이 직접 올린 주소로 열립니다.</p>
+    {% elif data %}
+    <p class="wk-empty">지금은 보여 드릴 작품을 준비하고 있어요.</p>
+    {% else %}
+    <p class="wk-empty">작품 목록을 잠시 불러오지 못했어요. 조금 뒤에 다시 열어 주세요.<br><a href="https://game.kevinsaem.com/plaza.html" target="_blank" rel="noopener">학생 메이커 광장에서 보기 ↗</a></p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="sec wk-cta">
+  <div class="sec-inner center">
+    <h2>우리 아이도 만들 수 있을까요?</h2>
+    <p>처음에는 모두 빈 화면에서 시작했습니다. 학년에 맞는 과정을 먼저 살펴보세요.</p>
+    <div class="wk-path">
+      <a href="/elementary" class="wk-pcard"><span style="color:var(--youth)">초등과정</span><strong>아이 수준·속도에 맞춰 차근차근</strong><em>초등과정 보기 →</em></a>
+      <a href="/youth" class="wk-pcard"><span style="color:var(--adult)">중·고등과정</span><strong>내 수준·속도에 맞춰 한 칸씩</strong><em>중·고등과정 보기 →</em></a>
+    </div>
+    <div class="wk-btns">
+      <a href="https://pf.kakao.com/_xgnxoUj" target="_blank" rel="noopener" class="wk-b kakao">카카오톡 상담</a>
+      <a href="https://booking.naver.com/booking/13/bizes/535076" target="_blank" rel="noopener" class="wk-b naver">네이버 예약 · 1일 체험</a>
+      <a href="tel:0507-1307-9398" class="wk-b tel">전화 0507-1307-9398</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function(){
+  var cs=document.querySelectorAll('.wk-chip'), cards=document.querySelectorAll('.wk-card');
+  cs.forEach(function(c){
+    c.addEventListener('click',function(){
+      cs.forEach(function(x){x.classList.remove('on')}); c.classList.add('on');
+      var f=c.dataset.f, v=c.dataset.v;
+      cards.forEach(function(k){k.style.display=(f==='all'||k.dataset[f]===v)?'':'none'});
+    });
+  });
+})();
+</script>
+{% endblock %}
