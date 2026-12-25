@@ -42,6 +42,12 @@ async def pet(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "site/pet.html")
 
 
+@router.get("/pet/videos", response_class=HTMLResponse)
+async def pet_videos(request: Request) -> HTMLResponse:
+    """만들어 드린 영상 — 블로그처럼 최신 편부터 (2026-12-25 원장 지시). 목록은 관리자 앱 /api/pet/showcase."""
+    return templates.TemplateResponse(request, "site/pet_videos.html")
+
+
 @router.get("/elementary", response_class=HTMLResponse)
 async def elementary(request: Request) -> HTMLResponse:
     """초등과정 — 묻는 습관·다섯 영역 기초(세이런) → 만들기(코딩) (2026-12-22 재기획)"""

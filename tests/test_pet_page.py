@@ -36,7 +36,7 @@ def test_pet_page_renders_with_seo_and_no_prototype_leftovers() -> None:
     assert 'id="waitNote"' in t and "예비로 신청하기" in t and "예비 ${waitNo}번으로 신청됐어요" in t
     # 이미 신청된 번호 → 알림 창 + 휴대폰 번호 칸으로 (2026-12-24)
     assert "완성 영상을 학원 홈페이지·유튜브·인스타그램·페이스북·블로그에 공개해요." in t  # 2026-12-25 동의 범위 확대(+홈페이지)
-    assert "API+'/showcase'" in t and "id=\"made\" hidden" in t  # 만들어 드린 영상(0편이면 숨김)
+    assert "API+'/showcase'" in t and 'href="/pet/videos" hidden' in t and 'id="mgrid"' not in t  # 버튼만, 목록은 별도 페이지
     assert '<dialog id="dup"' in t and "이미 신청된 번호예요" in t and "휴대폰 번호 고치기" in t and "dupAlert()" in t
 
 
@@ -58,3 +58,13 @@ def test_home_pet_link_hidden_until_open() -> None:
     t = httpx.get(BASE + "/").text
     assert 'id="petBar"' in t and 'id="petBar" style="display:none;' in t
     assert "fetch('/api/pet/status'" in t
+
+
+def test_pet_videos_page() -> None:
+    """만들어 드린 영상 별도 페이지 (2026-12-25): 최신 편부터, 목록은 /api/pet/showcase, 신청 페이지로 돌아가기·신청 버튼."""
+    r = httpx.get(BASE + "/pet/videos")
+    assert r.status_code == 200
+    t = r.text
+    assert "<title>만들어 드린 영상" in t and 'rel="canonical" href="https://www.kevinsaem.com/pet/videos"' in t
+    assert "fetch('/api/pet/showcase'" in t and "최신 편부터" in t and 'href="/pet"' in t and 'href="/pet#apply"' in t
+    assert "youtube-nocookie.com/embed/" in t and "textContent" in t and "innerHTML=it" not in t

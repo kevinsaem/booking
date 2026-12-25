@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+{# 만들어 드린 영상 — www.kevinsaem.com/pet/videos (2026-12-25 원장 지시)
+   블로그처럼 한 편씩, 최신 편이 위. 목록은 관리자 앱 GET /api/pet/showcase 에서 받는다
+   (유튜브 쇼츠 주소가 들어간 신청 = 완성 → 자동 등록, 취소·'목록에서 숨기기' 제외). 공개 정보 = 번호·이름·종류·인사 종류·유튜브 영상. #}
+<html lang="ko"><head><meta charset="utf-8">
+<title>만들어 드린 영상 — 반려동물 인사 영상 | 케빈샘AI코딩학원</title>
+<meta name="description" content="케빈샘AI코딩학원이 보내 주신 사진 두 장으로 만들어 드린 반려동물 인사 영상 모음. 최신 편부터 보여 드려요.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://www.kevinsaem.com/pet/videos">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="케빈샘AI코딩학원">
+<meta property="og:url" content="https://www.kevinsaem.com/pet/videos">
+<meta property="og:title" content="만들어 드린 영상 — 반려동물 인사 영상">
+<meta property="og:description" content="사진 두 장으로 만든, 우리 아이가 직접 말하는 인사 영상 모음이에요.">
+<meta property="og:image" content="https://www.kevinsaem.com/static/pet/og.jpg?v=20261225">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/site/images/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="/static/site/images/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* /pet 과 같은 색: 복숭아, 크림, 버터, 코코아 */
+:root{color-scheme:light;--bg:#fff8ee;--ink:#563322;--soft:#fff0e2;--line:#c39a80;--red:#c4485a;--link:#ab3549;--peach:#ffd3b8;--butter:#ffe394}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.2;margin:0}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}.in{max-width:560px;margin:auto}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #8a4a2d;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{background:var(--peach);text-align:center;padding-bottom:70px;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:radial-gradient(circle at 26px 27px,var(--bg) 25px,transparent 26px) 0 0/52px 26px repeat-x}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700;text-decoration:none}
+.who{font-weight:700;margin:6px 0 4px}
+h1{font-size:clamp(34px,6vw,48px)}
+.top p{margin:10px auto 0;font-size:17px;max-width:26em}
+.count{display:inline-block;margin-top:14px;background:var(--butter);border-radius:99px;padding:8px 20px;font:400 18px Jua,sans-serif}
+.feed{display:grid;gap:34px}
+.post{background:#fff;border-radius:30px;padding:22px clamp(16px,4vw,26px) 24px;box-shadow:0 5px 0 #f6dfca}
+.post .hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.post .no{flex:none;background:var(--red);color:#fff;font:400 18px Jua,sans-serif;border-radius:99px;padding:4px 14px}
+.post h2{font-size:28px}
+.post .mt{font-size:15px;color:#8a6551}
+.frame{position:relative;width:min(320px,100%);aspect-ratio:9/16;margin:0 auto;border:7px solid var(--soft);border-radius:28px;overflow:hidden;background:#000}
+.frame button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.93);display:grid;place-items:center;box-shadow:0 4px 14px rgba(86,51,34,.3)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt{display:block;width:fit-content;margin:12px auto 0;color:var(--link);font-size:15px;min-height:44px;line-height:44px}
+.empty{text-align:center;background:var(--soft);border-radius:24px;padding:30px 18px}
+.cta{text-align:center;margin-top:40px}
+.go{display:inline-block;background:var(--red);color:#fff;font:400 21px Jua,sans-serif;text-decoration:none;border-radius:99px;padding:15px 36px;box-shadow:0 5px 0 #96303f}
+footer small{display:block;margin-top:6px}footer a{color:var(--link)}
+</style></head><body>
+
+<header class="top band"><div class="in">
+<a class="back" href="/pet">← 신청 페이지로</a>
+<p class="who">안산 케빈샘AI코딩학원</p>
+<h1>만들어 드린 영상</h1>
+<p>보내 주신 사진 두 장으로 만든 영상이에요. 최신 편부터 보여 드려요.</p>
+<span class="count" id="count" hidden></span>
+</div></header>
+
+<main class="band"><div class="in">
+<div class="feed" id="feed" aria-live="polite"></div>
+<p class="empty" id="empty" hidden>아직 완성된 영상이 없어요. 곧 첫 편을 올려 드릴게요.</p>
+<p class="empty" id="fail" hidden>목록을 불러오지 못했어요. 잠시 뒤 새로 고침해 주세요.</p>
+<div class="cta"><a class="go" href="/pet#apply">우리 아이도 신청하기</a></div>
+</div></main>
+
+<footer class="band" style="background:#ffd3b8;padding-block:28px;text-align:center"><div class="in"><b>안산 케빈샘AI코딩학원</b><br>선부 본원 0507-1307-9398<br>초지 캠퍼스 0507-1396-6533<small>케빈샘 펫영상은 학원이 AI로 만들어 드리는 무료 인사 영상입니다.</small><small><a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a></small></div></footer>
+
+<script>
+{
+const feed=document.getElementById('feed');
+const ID_RE=/^[A-Za-z0-9_-]{6,20}$/;
+let playing=null;
+function thumb(frame,it){
+  frame.textContent='';
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${it.no}편 ${it.name} 영상 재생`);
+  const im=document.createElement('img');im.src=`https://i.ytimg.com/vi/${it.youtube}/hq720.jpg`;im.alt="";im.loading="lazy";im.width=1280;im.height=720;im.onerror=()=>{if(!im.dataset.f){im.dataset.f="1";im.src=`https://i.ytimg.com/vi/${it.youtube}/hqdefault.jpg`}};
+  const pl=document.createElement('span');pl.className='play';pl.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#c4485a"/></svg>';
+  b.append(im,pl);b.onclick=()=>play(frame,it);frame.append(b);
+}
+function play(frame,it){
+  if(playing&&playing.frame!==frame)thumb(playing.frame,playing.it);  // 한 번에 한 편만
+  frame.textContent='';
+  const f=document.createElement('iframe');
+  f.src=`https://www.youtube-nocookie.com/embed/${it.youtube}?autoplay=1&playsinline=1&rel=0`;
+  f.title=`${it.no}편 ${it.name} 영상`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  frame.append(f);playing={frame,it};
+}
+fetch('/api/pet/showcase',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  const items=(d&&Array.isArray(d.items)?d.items:[]).filter(it=>it&&ID_RE.test(it.youtube||'')&&Number.isInteger(it.no));
+  if(!items.length){document.getElementById('empty').hidden=false;return}
+  const c=document.getElementById('count');c.textContent=`지금까지 ${items.length}편`;c.hidden=false;
+  for(const it of items){
+    const art=document.createElement('article');art.className='post';art.id=`v${it.no}`;
+    const hd=document.createElement('div');hd.className='hd';
+    const no=document.createElement('span');no.className='no';no.textContent=`${it.no}편`;
+    const tx=document.createElement('div');
+    const h=document.createElement('h2');h.textContent=it.name;
+    const mt=document.createElement('div');mt.className='mt';mt.textContent=`${it.kind} · ${it.greeting}`;
+    tx.append(h,mt);hd.append(no,tx);
+    const fr=document.createElement('div');fr.className='frame';thumb(fr,it);
+    const yt=document.createElement('a');yt.className='yt';yt.href=`https://www.youtube.com/shorts/${it.youtube}`;yt.target='_blank';yt.rel='noopener';yt.textContent='유튜브에서 보기 ↗';
+    art.append(hd,fr,yt);feed.append(art);
+  }
+}).catch(()=>{document.getElementById('fail').hidden=false});
+}
+</script>
+</body></html>
