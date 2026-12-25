@@ -1,6 +1,14 @@
 {% extends "site/base.html" %}
 
 {% block title %}개인정보처리방침 | 케빈샘AI코딩{% endblock %}
+{% block head_extra %}
+<style>
+  /* 밝은 첫 화면이라 맨 위 메뉴·휴대폰 메뉴 버튼을 진한 색으로 (2026-12-25 — 흰 바탕에 흰 글씨로 안 보이던 문제) */
+  nav:not(.scrolled) .logo { color: var(--ink); }
+  nav:not(.scrolled) .nlinks > a:not(.cta-nav), nav:not(.scrolled) .ndrop-t { color: var(--ink3); }
+  nav:not(.scrolled) .mob-btn svg { stroke: var(--ink); }
+</style>
+{% endblock %}
 
 {% block content %}
 <div style="height: 80px;"></div>
