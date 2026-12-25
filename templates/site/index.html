@@ -5,6 +5,24 @@
 {% block og_title %}{{ self.title() }}{% endblock %}
 
 {% block head_extra %}
+<style>
+  /* 무료 AI 지수 진단 칸 (2026-12-25) */
+  .aic { background: var(--brand-bg); }
+  .aic-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
+  .aic-text .sec-h, .aic-text .sec-p { word-break: keep-all; }
+  /* 첫 화면 숫자 4칸 → 2칸씩 두 줄 (2026-12-25) */
+  .hero-trust { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 40px; row-gap: 20px; }
+  @media (max-width: 860px) { .hero-trust { justify-content: center; column-gap: 24px; } }
+  .aic-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .aic-card { display: flex; flex-direction: column; gap: 8px; background: #fff; border-radius: 16px; padding: 24px 20px; text-decoration: none; color: var(--ink); box-shadow: 0 4px 18px rgba(0, 55, 100, 0.08); transition: transform .2s, box-shadow .2s; }
+  .aic-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0, 55, 100, 0.14); }
+  .aic-who { font-size: var(--fs-base-sm); font-weight: 700; }
+  .aic-name { font-size: var(--fs-subtitle); font-weight: 800; word-break: keep-all; }
+  .aic-facts { font-size: var(--fs-base-sm); color: var(--ink3); }
+  .aic-go { margin-top: 8px; color: #fff; border-radius: 10px; padding: 12px 14px; font-size: var(--fs-base); font-weight: 700; text-align: center; word-break: keep-all; }
+  @media (max-width: 860px) { .aic-wrap { grid-template-columns: 1fr; gap: 24px; } }
+  @media (max-width: 520px) { .aic-cards { grid-template-columns: 1fr; } }
+</style>
 <meta name="keywords" content="안산 겨울방학 특강, 안산겨울방학특강, 겨울방학 특강, 안산 겨울특강, 겨울방학 코딩특강, 안산코딩학원, 안산AI코딩, 세이런, 케빈샘AI코딩, 안산 청소년 코딩, 안산 선부동 코딩학원, 안산 초지동 코딩학원, 안산단원구코딩학원">
 <style>
   /* 홈 검색용 큰 제목(h1) = 작은 이름표, 큰 문구는 같은 모양의 p (2026-12-14 승인 13) */
@@ -127,20 +145,20 @@
       </div>
       <div class="hero-trust">
         <div class="hero-trust-item">
-          <div class="hero-trust-num">개인</div>
-          <div class="hero-trust-lbl">맞춤 수업 진도</div>
+          <div class="hero-trust-num">1,439명</div>
+          <div class="hero-trust-lbl">2018년부터<br>누적 수강생</div>
         </div>
         <div class="hero-trust-item">
-          <div class="hero-trust-num">실습</div>
-          <div class="hero-trust-lbl">100%</div>
+          <div class="hero-trust-num">53과목</div>
+          <div class="hero-trust-lbl">개인 맞춤<br>수업 진도</div>
         </div>
         <div class="hero-trust-item">
-          <div class="hero-trust-num">출판</div>
-          <div class="hero-trust-lbl">수강생 작가 배출</div>
+          <div class="hero-trust-num">5권</div>
+          <div class="hero-trust-lbl">수강생이 쓴 책<br>교보문고 판매</div>
         </div>
         <div class="hero-trust-item">
           <div class="hero-trust-num">2캠퍼스</div>
-          <div class="hero-trust-lbl">안산 선부·초지</div>
+          <div class="hero-trust-lbl">안산<br>선부·초지</div>
         </div>
       </div>
     </div>
@@ -252,6 +270,31 @@
         <p style="font-size: var(--fs-body); color: var(--ink3); line-height: 1.9; margin-bottom: 24px;">교육만 받으면 담당자는 두려워합니다. 그래서 케빈샘랩은 먼저 귀사의 업무 자동화를 만들어 드리고, 담당 직원이 직접 운영하도록 교육까지 합니다.</p>
         <a href="/corporate" style="font-size: var(--fs-base-lg); font-weight: 600; color: var(--corp); text-decoration: none;">기업 자동화 보기 →</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 무료 AI 지수 진단 (2026-12-25 원장 지시 — 사이트 분석 서류 Section 4. 문항 수·시간은 실제 진단 페이지 기준: 학생 23문항 약 6분, 성인 17문항 약 5분) -->
+<section class="sec aic" id="ai-check">
+  <div class="sec-inner aic-wrap">
+    <div class="aic-text rv">
+      <div class="sec-tag" style="color: var(--brand);">FREE AI CHECK</div>
+      <h2 class="sec-h">우리 아이의 AI 사고력은?<br>내 업무의 AI 활용 점수는?</h2>
+      <p class="sec-p">무료 진단으로 5개 영역의 강점과 성장 포인트, 맞는 과정을 바로 확인하세요.</p>
+    </div>
+    <div class="aic-cards">
+      <a class="aic-card rv" href="/ai-check">
+        <span class="aic-who" style="color: var(--youth);">학생용</span>
+        <strong class="aic-name">우리 아이 AI 지수 진단</strong>
+        <span class="aic-facts">23문항 · 약 6분 · 5개 영역 · 무료</span>
+        <span class="aic-go" style="background: var(--youth);">학생용 6분 무료 진단 시작 →</span>
+      </a>
+      <a class="aic-card rv" href="/ai-check/adult">
+        <span class="aic-who" style="color: var(--adult);">성인용</span>
+        <strong class="aic-name">나의 AI 지수 진단</strong>
+        <span class="aic-facts">17문항 · 약 5분 · 5개 영역 · 무료</span>
+        <span class="aic-go" style="background: var(--adult);">성인용 5분 무료 진단 시작 →</span>
+      </a>
     </div>
   </div>
 </section>
